@@ -6,11 +6,12 @@ A lightweight, standalone addon for **WoW Forever 1.60.1**, covering **levels 1â
 
 ## What's new in 0.11.0
 
-- **Guides rechecked on 6 December** against every Icy Veins WoW Forever rotation and levelling page:
-    - **Protection Paladin:** Holy Wrath and Hammer of Wrath for when you're not the active tank.
-    - **Discipline and Holy Priest:** Greater Heal to land just after a big hit; Flash Heal kept for emergencies; an Inner Fire reminder for all Priests when it's missing.
-    - **Survival Hunter (melee):** Mongoose Bite and Strider Kick before Raptor Strike, plus a tip for melee weaving with Multi-Shot.
-    - **Fury Warrior** (Gore Drinker) and **Enhancement Shaman** (Improved Stormstrike resets) tips.
+Every Icy Veins WoW Forever rotation and levelling page was rechecked on 6 December.
+
+- **Protection Paladin:** Holy Wrath and Hammer of Wrath for when you're not the active tank.
+- **Discipline and Holy Priest:** Greater Heal to land just after a big hit; Flash Heal kept for emergencies; an Inner Fire reminder for all Priests when it's missing.
+- **Survival Hunter (melee):** Mongoose Bite and Strider Kick before Raptor Strike, plus a tip for melee weaving with Multi-Shot.
+- **Fury Warrior** (Gore Drinker) and **Enhancement Shaman** (Improved Stormstrike resets) tips.
 - **Talent builds:** seven levelling builds updated (Survival, Frost, Fury, Subtlety, Shadow, Balance, Enhancement), including the reworked Balance Druid tree.
 - **Stat weights:** wowsims numbers refreshed after the 4 December hotfixes for Protection Warrior, Hunters, Shadow, Balance, Feral and Enhancement.
 
@@ -158,7 +159,7 @@ Left-click the minimap logo for settings, right-click to show or hide the HUD, o
 
 The original **0.5.0** introduced gear guidance. Consolidated **0.5.1** includes the guide selector and complete weapon-pair comparisons. **0.6.0** adds the settings window, rarity-colour pulse, clearer tooltips, level-10 guidance and native talent-detection fixes. **0.6.1** adds panel opacity controls and native WoW panel styling. **0.6.2** tidies the specialisation picker into a compact single-line menu. **0.6.3** fixes Subtlety Rogue Attack Power scoring and reduces background bag scans; it reached CurseForge as **0.6.4** after a packaging fix. **0.6.5** tidies status text, grey text and repeated tooltip notes. **0.6.6** counts more armour as a tie-break and adds a green up arrow to bag upgrades. **0.6.7** fixes Need/Greed highlights on Forever's loot-roll buttons, bag tracking and several gear-score cases. **0.6.8** adds starter priorities below level 10, quest reward and merchant marks, plain-word tooltips and empty slot reminders. **0.6.9** clarifies the spec menu note below level 10.
 
-**0.7.0** extends guides and gear hints to level 60, counts armour and Equip effects, and tidies the upgrade highlight. **0.8.0** adds talent recommendations in the talent window and a resizable panel. **0.9.0** replaces the panel with a rotation HUD (automatic single target, cleave and AoE; controller layouts; a defensive row), re-reads all 27 rotations, reworks gear marks and fixes talent highlights. **0.10.0** scores gear with simulator stat weights, shows upgrades as a green percentage and adds a stat weights page. **0.10.1** lets you place the keyboard and controller HUD separately and makes the Need/Greed and talent marks much bolder. **0.10.2** draws the talent highlight without adding frames to the game's talent window, for controller players.  **0.11.0** rechecks every guide (December 6), updates seven talent builds including the reworked Balance tree, and refreshes the simulator stat weights.
+**0.7.0** extends guides and gear hints to level 60, counts armour and Equip effects, and tidies the upgrade highlight. **0.8.0** adds talent recommendations in the talent window and a resizable panel. **0.9.0** replaces the panel with a rotation HUD (automatic single target, cleave and AoE; controller layouts; a defensive row), re-reads all 27 rotations, reworks gear marks and fixes talent highlights. **0.10.0** scores gear with simulator stat weights, shows upgrades as a green percentage and adds a stat weights page. **0.10.1** lets you place the keyboard and controller HUD separately and makes the Need/Greed and talent marks much bolder. **0.10.2** draws the talent highlight without adding frames to the game's talent window, for controller players. **0.11.0** rechecks every guide (December 6), updates seven talent builds including the reworked Balance tree, and refreshes the simulator stat weights.
 
 Lua 5.1 syntax and simulated-client regression tests pass. User testing confirmed the passive-equipment glow fix, rarity pulse, settings layout, armour tie-break and the earlier green arrow. The 0.10.1 layout placing and bolder marks, the 0.10.0 stat weights, upgrade percentage and stat weights page, the 0.9.0 HUD in combat, the 0.8.0 talent recommendations and resize corner, the 0.7.0 changes (levels 31â€“60, armour and Equip-effect scoring, the new highlight) and the 0.6.8 quest and merchant marks have not yet been checked in game. English guidance; some Forever-specific spells depend on English spellbook names.
 

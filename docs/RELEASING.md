@@ -347,3 +347,18 @@ The CurseForge webhook returned HTTP 200. The author console shows v0.10.2 as a 
 updated in Markdown mode to match docs/CURSEFORGE.md (checked by SHA-256 before saving) and the
 project page shows "What's new in 0.10.2". wowsims: no spec preset or rating constant changed
 since d45287b. Not done: downloading the generated ZIP to compare its contents with the tag.
+
+## 0.11.0 — December 6, 2026
+
+Released the December guide refresh from PR #14 (Icy Veins rotation and levelling changes, seven
+talent builds including the reworked Balance tree, wowsims weights at 010d84c) as GitHub latest
+v0.11.0, annotated tag at e20c1bf on main, at the user's request ("merge and release") and without
+an in-game check. GitHub Actions passed on main before tagging; npm ci, npm test, luacheck and
+npm run build passed locally, and all 18 packaged files match source byte for byte. The GitHub
+release asset was downloaded again and its SHA-256 matches the local build:
+06fc49d16f02f7e437d4c03c7436854de7c11b43283dfcbb00ec4df65418a339.
+The CurseForge webhook returned HTTP 200. The author console shows v0.11.0 as a Release for
+1.60.1, Processing when checked; v0.10.2 had moved to Approved. The public description was
+updated in Markdown mode to match docs/CURSEFORGE.md (checked by SHA-256 before saving) and the
+project page shows "What's new in 0.11.0". wowsims: no new commits since 010d84c when tagged.
+Not done: downloading the generated CurseForge ZIP to compare its contents with the tag.
