@@ -3,7 +3,7 @@ NS.gearMinLevel=10
 NS.gearLevelNote="Below level 10, gear hints use a simple starter priority for your class. Talent-based priorities start at level 10."
 -- Two kinds of profile:
 --   simulated  numeric weights measured by the wowsims Forever simulator (https://wowsims.com/forever,
---              MIT licence), copied from its per-spec presets at commit d45287b (2026-11-24) and
+--              MIT licence), copied from its per-spec presets at commit 010d84c (2026-12-06; first copied at d45287b) and
 --              listed in docs/GEAR.md. They are level 60 values against a raid boss.
 --   estimate   no simulator publishes weights for the spec, so the Stats order of its Icy Veins
 --              Forever levelling guide (reviewed 2026-11-11) is turned into rank weights.
@@ -11,7 +11,7 @@ NS.gearLevelNote="Below level 10, gear hints use a simple starter priority for y
 -- as whole percentages, and the simulator weighs them per rating point, so those are multiplied
 -- by the simulator's rating per 1% (ui/sim/constants/mechanics.ts).
 NS.gearStatUnits={hit=10,crit=14,haste=10,expertise=10,dodge=12,parry=15,blockpct=5}
-NS.gearWeightSource={name="wowsims Forever",url="wowsims.com/forever",commit="d45287b",date="2026-11-24"}
+NS.gearWeightSource={name="wowsims Forever",url="wowsims.com/forever",commit="010d84c",date="2026-12-06"}
 NS.gearProfiles = {}
 local caster={caster=true,healer=true}
 -- Rank weights for an estimate. Weapon DPS and armour keep the scales they have always had here.
@@ -109,11 +109,11 @@ sim("PALADIN",3,"Unsealed Wrath",{strength=2.4,agility=1.91,intellect=1.48,spell
  haste=3.53,expertise=5.45,mp5=0.01,dps=14.14},{kind="melee",schools={holy=1.59/1.95},allowance=MELEE})
 -- Hunter. Beast Mastery and Marksmanship stay at range; Survival's melee build has its own preset.
 for spec=1,2 do
- sim("HUNTER",spec,"Turret",{agility=1,intellect=0.64,attack=0.34,hit=1.26,crit=0.87,haste=0.75,mp5=0.41,dps=3.29},
+ sim("HUNTER",spec,"Turret",{agility=1,intellect=0.81,spirit=0.21,attack=0.34,hit=1.32,crit=0.87,haste=0.71,mp5=0.66,dps=3.29},
   {kind="ranged",allowance=RANGED})
 end
-sim("HUNTER",3,"Melee",{agility=1,strength=0.41,intellect=0.7,attack=0.37,hit=2.48,crit=1,haste=0.91,mp5=0.23,
- dps=4.86,dps2=1.18},{kind="melee",allowance=RANGED})
+sim("HUNTER",3,"Melee",{agility=1,strength=0.38,intellect=0.69,attack=0.34,hit=2.32,crit=1.13,haste=0.83,expertise=1.84,
+ mp5=0.22,dps=4.5,dps2=1.08},{kind="melee",allowance=RANGED})
 -- Mage: no simulator weights yet.
 profile("MAGE",1,{"spell","intellect","spirit","crit","hit","stamina","mp5"},{kind="caster",school="arcane"})
 profile("MAGE",2,{"spell","crit","intellect","spirit","hit","stamina","mp5"},{kind="caster",school="fire"})
@@ -123,8 +123,8 @@ sim("WARRIOR",1,"Pre-BiS Arms",{strength=2.2,agility=1.76,attack=1,hit=5.03,hast
  dps=16.71,dps2=0},{kind="melee",allowance=MELEE})
 sim("WARRIOR",2,"Pre-BiS Fury",{strength=2.2,agility=1.7,attack=1,hit=1.69,haste=1.76,crit=2.26,expertise=2.35,
  dps=12.59,dps2=2.66},{kind="melee",allowance=MELEE})
-sim("WARRIOR",3,"Pre-BiS Balanced",{stamina=1.15,strength=0.62,agility=0.66,attack=0.27,hit=0.04,crit=0.43,haste=0.17,
- expertise=2.35,defense=0.53,blockpct=0,block=0.76,dodge=0.29,parry=0.26,armor=0.06,dps=1.42},{kind="tank",shield=true})
+sim("WARRIOR",3,"Pre-BiS Balanced",{stamina=1.15,strength=0.63,agility=0.58,attack=0.27,hit=0.04,crit=0.43,haste=0.26,
+ expertise=2.06,defense=0.41,blockpct=0,block=0.8,dodge=0.11,parry=0.13,armor=0.07,dps=1.38},{kind="tank",shield=true})
 -- Rogue. Combat uses the simulator's default, the slow main hand (Sinister Strike) preset.
 sim("ROGUE",1,"Assassination",{stamina=0.01,agility=2.06,strength=1.1,crit=2.02,haste=1.93,hit=2.8,expertise=2.77,
  attack=1,dps=8.44,dps2=4.16},{kind="melee",allowance=MELEE})
@@ -135,7 +135,8 @@ sim("ROGUE",3,"Subtlety",{stamina=0.01,agility=1.93,strength=1.1,crit=1.63,haste
 -- Priest. The healing trees use the simulator's single-target presets, the closer fit for dungeons.
 sim("PRIEST",1,"Disc Single-Target",{healing=1,crit=0.7,haste=0.15,intellect=0.2,spirit=0.15,mp5=0.4},{kind="healer",allowance=SPELL})
 sim("PRIEST",2,"Holy Single-Target",{healing=1,crit=0.3,haste=0.5,intellect=0.35,spirit=0.3,mp5=0.6},{kind="healer",allowance=SPELL})
-sim("PRIEST",3,"Shadow",{intellect=0.24,spell=1,spirit=0.01,hit=1.14,crit=0.84,haste=0.73},{kind="caster",school="shadow",allowance=SPELL})
+-- The simulator now gives Shadow's haste a slightly negative weight (-0.09): it counts as nothing here.
+sim("PRIEST",3,"Shadow",{intellect=0.26,spell=1,hit=1.2,crit=0.99,haste=0,mp5=0.01},{kind="caster",school="shadow",allowance=SPELL})
 -- Warlock: no simulator weights yet.
 profile("WARLOCK",1,{"spell","crit","spirit","intellect stamina","hit","haste"},{kind="caster",school="shadow"})
 -- Demonology's Searing Pain is Fire and its other spells Shadow; the guide asks for general spell damage.
@@ -143,15 +144,16 @@ profile("WARLOCK",2,{"spell","crit","hit","intellect stamina","spirit","haste"},
 -- Destruction's main attacks are Fire; Shadow Bolt and Shadowburn still use Shadow.
 profile("WARLOCK",3,{"spell","hit","crit","intellect stamina","spirit","haste"},{kind="caster",schools={fire=1,shadow=0.5}})
 -- Druid. Feral's default is Cat; Bear is a scoring focus below. Restoration has no simulator weights yet.
-sim("DRUID",1,"Pre-BiS",{intellect=0.2,spell=1,hit=1.45,crit=0.76,haste=0.95},{kind="caster",schools={arcane=0.68,nature=0.32},allowance=SPELL})
-sim("DRUID",2,"Cat",{strength=0.594,agility=0.655,attack=0.244,hit=0.521,crit=0.506,haste=0.393,expertise=0.49,dps=2.142},
+sim("DRUID",1,"Pre-BiS",{intellect=0.23,spirit=0.02,spell=1,hit=1.15,crit=0.72,haste=1,mp5=0.08},{kind="caster",schools={arcane=0.62,nature=0.38},allowance=SPELL})
+sim("DRUID",2,"Cat",{strength=0.598,agility=0.677,intellect=0.051,spirit=0.021,attack=0.245,hit=0.575,crit=0.53,haste=0.207,
+ expertise=0.55,mp5=0.072,dps=2.168},
  {kind="melee",allowance=CAT})
 profile("DRUID",3,{"healing","intellect","crit","haste","spirit","mp5"},{kind="healer"})
 -- Shaman. Restoration has no simulator weights yet.
 sim("SHAMAN",1,"Default",{intellect=0.19,spirit=0.02,spell=1,hit=1.18,crit=0.61,haste=1.23,mp5=0.04},
  {kind="caster",schools={fire=0.31,nature=0.69},allowance=SPELL})
-sim("SHAMAN",2,"Pre-BiS",{strength=2.2,agility=1.32,intellect=1.99,attack=1,hit=5.2,crit=2.42,haste=2.81,expertise=3.5,
- spell=1.27,dps=14.18},{kind="melee",schools={nature=0.72/1.27},allowance=MELEE})
+sim("SHAMAN",2,"Pre-BiS",{strength=2.2,agility=1.54,intellect=2.21,spirit=0.28,attack=1,hit=7.7,crit=2.91,haste=2.52,
+ expertise=5.02,spell=1.38,dps=14.44},{kind="melee",schools={fire=0.69/1.38,nature=0.69/1.38},allowance=MELEE})
 profile("SHAMAN",3,{"healing","crit","intellect","spirit","mp5","stamina"},{kind="healer"})
 -- What each spec's default profile is best for, in the words quest tooltips use.
 for class, specs in pairs(NS.gearProfiles) do
@@ -206,8 +208,8 @@ focus("WARRIOR", 3, {
  {key="survival", label="Tank Survivability", bestFor="tank survivability",
   order={"stamina armor","defense","block dodge parry","agility","strength attack","dps","hit"}},
  {key="threat", label="Tank Threat", bestFor="tank threat", sim="Pre-BiS Offensive",
-  weights={stamina=1.15,strength=0.62,agility=0.56,attack=0.27,hit=0.06,crit=0.43,haste=0.29,expertise=3.07,
-   defense=0.45,blockpct=0,block=0.63,dodge=0.23,parry=0.22,armor=0.05,dps=1.45}},
+  weights={stamina=1.15,strength=0.62,agility=0.6,attack=0.27,hit=0.07,crit=0.44,haste=0.27,expertise=3.55,
+   defense=0.54,blockpct=0,block=0.78,dodge=0.11,parry=0.17,armor=0.09,dps=1.41}},
  {key="solo", label="Solo Levelling", bestFor="solo damage",
   order={"dps","strength attack","crit agility","hit expertise","stamina","armor"}},
 })
@@ -217,8 +219,8 @@ focus("WARRIOR", 3, {
 focus("DRUID", 2, {
  {key="damage", label="Cat Damage", bestFor="cat damage"},
  {key="balanced", label="Bear Balanced", bestFor="bear tanking", sim="Bear",
-  weights={stamina=1.003,strength=0.486,agility=0.433,attack=0.221,hit=0.688,crit=0.363,haste=0.358,expertise=1.776,
-   defense=0.876,dodge=0.107,armor=0.174,dps=3.093},options={kind="tank"}},
+  weights={stamina=1.02,strength=0.422,agility=0.342,attack=0.192,hit=0.766,crit=0.327,haste=0.283,expertise=1.491,
+   defense=0.445,dodge=0,armor=0.202,dps=2.684},options={kind="tank"}},
  {key="survival", label="Bear Survivability", bestFor="bear survivability",
   order={"armor stamina","defense dodge","agility","strength attack","dps","hit"},options={kind="tank"}},
  {key="threat", label="Bear Threat", bestFor="bear threat",

@@ -11,7 +11,7 @@ NS.trees = {
 -- Concise adaptations of Icy Veins Forever guides. Levels 1-30 reviewed 2026-10-15; the
 -- level 31-60 additions (end of this file) come from the levelling guides as of 2026-11-11.
 -- Shown to players, so they can judge how current the advice is. Update with each review.
-NS.guideReviewed = "Guides last checked 24 November 2026."
+NS.guideReviewed = "Guides last checked 6 December 2026."
 -- Entries are conditional reference steps, never combat-evaluated instructions.
 local function S(name, hint, options)
  local t = options or {}; t.name = name; t.hint = hint; return t
@@ -427,7 +427,8 @@ do
   S("Arcane Explosion","Solo: while kiting until Frost Nova is ready.",{mode=aoe}),
  })
 
- NS.profiles.PRIEST[1].steps={
+ local innerFire=S("Inner Fire","Keep it on yourself, with Power Word: Fortitude, before combat.")
+ NS.profiles.PRIEST[1].steps={innerFire,
   S("Power Word: Shield","Before pulling; protect yourself or the tank.",P2({})),
   S("Holy Fire","Open from range, or on a priority target with Power in Light."),
   S("Mind Blast","Use when ready."),
@@ -437,7 +438,7 @@ do
   S("Holy Nova","AoE damage while farming; expensive for group healing.",{mode=aoe}),
   S("Shoot","Wand to finish and conserve mana."),
  }
- NS.profiles.PRIEST[2].steps={
+ NS.profiles.PRIEST[2].steps={innerFire,
   S("Power Word: Shield","Before pulling; protect yourself or the tank.",P2({})),
   S("Mind Blast","Use when ready."),
   S("Shadow Word: Pain","Apply if the enemy will survive its damage.",P2({})),
@@ -446,7 +447,14 @@ do
   S("Shoot","Wand to finish and conserve mana."),
  }
  put(own("PRIEST",1,"healing"),"Prayer of Healing",S("Holy Nova","Use on a Searing Light proc only when no one needs urgent healing."))
+ for spec=1,2 do
+  local heal=own("PRIEST",spec,"healing")
+  table.insert(heal,1,S("Inner Fire","Keep it on yourself; it helps with the cost of spells like Holy Nova.",{}))
+  put(heal,"Heal",S("Greater Heal","Large heal: time it to land just after a big hit.",P2({})))
+  hint(heal,"Flash Heal","Emergencies only; it costs much more mana.")
+ end
  NS.profiles.PRIEST[3].steps={
+  innerFire,
   S("Shadowform","Stay in it; casting a heal removes it."),
   S("Power Word: Shield","Before pulling; stops spell pushback.",P2({})),
   S("Smite","Pull from range.",{unless="Mind Flay"}),
@@ -527,9 +535,11 @@ do
   S("Seal of Righteousness","Damage seal before Seal of Fury is learned.",{unless="Seal of Fury"}),
   S("Consecration","Keep it down as much as your mana allows; vital for threat on packs.",{min=20}),
   S("Judgement","Use as often as you can; it's off the global cooldown."),
+  S("Holy Wrath","Only when you're not the active tank: Undead or Demons.",P2({mode=aoe})),
   S("Holy Shield","Use as often as you can."),
   S("Exorcism","Packs of Undead or Demons only.",{mode=aoe}),
-  S("Holy Strike","Use on cooldown. With Shieldsworn it also triggers Holy Shield.",{min=6}),
+  S("Holy Strike","Use on cooldown. With Shieldsworn it also triggers Holy Shield; time it for big hits.",{min=6}),
+  S("Hammer of Wrath","Only when you're not the active tank: target below 20% health.",P2({min=44})),
  },"Use a shield. Mana is your limit and Consecration costs the most. Off-tanking, use another seal so Judgement doesn't taunt.")
  local holy=NS.profiles.PALADIN[1]
  holy.steps={
@@ -604,9 +614,10 @@ do
   S("Multi-Shot","Groups: fire before closing in.",P2({mode=aoe})),
   S("Immolation Trap","Place it once in melee; keep its burn on the enemy.",P2({mode=single})),
   S("Summon Hawk","Keep two hawks up if talented.",P2({})),
-  S("Raptor Strike","Use on cooldown."),S("Mongoose Bite","Use on cooldown."),
+  S("Mongoose Bite","Use on cooldown."),S("Strider Kick","Use on cooldown."),
+  S("Raptor Strike","Use on cooldown."),
   S("Explosive Trap","Groups: place it while in melee.",{mode=aoe}),
-  S("Strider Kick","Use on cooldown."),
+  S("Multi-Shot","Weaving: with your melee attacks all on cooldown, step 3 yards out for Multi-Shot and one Auto Shot, then go back in.",P2({})),
  }
  survival.note="Pet attacks first. Ranged: Aspect of the Hawk. Melee: Aspect of the Beast. Keep Improved Tracking on for the target type."
 
@@ -641,13 +652,13 @@ do
   S("Bloodthirst","Keep 30 rage for it without delaying Whirlwind."),
   S("Execute","Target at 20% or less. Above 2,000 attack power, Bloodthirst goes first."),
   reckless,
-  S("Berserker Rage","Use it when you need rage; save it if a Fear is coming.",P2({})),
+  S("Berserker Rage","Use it for rage or fresh Gore Drinker stacks; save it if a Fear is coming.",P2({})),
   S("Overpower","Proc up and under 25 rage: switch to Battle Stance for it.",{mode=single}),
   S("Rend","Apply while in Battle Stance; let the old bleed finish first.",P2({mode=single})),
   S("Hamstring","Spare rage only: fish for Windfury procs and Flurry crits.",P2({mode=single})),cleave,
   S("Heroic Strike","Above 65 rage, keeping enough for Whirlwind and Bloodthirst.",P2({})),
  }
- NS.profiles.WARRIOR[2].note="Use Bloodrage when you need rage, including at the start of a pull. Queue Heroic Strike only above 65 rage."
+ NS.profiles.WARRIOR[2].note="Use Bloodrage when you need rage, including at the start of a pull. Queue Heroic Strike only above 65 rage. Gore Drinker: space out Bloodrage, Berserker Rage and Reckless Swings, and have two stacks before Whirlwind."
  P("WARRIOR",3,"protection-warrior-tank",{
   S("Battle Shout","Keep it up; refresh it before the pull."),S("Defensive Stance","Tank in it once learned."),
   S("Charge","Pull outside combat in Battle Stance, then switch to Defensive Stance."),demo,
@@ -775,7 +786,7 @@ do
   S("Fire Nova","Use on cooldown with a fire totem near the enemies.",{mode=aoe}),
   S("Flame Shock","Keep it on the target; in groups, spread it between enemies.",P2({})),
   S("Rage of the Farseer","Use with trinkets and racials, or save it for a burst."),
-  S("Stormstrike","Use on cooldown."),
+  S("Stormstrike","Use on cooldown, and again at once when Improved Stormstrike resets it."),
   S("Lightning Bolt","Pull with Rank 1. In combat, only at five Maelstrom Weapon stacks.",P2({})),
   S("Earth Shock","When Flame Shock is already up; watch your threat."),
   S("Fire Nova","Use it with a fire totem active.",P2({mode=single})),
@@ -825,7 +836,7 @@ NS.upkeep={
  ["Righteous Fury"]=true,["Seal of Fury"]=true,["Seal of Righteousness"]=true,["Seal of Command"]=true,
  ["Seal of Light"]=true,["Battle Shout"]=true,["Defensive Stance"]=true,["Lightning Shield"]=true,
  ["Water Shield"]=true,["Bear Form"]=true,["Cat Form"]=true,["Stealth"]=true,["Soul Link"]=true,["Shadowform"]=true,
- ["Seal of Wisdom"]=true,["Aspect of the Hawk"]=true,["Aspect of the Beast"]=true,
+ ["Seal of Wisdom"]=true,["Aspect of the Hawk"]=true,["Aspect of the Beast"]=true,["Inner Fire"]=true,
 }
 -- AoE steps that also pay off against two enemies. Cleave mode adds these to the single-target
 -- list; a spec with none of them simply uses its single-target list for two enemies.

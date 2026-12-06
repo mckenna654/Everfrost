@@ -19,7 +19,7 @@ NS.talentData = {
   builds = {
    "000002255144677a7779dd9999ceeefeiiiiilllllmmwwwwwjj", -- beast-mastery
    "iiiiilllllmmjjjpqqqqrrqssuuuuuv0000022551446s77a777", -- marksmanship
-   "iiiiiwwwwwzzAAADDDCCGGGGGLJJKKMMMMMNIFFlllllojjjkqq", -- survival
+   "wwwwwzzAAADDDCCGGGGGLIIJJ0000022iiiiilllllMMMMMNFFK", -- survival
   },
  },
  MAGE = {
@@ -28,7 +28,7 @@ NS.talentData = {
   builds = {
    "0022277666aCC2266eddd4fggggghhh4ikkkkkllllljjmmrumC", -- arcane
    "0022277666aCC2266dddkkkkkllllljjmmrummmsxwwwsyyysvz", -- fire
-   "CCBBBEEEBBJDDDDMMMDLPPHHHICKKORGNNNQQQQQF0033344666", -- frost
+   "CCBBBEEEBBJDDDDMMMDLPPONNNHHHIRCQQQQQKKGGIIA3330044", -- frost
   },
  },
  WARRIOR = {
@@ -36,7 +36,7 @@ NS.talentData = {
   ranks = {["0"]=3, ["1"]=5, ["2"]=3, ["3"]=2, ["4"]=3, ["5"]=2, ["6"]=1, ["7"]=3, ["8"]=1, ["9"]=3, ["A"]=5, ["B"]=5, ["C"]=3, ["D"]=3, ["E"]=1, ["F"]=2, ["G"]=3, ["H"]=3, ["I"]=3, ["J"]=1, ["K"]=2, ["L"]=2, ["M"]=1, ["N"]=3, ["O"]=5, ["P"]=1, ["Q"]=1, ["a"]=2, ["b"]=2, ["c"]=1, ["d"]=5, ["e"]=2, ["f"]=3, ["g"]=1, ["h"]=5, ["i"]=5, ["j"]=5, ["k"]=5, ["l"]=3, ["m"]=1, ["n"]=3, ["o"]=5, ["p"]=2, ["q"]=5, ["r"]=2, ["s"]=2, ["t"]=1, ["u"]=2, ["v"]=3, ["w"]=2, ["x"]=1, ["y"]=2, ["z"]=5},
   builds = {
    "22211553344467789997cbbddeedddgiiiiijjjjjqqqqqQyyaa", -- arms
-   "iiiiikkkkklllqqoooootQssqppvvvx2221133554446yyqq777", -- fury
+   "iiiiikkkkklllnnoooootnwwQppvvvxss11111334446yyqqqqq", -- fury
    "zzzzzCCCDDFFDEHJIIIHNNNMHOOOOOP222iiiiikkkkkqqqqqQ1", -- protection
   },
  },
@@ -46,7 +46,7 @@ NS.talentData = {
   builds = {
    "1122233322c8855a9999gRRRRfffR9dAAAAAhhhjjmmmkkk66nn", -- assassination
    "iihhhmmlllom66nrvvwwtuuuusssssxuwSS1122233322c8855a", -- combat
-   "AAAAAEEEBBKKKJLGByyyNiiMFFFPPPPPQhhh1122233322c8855", -- subtlety
+   "AAAAAyyyLLJFFFKGKKzzNMBBBPPPPPQii2222233355chhhmmm5", -- subtlety
   },
  },
  PRIEST = {
@@ -55,7 +55,7 @@ NS.talentData = {
   builds = {
    "11BBBBBiii00000555aaa55999d7effffgfgg7hkkkkkmmmmm78", -- discipline
    "11BBBBBiiijjj22255555aaammmmnpmkkssrrrvuuwwxxxwwyw8", -- holy
-   "11BBBBBDDCCCGHHCEJIIIIIMMLKOOOOOP22255555aaaiiiKKzz", -- shadow
+   "11BBBBBDDCCCGHHCzJIIIIIMMKKOOOOOP22222555aaaiiiKLzz", -- shadow
   },
  },
  WARLOCK = {
@@ -68,10 +68,10 @@ NS.talentData = {
   },
  },
  DRUID = {
-  names = {["0"]="Improved Wrath", ["1"]="Genesis", ["2"]="Moonglow", ["3"]="Improved Moonfire", ["4"]="Nature's Majesty", ["5"]="Nature's Reach", ["6"]="Improved Entangling Roots", ["7"]="Nature's Splendor", ["8"]="Insect Swarm", ["9"]="Vengeance", ["A"]="Nature's Focus", ["B"]="Heart of the Wild", ["C"]="Naturalist", ["D"]="Reflection", ["E"]="Natural Shapeshifter", ["F"]="Subtlety", ["G"]="Gift of Nature", ["H"]="Bloom", ["I"]="Tranquil Spirit", ["J"]="Improved Rejuvenation", ["K"]="Swiftmend", ["L"]="Nature's Swiftness", ["M"]="Living Spirit", ["N"]="Improved Tranquility", ["O"]="Improved Regrowth", ["P"]="Wild Growth", ["a"]="Improved Starfire", ["b"]="Overgrowth", ["c"]="Nature's Grace", ["d"]="Eclipse", ["e"]="Moonfury", ["f"]="Moonkin Form", ["g"]="Ferocity", ["h"]="Furor", ["i"]="Feral Swiftness", ["j"]="Feral Instinct", ["k"]="Brutal Impact", ["l"]="Thick Hide", ["m"]="Shredding Attacks", ["n"]="Savage Fury", ["o"]="Feral Charge", ["p"]="Sharpened Claws", ["q"]="Predatory Discipline", ["r"]="Lacerate", ["s"]="Predatory Strikes", ["t"]="Blood Frenzy", ["u"]="Shifting Power", ["v"]="Leader of the Pack", ["w"]="Natural Instinct", ["x"]="Natural Reaction", ["y"]="Rend and Tear", ["z"]="Primal Bite"},
-  ranks = {["0"]=5, ["1"]=5, ["2"]=3, ["3"]=2, ["4"]=2, ["5"]=2, ["6"]=3, ["7"]=1, ["8"]=1, ["9"]=5, ["A"]=5, ["B"]=5, ["C"]=5, ["D"]=3, ["E"]=3, ["F"]=3, ["G"]=5, ["H"]=1, ["I"]=5, ["J"]=3, ["K"]=1, ["L"]=1, ["M"]=3, ["N"]=2, ["O"]=5, ["P"]=1, ["a"]=5, ["b"]=2, ["c"]=1, ["d"]=3, ["e"]=5, ["f"]=1, ["g"]=5, ["h"]=5, ["i"]=2, ["j"]=3, ["k"]=2, ["l"]=3, ["m"]=3, ["n"]=2, ["o"]=1, ["p"]=2, ["q"]=1, ["r"]=1, ["s"]=3, ["t"]=2, ["u"]=1, ["v"]=1, ["w"]=2, ["x"]=5, ["y"]=5, ["z"]=1},
+  names = {["0"]="Starlight Wrath", ["1"]="Genesis", ["2"]="Moonglow", ["3"]="Moon and Stars", ["4"]="Nature's Majesty", ["5"]="Nature's Reach", ["6"]="Improved Entangling Roots", ["7"]="Nature's Splendor", ["8"]="Insect Swarm", ["9"]="Vengeance", ["A"]="Nature's Focus", ["B"]="Heart of the Wild", ["C"]="Naturalist", ["D"]="Reflection", ["E"]="Natural Shapeshifter", ["F"]="Subtlety", ["G"]="Gift of Nature", ["H"]="Bloom", ["I"]="Tranquil Spirit", ["J"]="Improved Rejuvenation", ["K"]="Swiftmend", ["L"]="Nature's Swiftness", ["M"]="Living Spirit", ["N"]="Improved Tranquility", ["O"]="Improved Regrowth", ["P"]="Wild Growth", ["a"]="Improved Starfire", ["b"]="Overgrowth", ["c"]="Nature's Grace", ["d"]="Eclipse", ["e"]="Dreamstate", ["f"]="Moonkin Form", ["g"]="Ferocity", ["h"]="Furor", ["i"]="Feral Swiftness", ["j"]="Feral Instinct", ["k"]="Brutal Impact", ["l"]="Thick Hide", ["m"]="Shredding Attacks", ["n"]="Savage Fury", ["o"]="Feral Charge", ["p"]="Sharpened Claws", ["q"]="Predatory Discipline", ["r"]="Lacerate", ["s"]="Predatory Strikes", ["t"]="Blood Frenzy", ["u"]="Shifting Power", ["v"]="Leader of the Pack", ["w"]="Natural Instinct", ["x"]="Natural Reaction", ["y"]="Rend and Tear", ["z"]="Primal Bite"},
+  ranks = {["0"]=5, ["1"]=5, ["2"]=3, ["3"]=2, ["4"]=2, ["5"]=2, ["6"]=3, ["7"]=1, ["8"]=1, ["9"]=5, ["A"]=5, ["B"]=5, ["C"]=5, ["D"]=3, ["E"]=3, ["F"]=3, ["G"]=5, ["H"]=1, ["I"]=5, ["J"]=3, ["K"]=1, ["L"]=1, ["M"]=3, ["N"]=2, ["O"]=5, ["P"]=1, ["a"]=2, ["b"]=2, ["c"]=1, ["d"]=3, ["e"]=5, ["f"]=1, ["g"]=5, ["h"]=5, ["i"]=2, ["j"]=3, ["k"]=2, ["l"]=3, ["m"]=3, ["n"]=2, ["o"]=1, ["p"]=2, ["q"]=1, ["r"]=1, ["s"]=3, ["t"]=2, ["u"]=1, ["v"]=1, ["w"]=2, ["x"]=5, ["y"]=5, ["z"]=1},
   builds = {
-   "00000AAAAADDD554427223381111c1CCCCCdddeeeeefaaaaa99", -- balance
+   "0000055244722118AAAAADDD1113cddd3aa999f99CCHCCCBBBB", -- balance
    "gggggjjjiionnpprttqsvwwssyyyyyzuBBBBBCCCCC111115544", -- feral
    "00000AAAAADDD55442722118CCHCCCGKGGGGLMMMJJJOOOOOP11", -- restoration
   },
@@ -81,7 +81,7 @@ NS.talentData = {
   ranks = {["0"]=5, ["1"]=5, ["2"]=3, ["3"]=5, ["4"]=3, ["5"]=3, ["6"]=1, ["7"]=3, ["8"]=2, ["9"]=3, ["A"]=3, ["B"]=3, ["C"]=5, ["D"]=2, ["E"]=3, ["F"]=3, ["G"]=1, ["H"]=5, ["I"]=5, ["J"]=1, ["K"]=3, ["L"]=1, ["M"]=5, ["N"]=1, ["a"]=1, ["b"]=2, ["c"]=1, ["d"]=3, ["e"]=5, ["f"]=1, ["g"]=2, ["h"]=5, ["i"]=5, ["j"]=2, ["k"]=3, ["l"]=2, ["m"]=3, ["n"]=3, ["o"]=1, ["p"]=3, ["q"]=5, ["r"]=5, ["s"]=1, ["t"]=1, ["u"]=2, ["v"]=2, ["w"]=5, ["x"]=1, ["y"]=5, ["z"]=5},
   builds = {
    "111114445565000a8899cddd9eeeeefzzzzzAAADDGhhhhh00ii", -- elemental
-   "hhhhhkkkiionnnisllrrvvuutzzzzzAAArrrwwwwwx111112225", -- enhancement
+   "hhhhhkkkiionnnisllrrvvtzzzzzAAAuuwCCG11111222556rrr", -- enhancement
    "zzzzzAAAyyGyyyFJHHHHLKKKHMMMMMNFFEEEhhhhhIIIIIiiiii", -- restoration
   },
  },

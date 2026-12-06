@@ -115,3 +115,10 @@ nameplates on** (Interface > Names, or V).
     spend: open talents, look at the NEXT highlight, spend the point, close the window with the
     controller. Movement, the D-pad and the face buttons all still work, and no "Interface action
     failed because of an AddOn" line appears in chat. Repeat after closing bags and a vendor.
+32. **December guide refresh.** On a Balance Druid at level 10 or more, open talents: the NEXT
+    highlight lands on a talent, and its tooltip names the same talent (Starlight Wrath, Moon and
+    Stars and Dreamstate are the renamed ones). If no highlight shows, the game names them
+    differently. On a Priest without
+    Inner Fire, the HUD shows an Inner Fire reminder; with it up, the reminder goes. Healing as
+    Discipline or Holy, Greater Heal shows after Heal once learned. `/everfrost spellids` lists
+    Inner Fire and Greater Heal with IDs.

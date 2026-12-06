@@ -587,11 +587,21 @@ assert(has('WARRIOR',1,40,late,'Mortal Strike') and not has('WARRIOR',2,40,late,
 assert(has('WARRIOR',1,40,late,'Sweeping Strikes','aoe') and not has('WARRIOR',1,40,late,'Sweeping Strikes','single'))
 assert(order('WARRIOR',2,40,'Whirlwind','Bloodthirst') and not has('WARRIOR',1,40,late,'Bloodthirst'))
 assert(has('WARRIOR',3,40,late,'Shield Slam') and not has('WARRIOR',3,40,late,'Execute') and has('WARRIOR',0,40,late,'Execute'))
-assert(not has('PALADIN',3,43,late,'Hammer of Wrath') and has('PALADIN',3,44,late,'Hammer of Wrath') and not has('PALADIN',2,60,late,'Hammer of Wrath'))
+assert(not has('PALADIN',3,43,late,'Hammer of Wrath') and has('PALADIN',3,44,late,'Hammer of Wrath') and has('PALADIN',2,60,late,'Hammer of Wrath') and not has('PALADIN',2,43,late,'Hammer of Wrath'))
+-- Protection (rotation page of 27 Nov 2026): Hammer of Wrath and Holy Wrath only when off-tanking, so never NOW on their own.
+for _,name in ipairs({'Hammer of Wrath','Holy Wrath'}) do for _,step in ipairs(NS.profiles.PALADIN[2].steps) do if step.name==name then assert(step.proc,name) end end end
+-- Priests (rotation pages of 29 Nov 2026): Inner Fire is an upkeep reminder; Greater Heal follows Heal for both healers.
+assert(NS.upkeep['Inner Fire'])
+for _,name in ipairs({'Inner Fire','Heal','Greater Heal'}) do late[name]={id=1,level=1} end
+for spec=1,2 do assert(order('PRIEST',spec,40,'Heal','Greater Heal','single','heal') and has('PRIEST',spec,40,late,'Inner Fire','single','heal')) end
+assert(has('PRIEST',3,40,late,'Inner Fire') and not has('PRIEST',3,40,late,'Greater Heal','single','heal'))
+for _,name in ipairs({'Inner Fire','Heal','Greater Heal'}) do late[name]=nil end
+-- Survival weaving (30 Nov 2026): Multi-Shot after the melee attacks on one target too; the AoE wording still wins in AoE.
+assert(order('HUNTER',3,40,'Raptor Strike','Multi-Shot','single','melee'))
 assert(has('PALADIN',1,52,late,"Light's Vigil",'single','heal') and not has('PALADIN',1,52,late,"Light's Vigil",'single','damage'))
 assert(has('HUNTER',2,40,late,'Sniper Shot') and not has('HUNTER',1,40,late,'Sniper Shot'))
 assert(has('HUNTER',1,40,late,'Volley','aoe') and not has('HUNTER',1,40,late,'Volley','single'))
-assert(order('HUNTER',3,40,'Raptor Strike','Mongoose Bite','single','melee') and not has('HUNTER',3,40,late,'Arcane Shot','single','melee') and has('HUNTER',3,40,late,'Explosive Trap','aoe','melee'))
+assert(order('HUNTER',3,40,'Mongoose Bite','Raptor Strike','single','melee') and order('HUNTER',3,40,'Strider Kick','Raptor Strike','single','melee') and not has('HUNTER',3,40,late,'Arcane Shot','single','melee') and has('HUNTER',3,40,late,'Explosive Trap','aoe','melee'))
 assert(order('MAGE',2,40,'Scorch','Frostfire Bolt') and not has('MAGE',3,40,late,'Scorch') and has('MAGE',1,40,late,'Arcane Wrath'))
 assert(has('MAGE',3,40,late,'Ice Barrier','aoe'))
 for spec=0,3 do assert(order('ROGUE',spec,30,'Stealth','Cheap Shot')) end
