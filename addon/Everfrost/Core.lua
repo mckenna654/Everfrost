@@ -182,6 +182,8 @@ NS.baseIDs={
  ["Expose Armor"]=8647,["Cold Blood"]=14177,["Adrenaline Rush"]=13750,["Premeditation"]=14183,["Death Mark"]=1316709,
  ["Shank"]=1329549,["Blind"]=2094,
  ["Earthbind Totem"]=2484,["Nature's Swiftness"]=16188,["Lightning Mastery"]=16582,["Rage of the Farseer"]=425336,["Fire Nova"]=8349,
+ -- 6 December 2026 guide review (rank 1).
+ ["Inner Fire"]=588,["Greater Heal"]=2060,
 }
 -- Localized names never change during a session. Cache a class's map only once
 -- every known ID has resolved, so late-loading spell data is still picked up.

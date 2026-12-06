@@ -78,6 +78,21 @@ Seventeen talent trees now score gear with numeric stat weights from the **wowsi
 
 At that commit the simulator had no weights for Mage, Warlock, Holy Paladin, Protection Paladin, Restoration Druid or Restoration Shaman (`epWeights: new Stats()` in their `spec.ts`). Wowhead's Forever stat pages for those specs were read in the browser the same day: they give a stat order without numbers, and the Fire Mage page describes its order as speculative. Those ten trees keep the Icy Veins order as an Everfrost estimate. Other Forever tools that publish weights (Pawn's defaults, MythicSim, several small addons) were found but not used: wowsims is the only one with open, per-preset measurements and a licence that allows copying. Check the simulator again before each release; presets change as it is corrected. The full table and how the numbers are converted are in docs/GEAR.md.
 
+## December 6 guide review
+
+All 27 rotation pages (`<spec>-pve-rotation-cooldowns-abilities`), levelling guides and stat pages were checked on December 6, 2026 in the user's browser, using each page's date and Changelog section. Changed since the November 24 review:
+
+| Page | Change | Everfrost |
+| --- | --- | --- |
+| Protection Paladin rotation (27 Nov, "Rotation updated") | Hammer of Wrath and Holy Wrath when not actively tanking; Holy Wrath in the AoE list for Undead/Demons; Shieldsworn makes Holy Strike a defensive to time with boss mechanics. | Holy Wrath and Hammer of Wrath added as `proc` steps; Holy Strike hint. |
+| Discipline and Holy Priest rotation (29 Nov, Inner Fire and Greater Heal) | Inner Fire before combat; Greater Heal timed to land after a big hit; Flash Heal for emergencies only. | Inner Fire as an upkeep reminder (all three Priest trees); Greater Heal after Heal (ID 2060, rank 1); Inner Fire ID 588 (rank 1). |
+| Survival rotation (30 Nov, weaving) | A weaving list: Mongoose Bite, Strider Kick, Raptor Strike, then 3 yards out for Multi-Shot and one Auto Shot. The melee list uses the same order. | Melee list reordered; a weaving Multi-Shot step (`proc`). |
+| Fury levelling (16 Nov, Gore Drinker) | Space out Gore Drinker activators; two stacks before Whirlwind. | Berserker Rage hint and Fury note. |
+| Enhancement levelling (21 Nov) | React to Improved Stormstrike resets. | Stormstrike hint. |
+| Balance levelling (26 Nov, "Balance-tree revamp") | New build for game build 71139's Balance talents. | TalentData.lua (see `scripts/talent-data.py`). |
+
+Talent builds: seven of the 27 embedded calculators changed (Survival, Frost, Fury, Subtlety, Shadow, Balance, Enhancement). Only the Balance talent list changed (Starlight Wrath, Moon and Stars, Dreamstate, Improved Starfire 2 ranks); every other class's list matches the November 11 data. The other rotation pages are still dated November 4 to 20 and were read on November 24. The Stats sections of the ten estimated trees' levelling guides and the Holy Paladin stat page (27 Nov) still give the orders in GearProfiles.lua. Other levelling-guide changes since November 11 are zones, gear and professions.
+
 ## December 6 stat weight refresh
 
 The wowsims presets were copied again on December 6, 2026 from commit `010d84c697afa6943ec62a0eb5cf1ff67ec136c7` (game build 1.60.1.71309 and the December 4 hotfixes). Changed: Protection Warrior (Balanced and Offensive), all three Hunter presets, Shadow, Balance, Cat, Bear and Enhancement. Unchanged: Arms, Fury, the three Rogue presets, Retribution, Discipline, Holy Priest and Elemental. Notes:

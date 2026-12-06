@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased — December guide refresh
+
+- **Guides rechecked on 6 December.** Every Icy Veins Forever rotation and levelling page was checked for changes since 24 November. What changed:
+    - **Protection Paladin:** Holy Wrath and Hammer of Wrath appear for when you're not the active tank (Holy Wrath against Undead and Demons only). Holy Strike's hint says to time it for big hits, because with Shieldsworn it also triggers Holy Shield.
+    - **Discipline and Holy Priest:** Greater Heal is in the healing list, to land just after a big hit, and Flash Heal is kept for emergencies. Inner Fire is a reminder for all three Priest trees, shown only when it's missing.
+    - **Survival Hunter (melee):** Mongoose Bite and Strider Kick now come before Raptor Strike, as the guide has it. For melee weaving, a Multi-Shot step reminds you to step 3 yards out for one Multi-Shot and one Auto Shot when your melee attacks are all on cooldown.
+    - **Fury Warrior:** the hints cover Gore Drinker: space out Bloodrage, Berserker Rage and Reckless Swings, and have two stacks before Whirlwind.
+    - **Enhancement Shaman:** Stormstrike's hint says to use it again at once when Improved Stormstrike resets it.
+- **Talent builds.** Seven levelling builds changed and are updated: Survival, Frost, Fury, Subtlety, Shadow, Balance and Enhancement. Forever's game update reworked the Balance tree, so the talent highlight now knows Starlight Wrath, Moon and Stars and Dreamstate, and Improved Starfire's two ranks.
+- **Stat weights.** The wowsims numbers were copied again (6 December, after the game's 4 December hotfixes). Protection Warrior, all three Hunter trees, Shadow, Balance, Cat, Bear and Enhancement changed. Shadow's simulator now gives Haste a slightly negative value; Everfrost counts it as zero. Mage, Warlock, Holy and Protection Paladin and the Restoration healers still have no simulator numbers, and their Icy Veins stat orders haven't changed.
+
+Simulated-client tests and the Lua lint pass. Not seen in game.
+
 ## 0.10.2 — Safer with a controller
 
 - **Safer with a controller.** The talent highlight no longer creates anything inside the game's talent window; it is drawn directly on the talent button instead. Forever's built-in controller navigation reacts when an addon adds a frame to an open window, and the game's own code warns this can leave the controller stuck in menu navigation until a reload. Everfrost also no longer replaces the game's list of windows that Escape and the controller's back button close; it only adds to it.

@@ -1,11 +1,18 @@
 #!/usr/bin/env python3
 """Writes addon/Everfrost/TalentData.lua from the Icy Veins WoW Forever talent calculator data.
 
-The data below was read on 2026-11-11 from each levelling guide's embedded calculator
+The data below was read on 2026-11-11 and rechecked on 2026-12-06 from each levelling guide's embedded calculator
 (https://www.icy-veins.com/wow-forever/<spec>-<class>-leveling): one character per talent
 point in the order the guide takes them, level 10 to 60, and each class's talent list
 (https://www.icy-veins.com/wow-forever/<class>-talent-calculator). Re-read both and rerun
 this script when the guides change their builds.
+
+2026-12-06: seven builds changed (Survival, Frost, Fury, Subtlety, Shadow, Balance, Enhancement).
+Game build 71139 reworked the Balance tree: Improved Wrath became Starlight Wrath, Improved
+Moonfire became Moon and Stars, Moonfury became Dreamstate and Improved Starfire went from 5 ranks
+to 2. Shadow's guide now shows three calculators; the first (51 points) is its levelling build.
+The class talent lists come from https://static.icy-veins.com/r2/icydb/wowf/talents/<build>/<class>.json,
+which each calculator loads; the build is the suffix after "~" in the calculator's points string.
 """
 import pathlib, re, sys
 
@@ -15,27 +22,27 @@ paladin protection yyyyyBBBzzFFiiiiijjjppoothhqnnnlwuuuuuvvvlmlllDDDHh
 paladin retribution xxxxxzzBBBFFEDDHIIIDJJJKCLLLLLNOOOOO77444AA4488ccCC
 hunter beast-mastery 000002255144677a7779dd9999ceeefeiiiiilllllmmwwwwwjj
 hunter marksmanship iiiiilllllmmjjjpqqqqrrqssuuuuuv0000022551446s77a777
-hunter survival iiiiiwwwwwzzAAADDDCCGGGGGLJJKKMMMMMNIFFlllllojjjkqq
+hunter survival wwwwwzzAAADDDCCGGGGGLIIJJ0000022iiiiilllllMMMMMNFFK
 mage arcane 0022277666aCC2266eddd4fggggghhh4ikkkkkllllljjmmrumC
 mage fire 0022277666aCC2266dddkkkkkllllljjmmrummmsxwwwsyyysvz
-mage frost CCBBBEEEBBJDDDDMMMDLPPHHHICKKORGNNNQQQQQF0033344666
+mage frost CCBBBEEEBBJDDDDMMMDLPPONNNHHHIRCQQQQQKKGGIIA3330044
 warrior arms 22211553344467789997cbbddeedddgiiiiijjjjjqqqqqQyyaa
-warrior fury iiiiikkkkklllqqoooootQssqppvvvx2221133554446yyqq777
+warrior fury iiiiikkkkklllnnoooootnwwQppvvvxss11111334446yyqqqqq
 warrior protection zzzzzCCCDDFFDEHJIIIHNNNMHOOOOOP222iiiiikkkkkqqqqqQ1
 rogue assassination 1122233322c8855a9999gRRRRfffR9dAAAAAhhhjjmmmkkk66nn
 rogue combat iihhhmmlllom66nrvvwwtuuuusssssxuwSS1122233322c8855a
-rogue subtlety AAAAAEEEBBKKKJLGByyyNiiMFFFPPPPPQhhh1122233322c8855
+rogue subtlety AAAAAyyyLLJFFFKGKKzzNMBBBPPPPPQii2222233355chhhmmm5
 priest discipline 11BBBBBiii00000555aaa55999d7effffgfgg7hkkkkkmmmmm78
 priest holy 11BBBBBiiijjj22255555aaammmmnpmkkssrrrvuuwwxxxwwyw8
-priest shadow 11BBBBBDDCCCGHHCEJIIIIIMMLKOOOOOP22255555aaaiiiKKzz
+priest shadow 11BBBBBDDCCCGHHCzJIIIIIMMKKOOOOOP22222555aaaiiiKLzz
 warlock affliction 111122222366999bbaaadjjjjjllnnnqaa30fffffg0eee55577
 warlock demonology kkkkkoonnnrrmmmuuutqwxxxlyyyyyz111122222066999aaaaa
 warlock destruction CCCCCFFFFFHAAGGKIIIJNNNMJOOOOOPJ1111jjjjjllnnnq00GG
-druid balance 00000AAAAADDD554427223381111c1CCCCCdddeeeeefaaaaa99
+druid balance 0000055244722118AAAAADDD1113cddd3aa999f99CCHCCCBBBB
 druid feral gggggjjjiionnpprttqsvwwssyyyyyzuBBBBBCCCCC111115544
 druid restoration 00000AAAAADDD55442722118CCHCCCGKGGGGLMMMJJJOOOOOP11
 shaman elemental 111114445565000a8899cddd9eeeeefzzzzzAAADDGhhhhh00ii
-shaman enhancement hhhhhkkkiionnnisllrrvvuutzzzzzAAArrrwwwwwx111112225
+shaman enhancement hhhhhkkkiionnnisllrrvvtzzzzzAAAuuwCCG11111222556rrr
 shaman restoration zzzzzAAAyyGyyyFJHHHHLKKKHMMMMMNFFEEEhhhhhIIIIIiiiii
 """
 
@@ -76,7 +83,7 @@ demonology=h:improved-health-funnel:2,i:improved-imp:3,j:demonic-embrace:5,k:unh
 destruction=A:destructive-reach:2,B:improved-shadow-bolt:5,C:bane:5,D:molten-skin:5,E:cataclysm:3,F:aftermath:5,G:ruin:5,H:shadowburn:1,I:intensity:3,J:agonizing-flames:3,K:conflagrate:1,L:pyroclasm:2,M:bane-of-havoc:1,N:fire-and-brimstone:3,O:shadow-and-flame:5,P:incinerate:1
 """,
 "druid": """
-balance=0:improved-wrath:5,1:genesis:5,2:moonglow:3,3:improved-moonfire:2,4:natures-majesty:2,5:natures-reach:2,6:improved-entangling-roots:3,7:natures-splendor:1,8:insect-swarm:1,9:vengeance:5,a:improved-starfire:5,b:overgrowth:2,c:natures-grace:1,d:eclipse:3,e:moonfury:5,f:moonkin-form:1
+balance=0:starlight-wrath:5,1:genesis:5,2:moonglow:3,3:moon-and-stars:2,4:natures-majesty:2,5:natures-reach:2,6:improved-entangling-roots:3,7:natures-splendor:1,8:insect-swarm:1,9:vengeance:5,a:improved-starfire:2,b:overgrowth:2,c:natures-grace:1,d:eclipse:3,e:dreamstate:5,f:moonkin-form:1
 feral=g:ferocity:5,h:furor:5,i:feral-swiftness:2,j:feral-instinct:3,k:brutal-impact:2,l:thick-hide:3,m:shredding-attacks:3,n:savage-fury:2,o:feral-charge:1,p:sharpened-claws:2,s:predatory-strikes:3,r:lacerate:1,q:predatory-discipline:1,t:blood-frenzy:2,v:leader-of-the-pack:1,w:natural-instinct:2,y:rend-and-tear:5,x:natural-reaction:5,z:primal-bite:1,u:shifting-power:1
 restoration=A:natures-focus:5,B:heart-of-the-wild:5,C:naturalist:5,D:reflection:3,E:natural-shapeshifter:3,F:subtlety:3,G:gift-of-nature:5,H:bloom:1,I:tranquil-spirit:5,J:improved-rejuvenation:3,K:swiftmend:1,L:natures-swiftness:1,M:living-spirit:3,N:improved-tranquility:2,O:improved-regrowth:5,P:wild-growth:1
 """,
