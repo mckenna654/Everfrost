@@ -40,6 +40,7 @@ local function tooltip(self)
  elseif self.role=="reminder" then
   GameTooltip:AddLine("Missing buff: put it back up before the pull.",1,0.82,0,true)
  end
+ if row.debut then GameTooltip:AddLine("New spell: you learned this recently. It keeps the NEW tag for a few fights.",0.55,0.95,0.6,true) end
  if row.hint then GameTooltip:AddLine(row.hint,0.85,0.9,1,true) end
  if row.usable==false then GameTooltip:AddLine(row.noPower and "Not enough mana, rage or energy." or "Not usable right now.",1,0.4,0.4,true) end
  GameTooltip:Show()
@@ -53,6 +54,11 @@ local function makeIcon(parent,role)
  b.edge:SetColorTexture(0,0,0,0.85)
  b.icon=b:CreateTexture(nil,"ARTWORK"); b.icon:SetAllPoints(); b.icon:SetTexCoord(0.08,0.92,0.08,0.92)
  b.cd=CreateFrame("Cooldown",nil,b,"CooldownFrameTemplate"); b.cd:SetAllPoints(); b.cd:SetDrawEdge(false)
+ -- A spell learned in the last few fights says so, on a dark strip along the icon's top.
+ b.newBack=b:CreateTexture(nil,"OVERLAY"); b.newBack:SetPoint("TOPLEFT",0,0); b.newBack:SetPoint("TOPRIGHT",0,0)
+ b.newBack:SetHeight(11); b.newBack:SetColorTexture(0,0,0,0.7); b.newBack:Hide()
+ b.newText=b:CreateFontString(nil,"OVERLAY","GameFontNormalSmall"); b.newText:SetPoint("TOP",0,-1)
+ b.newText:SetText("NEW"); b.newText:SetTextColor(0.55,0.95,0.6); b.newText:Hide()
  if b.cd.SetHideCountdownNumbers then b.cd:SetHideCountdownNumbers(role~="now") end
  b:SetScript("OnEnter",tooltip)
  b:SetScript("OnLeave",function() GameTooltip:Hide() end)
@@ -91,6 +97,7 @@ local function setIcon(b,row,size)
   if row.noPower then b.icon:SetVertexColor(0.5,0.6,1) else b.icon:SetVertexColor(0.7,0.7,0.7) end
  else b.icon:SetDesaturated(false); b.icon:SetVertexColor(1,1,1) end
  b:SetAlpha(row.major and 0.7 or 1)
+ b.newBack:SetShown(row.debut==true); b.newText:SetShown(row.debut==true)
  b:Show()
 end
 
@@ -99,7 +106,8 @@ local function cooldown(b)
  local result=NS.Call(C_Spell and C_Spell.GetSpellCooldownDuration,b.spellID,true)
  local duration=result and result[1]
  -- Duration objects go straight to the widget; they are never read here.
- if duration and b.cd.SetCooldownFromDurationObject then b.cd:SetCooldownFromDurationObject(duration)
+ if duration and b.cd.SetCooldownFromDurationObject then
+  b.cd:SetCooldownFromDurationObject(duration); NS.Witness("cooldownSweep")
  else b.cd:Clear() end
 end
 -- Icons take the mouse only when tooltips are wanted, so the HUD never eats a click in combat.

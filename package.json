@@ -4,7 +4,7 @@
   "private": true,
   "description": "WoW Forever rotation guides, gear upgrades and Need/Greed highlights",
   "scripts": {
-    "test": "node tests/check.cjs && node tests/gear.cjs && node tests/gear-verdicts.cjs && node tests/talents.cjs && node tests/hud.cjs",
+    "test": "node tests/check.cjs && node tests/gear.cjs && node tests/gear-verdicts.cjs && node tests/talents.cjs && node tests/hud.cjs && node tests/api-census.cjs",
     "build": "node scripts/build.cjs"
   },
   "dependencies": {

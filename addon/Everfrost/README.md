@@ -56,9 +56,11 @@ From level 10, the next talent in the Icy Veins levelling build that you can act
 | `/everfrost gear` / `gear on` / `gear off` | Stat order; gear marks on or off |
 | `/everfrost talents` / `talents on` / `talents off` | Next talents; highlights on or off |
 | `/everfrost refresh` / `status` / `source` / `spellids` | Rescan; diagnostics; guide link; spell IDs to report |
+| `/everfrost soon` | Guide spells your spellbook shows for a later level |
+| `/everfrost proof` / `report` | What this version has been seen doing in your game; a line to paste into a bug report |
 
 ## Sources
 
 Rotations follow the Icy Veins WoW Forever rotation pages as read on 24 November 2026 and rechecked on 6 December 2026, with levelling-guide steps for levels 31–60 kept where the max-level pages don't cover them. See SOURCES.md for every link and change. Unofficial; not affiliated with Icy Veins or Blizzard. No third-party addon libraries are required.
 
-Tested against a simulated client only. Please report problems with `/everfrost status`, your client build and any Lua error.
+Tested against a simulated client only. To report a problem, type `/everfrost report`, copy the line it shows, and paste it into a new issue at https://github.com/mckenna654/Everfrost/issues with a sentence about what looked wrong.

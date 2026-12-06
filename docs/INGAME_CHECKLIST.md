@@ -5,6 +5,11 @@ a low-level character (about 20 minutes) and record the result in `docs/HANDOFF.
 changelog entry. Anything not checked ships as a beta tag (`v0.7.0-beta.1`), which CurseForge
 labels as beta, or is named in the changelog as not seen.
 
+Since 0.12, Everfrost notes many of these itself the first time they happen in game: run
+`/everfrost proof`, or read the saved-variables file with `scripts/evidence.cjs` (see
+[RELEASING.md](RELEASING.md)). That proves something was drawn or detected, not that it looked
+right: the look, the wording and anything marked "by eye" below still need a person.
+
 ## Every release
 
 1. **Loads cleanly.** Log in with Lua errors shown (`/console scriptErrors 1`). No error on login,
@@ -29,9 +34,9 @@ labels as beta, or is named in the changelog as not seen.
 
 ## Once
 
-12. **Spell IDs.** On characters that know them, run `/everfrost spellids` and add the IDs it
-    prints to `baseIDs` in `addon/Everfrost/Core.lua` (seventeen guide spells still match by English
-    name only: see the test in `tests/check.cjs`).
+12. **Spell IDs.** Now collected automatically: `scripts/evidence.cjs` prints the IDs each
+    character's spellbook had for guide spells with no ID on record. Add them to `baseIDs` in
+    `addon/Everfrost/Core.lua` (`/everfrost spellids` still prints them in game).
 13. **Levels 31–60.** On a higher-level character, the new abilities show once learned and plate or mail counts as wearable from 40.
 14. **Key bindings and new characters.** Key Bindings > AddOns > Everfrost: show/hide the HUD, step through modes, and AUTO/ST/CLV/AOE each work. A new character starts with the size, opacity and HUD layout last used on another.
 15. **Talent window.** Open talents (N) with a point to spend.
@@ -122,3 +127,20 @@ nameplates on** (Interface > Names, or V).
     Inner Fire, the HUD shows an Inner Fire reminder; with it up, the reminder goes. Healing as
     Discipline or Holy, Greater Heal shows after Heal once learned. `/everfrost spellids` lists
     Inner Fire and Greater Heal with IDs.
+
+## Evidence and new spells (0.12)
+
+33. **New spell.** Train a guide spell (or level into one): chat says "New spell: …" with its
+    tip, once. Its HUD icon has a small NEW strip along the top that doesn't hide the icon, and
+    the line under the HUD out of combat names it. If you didn't put it on a bar, chat says so a
+    few seconds later; if the game placed it there itself, nothing. After three fights the NEW
+    strip is gone. Logging in on an existing character announces nothing.
+34. **Report box.** `/everfrost report`: a small box with one line, already selected; Ctrl+C
+    copies it, typing doesn't change it, Escape and the close button shut it. With a controller,
+    nothing gets stuck after closing it.
+35. **Proof.** `/everfrost proof` after a fight lists the HUD in combat as seen. After `/reload`,
+    the saved-variables file has an `evidence` section and `scripts/evidence.cjs` reads it.
+36. **Likely upgrade.** On a Mage or Warlock, a bag upgrade shows `UP` (not a percentage) and its
+    tooltip says Likely or Possible upgrade with the "likely, not measured" line. A Warrior still
+    sees a percentage.
+37. **Guide date.** Hover the HUD out of combat: the tooltip names your tree's page date.

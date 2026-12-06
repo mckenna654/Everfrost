@@ -324,5 +324,14 @@ NS.SetGearWeights({['WARRIOR:1']={stamina='lots',bogus=3,strength=math.huge,hit=
 check(NS.GearProfile('WARRIOR',1,'damage',30)==armsBase and NS.GearProfile('MAGE',2,'damage',30)==NS.gearProfiles.MAGE[2],'bad saved weights ignored')
 NS.SetGearWeights('nonsense'); check(NS.gearCustom==nil and NS.GearSetWeight(armsBase,'stamina',5)==false,'no table, no changes')
 NS.SetGearWeights({}); G.Schedule=nil; G.focus=nil
+-- Estimated trees claim no exact percentage; simulated trees, starters and your own weights do.
+local function estimated(class,spec) local p=NS.GearProfile(class,spec,'damage',30); return p and p.estimate==true end
+check(estimated('MAGE',1) and estimated('WARLOCK',3) and estimated('PALADIN',1),'estimate trees flagged')
+check(not estimated('WARRIOR',1) and not estimated('PRIEST',3) and not NS.gearStarter.MAGE.estimate,'simulated trees and starters are not')
+local arcane=ctx('MAGE',1); local robe=empty(); robe[5]=item(80,nil,{[INT]=10})
+local up=G.Compare(item(81,nil,{[INT]=10,[SP]=20}),robe,arcane); check(up.kind=='need' and up.estimate,'an estimate upgrade says so')
+check(not G.Compare(item(2,nil,{[STR]=60}),worn,arms).estimate,'a simulated upgrade keeps its figure')
+NS.GearSetWeight(NS.gearProfiles.MAGE[1],'spell',5); check(not NS.GearProfile('MAGE',1,'damage',30).estimate,'your own weights are yours, not an estimate')
+NS.SetGearWeights({})
 print('Gear verdicts: '..checks..' checks on tiers, unusable, spell power, weapon DPS, rings/trinkets, focus profiles, shields, two-handers, Feral, rescans, simulator weights, off-hand weapons and custom weights passed')
 `);

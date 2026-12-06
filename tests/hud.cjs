@@ -250,7 +250,7 @@ function dispatch(e,...) for _,f in ipairs(frames) do if f.events[e] then f.scri
 function fire(e,...) dispatch(e,...); flush() end
 NS.Gear=nil
 `);
-load('GearProfiles.lua'); load('Settings.lua'); load('HUD.lua'); load('Main.lua');
+load('GearProfiles.lua'); load('Settings.lua'); load('HUD.lua'); load('Evidence.lua'); load('Main.lua');
 run(`
 local function icons(f,role)
  local n=0
@@ -432,5 +432,101 @@ focus.scripts.OnClick(); assert(EverfrostDB.gearFocus.PALADIN2=='balanced' and f
 NS.Gear=nil
 window.pages.Panel.resetAll.scripts.OnClick(); assert(EverfrostDB.hud.layout=='track' and EverfrostDB.hud.mode=='auto' and EverfrostDB.hud.upcoming==3)
 print('Settings: six pages; layout, mode, input, thresholds, upcoming count, defensive row and reset write the saved settings: passed')
+`);
+// Evidence log, spell debuts, proof and report -------------------------------------------
+run(`
+chat={}; local realPrint=print; print=function(s) chat[#chat+1]=tostring(s) end
+local function said(text) for _,line in ipairs(chat) do if line:find(text,1,true) then return true end end end
+clock=1000; function time() return clock end
+GetBuildInfo=function() return '1.60.1','12345','Dec 1 2026',16001 end
+C_AddOns={GetAddOnMetadata=function(_,key) return key=='Version' and '0.12.0' or nil end}
+C_Timer={After=function(_,fn) fn() end}
+UISpecialFrames={}
+-- Old versions: this one plus the two most recent others are kept.
+EverfrostAccountDB={evidence={['0.1.0']={first=1},['0.2.0']={first=2},['0.3.0']={first=3},broken='x'}}
+-- Holy Shield is left out of the spellbook until this character trains it below.
+for index,s in ipairs(book) do if s.name=='Holy Shield' then table.remove(book,index); break end end
+EverfrostDB={}; combat=false; fire('PLAYER_LOGIN')
+local E=NS.Evidence; local cur=E.Current()
+local store=EverfrostAccountDB.evidence
+assert(E.version=='0.12.0' and cur.build=='1.60.1.12345' and cur.interface==16001)
+assert(store['0.12.0']==cur and store['0.3.0'] and store['0.2.0'] and not store['0.1.0'] and not store.broken)
+assert(cur.seen.login and cur.seen.specDetected and cur.seen.login.class=='PALADIN' and cur.seen.login.level==30)
+-- The census lists real namespaces, absent ones and global types; it is taken once per build.
+local census=cur.census
+assert(census.build=='1.60.1.12345' and census.interface==16001)
+assert(type(census.namespaces.C_Spell)=='table' and census.namespaces.C_ActionBar==false and census.globals.CreateFrame=='function' and census.globals.GetAddOnMetadata=='nil')
+fire('SPELLS_CHANGED'); assert(cur.census==census)
+-- The first scan only records what is already known: nothing debuts.
+assert(EverfrostDB.seenSpells.Judgement and next(EverfrostDB.debuts)==nil and not said('New spell'))
+-- Training one guide spell: announced with its hint, tagged NEW, checked against the bars.
+C_ActionBar={FindSpellActionButtons=function(id) if id==20925 then return nil end; return {13} end}
+book[#book+1]={id=20925,name='Holy Shield'}
+fire('LEARNED_SPELL_IN_SKILL_LINE',20925,1,false)
+assert(said('New spell: Holy Shield. Use as often as you can.') and said("Holy Shield isn't on your action bars"))
+assert(EverfrostDB.debuts['Holy Shield']==3 and cur.seen.spellDebut.detail=='Holy Shield' and cur.seen.notOnBars)
+-- Its ID is added to the census when Everfrost has none on record.
+NS.baseIDs['Holy Shield']=nil; fire('SPELLS_CHANGED'); assert(census.spellIDs['Holy Shield']==20925); NS.baseIDs['Holy Shield']=20925
+EverfrostDB.hud.preview=true; NS.UpdateHUD()
+local tagged
+for _,f in ipairs(frames) do local row=rawget(f,'row'); if row and row.key=='Holy Shield' and f:IsShown() then tagged=f end end
+assert(tagged and tagged.row.debut and tagged.newText:IsShown() and tagged.newBack:IsShown())
+assert(EverfrostFrame.caption.text=='New spell: Holy Shield. Hover its icon to see how it\\'s used.')
+assert(cur.seen.hudPreview and cur.seen.layout_track)
+-- A spell already on a bar says nothing more; a burst of several at once is a catch-up, not training.
+chat={}
+local fresh={}
+for _,list in ipairs({NS.profiles.PALADIN[1].steps,NS.profiles.PALADIN[3].steps}) do
+ for _,entry in ipairs(list) do
+  if not EverfrostDB.seenSpells[entry.name] and not fresh[entry.name] and NS.baseIDs[entry.name] then fresh[entry.name]=true; book[#book+1]={id=NS.baseIDs[entry.name],name=entry.name} end
+ end
+end
+local count=0; for _ in pairs(fresh) do count=count+1 end; assert(count>3)
+fire('SPELLS_CHANGED'); assert(not said('New spell'))
+for name in pairs(fresh) do assert(EverfrostDB.seenSpells[name] and not EverfrostDB.debuts[name]) end
+-- In combat the HUD is witnessed; each fight counts the NEW tag down.
+EverfrostDB.hud.preview=false
+fire('PLAYER_REGEN_DISABLED'); assert(cur.seen.hudCombat and (cur.seen.nowGuide or cur.seen.nowAssist) and cur.seen.cooldownSweep)
+assert(cur.seen.enemyCount or cur.seen.enemyUnknown)
+fire('PLAYER_REGEN_ENABLED'); assert(EverfrostDB.debuts['Holy Shield']==2)
+fire('PLAYER_REGEN_DISABLED'); fire('PLAYER_REGEN_ENABLED'); fire('PLAYER_REGEN_DISABLED'); fire('PLAYER_REGEN_ENABLED')
+assert(EverfrostDB.debuts['Holy Shield']==nil and EverfrostFrame.caption.text=='')
+-- Saved debuts are cleaned at login.
+EverfrostDB.debuts={Good=2,Bad='x',Big=99,[3]=1}; fire('PLAYER_LOGIN')
+assert(EverfrostDB.debuts.Good==2 and EverfrostDB.debuts.Big==3 and EverfrostDB.debuts.Bad==nil and EverfrostDB.debuts[3]==nil)
+EverfrostDB.debuts={}
+-- Guide spells the spellbook lists for a later level.
+C_SpellBook.IsSpellKnown=function(id) return id~=999001 end
+C_SpellBook.GetSpellBookItemLevelLearned=function(slot) return book[slot].level or 1 end
+local later
+for name in pairs(NS.SpellNames('PALADIN')) do if not EverfrostDB.seenSpells[name] and (not later or name<later) then later=name end end
+assert(later,'a guide spell this character has not learned')
+book[#book+1]={id=999001,name=later,level=44}
+fire('SPELLS_CHANGED'); chat={}; SlashCmdList.EVERFROST('soon')
+assert(NS.futureSpells[later].level==44 and not EverfrostDB.seenSpells[later])
+assert(said('Coming up from your trainer: '..later..' (44).'))
+C_SpellBook.IsSpellKnown=function() return true end; table.remove(book)
+-- Errors in Everfrost's handlers are remembered, then passed on unchanged.
+local plate=NS.Enemies.PlateAdded
+NS.Enemies.PlateAdded=function() error('boom') end
+local ok,err=pcall(dispatch,'NAME_PLATE_UNIT_ADDED','nameplate1')
+NS.Enemies.PlateAdded=plate
+assert(not ok and tostring(err):find('boom') and cur.errors.event.msg:find('boom') and E.ErrorCount()==1)
+-- /everfrost proof lists what has been seen and what hasn't.
+chat={}; SlashCmdList.EVERFROST('proof')
+assert(said('Everfrost 0.12.0 has seen') and said('Loaded in the real client') and said('Not seen yet:') and said('1 Everfrost error recorded'))
+-- /everfrost report: one plain line in Everfrost's own box, selected for copying.
+SlashCmdList.EVERFROST('report')
+local box=EverfrostReport; local line=box.edit.text
+assert(box:IsShown() and box.parent==UIParent and line==cur.lastReport)
+assert(line:find('Everfrost 0.12.0; client 1.60.1.12345 (16001); PALADIN tree 2 level 30',1,true))
+assert(line:find('tree Protection',1,true) and line:find('layout track/kbm',1,true) and line:find('seen: login,',1,true) and line:find('errors: event x1: ',1,true))
+-- Typing can't change it; Escape closes it; it is only added to UISpecialFrames once.
+box.edit.text='changed'; box.edit.scripts.OnTextChanged(box.edit,true); assert(box.edit.text==line)
+box.edit.scripts.OnEscapePressed(box.edit); assert(not box:IsShown())
+SlashCmdList.EVERFROST('report'); local n=0; for _,name in ipairs(UISpecialFrames) do if name=='EverfrostReport' then n=n+1 end end; assert(n==1)
+assert(cur.seen.report)
+print=realPrint
+print('Evidence: version log with old versions trimmed, census, spell debuts (chat, NEW tag, caption, action-bar check, fight countdown, catch-up bursts), coming-soon spells, error capture, proof and report box: passed')
 `);
 console.log('HUD checks passed. The Forever client, its secret-value rules and the look on screen still need in-game testing.');

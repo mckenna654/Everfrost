@@ -12,6 +12,31 @@ NS.trees = {
 -- level 31-60 additions (end of this file) come from the levelling guides as of 2026-11-11.
 -- Shown to players, so they can judge how current the advice is. Update with each review.
 NS.guideReviewed = "Guides last checked 6 December 2026."
+-- Per tree: the date on its Icy Veins rotation page, and when Everfrost last compared against
+-- it (SOURCES.md). A player can see that their own guide is current, or that one page has moved
+-- on since. Update the tree's entry, and NS.guideReviewed, with each review.
+NS.guideChecked = "2026-12-06"
+NS.guideDates = {
+ PALADIN={"2026-11-04","2026-11-27","2026-11-14"}, HUNTER={"2026-11-04","2026-11-04","2026-11-30"},
+ MAGE={"2026-11-10","2026-11-10","2026-11-09"}, WARRIOR={"2026-11-04","2026-11-16","2026-11-04"},
+ ROGUE={"2026-11-04","2026-11-04","2026-11-04"}, PRIEST={"2026-11-29","2026-11-29","2026-11-17"},
+ WARLOCK={"2026-11-16","2026-11-04","2026-11-04"}, DRUID={"2026-11-04","2026-11-04","2026-11-04"},
+ SHAMAN={"2026-11-07","2026-11-13","2026-11-04"},
+}
+local monthNames = {"Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"}
+local function dayText(iso)
+ local y, m, d = tostring(iso or ""):match("^(%d+)-(%d+)-(%d+)$")
+ if not y then return nil end
+ return tonumber(d).." "..monthNames[tonumber(m)].." "..y
+end
+-- "Protection guide: Icy Veins page dated 27 Nov 2026, checked 6 Dec 2026." The general
+-- levelling guide (spec 0) keeps the overall line.
+function NS.GuideDateText(class, spec)
+ local tree = NS.trees[class] and NS.trees[class][spec]
+ local page = NS.guideDates[class] and dayText(NS.guideDates[class][spec])
+ if not (tree and page) then return NS.guideReviewed end
+ return tree.." guide: Icy Veins page dated "..page..", checked "..dayText(NS.guideChecked).."."
+end
 -- Entries are conditional reference steps, never combat-evaluated instructions.
 local function S(name, hint, options)
  local t = options or {}; t.name = name; t.hint = hint; return t

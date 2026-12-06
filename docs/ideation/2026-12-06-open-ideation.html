@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ideation: Where Everfrost goes next</title>
+<style>
+  :root {
+    --ink: #1d2733; --muted: #5a6675; --line: #d9e1ea; --page: #f7f9fb; --card: #ffffff;
+    --ice: #e6f1fa; --ice-ink: #1f5a85; --warm: #fbf1e3; --warm-ink: #7a4a12;
+    --ok: #e5f4ea; --ok-ink: #22633a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 3rem; }
+  header .eyebrow { color: var(--ice-ink); font-weight: 600; letter-spacing: .02em; font-size: .9rem; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: .3rem 0 .4rem; }
+  h2 { font-size: 1.4rem; margin: 2.6rem 0 .8rem; padding-bottom: .3rem; border-bottom: 2px solid var(--line); }
+  h3 { font-size: 1.15rem; margin: 0 0 .6rem; }
+  p { margin: .5rem 0; }
+  .sub { color: var(--muted); margin: 0; }
+  details.meta { margin: 1rem 0 0; color: var(--muted); font-size: .92rem; }
+  details.meta dl { display: grid; grid-template-columns: max-content 1fr; gap: .2rem 1rem; margin: .5rem 0 0; }
+  details.meta dt { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  details.meta dd { margin: 0; }
+  .lead { background: var(--ice); color: var(--ink); border-radius: 10px; padding: 1rem 1.1rem; margin-top: 1.4rem; }
+  .lead strong { color: var(--ice-ink); }
+  ul.tight { margin: .4rem 0; padding-left: 1.2rem; }
+  ul.tight li { margin: .2rem 0; }
+  nav.jump ol { margin: .4rem 0 1.2rem; padding-left: 1.4rem; }
+  nav.jump a { color: var(--ice-ink); text-decoration: none; }
+  nav.jump a:hover { text-decoration: underline; }
+  article.idea { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1.2rem 1.3rem; margin: 1.1rem 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 .8rem; }
+  .chip { display: inline-block; border-radius: 999px; padding: .1rem .65rem; font-size: .82rem; font-weight: 600; }
+  .chip.conf { background: var(--ok); color: var(--ok-ink); }
+  .chip.cx { background: var(--warm); color: var(--warm-ink); }
+  .chip.src { background: var(--ice); color: var(--ice-ink); }
+  article.idea dl { margin: 0; }
+  article.idea dt { font-weight: 700; margin-top: .7rem; }
+  article.idea dd { margin: .15rem 0 0; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .88em; background: #eef2f6; padding: .05rem .3rem; border-radius: 4px; }
+  figure { margin: 1rem 0 .4rem; overflow-x: auto; }
+  figure svg { display: block; max-width: 100%; height: auto; }
+  figcaption { color: var(--muted); font-size: .88rem; margin-top: .3rem; }
+  .tablewrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+  th, td { text-align: left; vertical-align: top; padding: .45rem .55rem; border-bottom: 1px solid var(--line); }
+  th { background: #eef2f6; }
+  footer.composition-signal { max-width: 46rem; margin: 0 auto; padding: 1rem 1.25rem 2.5rem; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="eyebrow">Everfrost · open ideation</div>
+  <h1>Ideation: Where Everfrost goes next</h1>
+  <p class="sub"><time datetime="2026-12-06">6 December 2026</time> · no subject was set, so the agents looked through the repo and chose their own</p>
+  <details class="meta">
+    <summary>Document metadata</summary>
+    <dl>
+      <dt>date</dt><dd>2026-12-06</dd>
+      <dt>topic</dt><dd>open</dd>
+      <dt>mode</dt><dd>repo-grounded</dd>
+    </dl>
+  </details>
+  <div class="lead">
+    <p><strong>The short version.</strong> Each of the six thinking angles, working separately, landed on the same problem. Everfrost has shipped four versions (0.10.0 to 0.11.0) that nobody has seen working in the game. The only way back from the game today is a 20-minute checklist done by hand. The strongest ideas let the addon collect that proof itself while you play normally. They then let the proof decide whether a version goes out as a full release or a beta. The other survivors make the advice more honest and help new players learn new spells.</p>
+  </div>
+</header>
+
+<section id="grounding-context">
+  <h2>Grounding Context</h2>
+  <h3>Codebase Context</h3>
+  <p><strong>Project.</strong> Everfrost 0.11.0 is a standalone WoW Forever (1.60.1) addon of about 5,200 lines of Lua 5.1 with no libraries. It is aimed at brand-new players, including people on a controller or Steam Deck. Its parts:</p>
+  <ul class="tight">
+    <li>a rotation HUD whose NOW icon comes from Blizzard's own rotation assistant where the game offers one, otherwise from the Icy Veins guide;</li>
+    <li>gear scoring with wowsims stat weights (17 trees) or estimates (10 trees);</li>
+    <li>Need/Greed hints;</li>
+    <li>talent highlights.</li>
+  </ul>
+  <p>Every change is written by AI agents for a non-technical owner. It is released on CurseForge, with roughly 30–90 downloads per file.</p>
+  <p><strong>How it's tested.</strong> The tests run the Lua against a hand-written imitation of the game client. That imitation can drift from the real Forever client.</p>
+  <p><strong>Hard rules (AGENTS.md).</strong></p>
+  <ul class="tight">
+    <li>Never automate casts.</li>
+    <li>Never create frames inside Blizzard windows, because controller navigation breaks.</li>
+    <li>Never compare or branch on "secret" combat values.</li>
+    <li>Cache spellbook data out of combat.</li>
+  </ul>
+  <p><strong>Pain points.</strong></p>
+  <ul class="tight">
+    <li>Nothing from 0.10.0–0.11.0 has been seen in game. Combat HUD, enemy estimate and controller layouts are untested.</li>
+    <li>Guide refreshes mean an agent reading every Icy Veins page in the owner's Chrome, because the site blocks scripts. Stat weights are copied by hand.</li>
+    <li>There is no player feedback channel and no open issues.</li>
+    <li>HANDOFF.md and README.md grow with every release.</li>
+  </ul>
+  <p><strong>Outside research (moderate value).</strong></p>
+  <ul class="tight">
+    <li>Hekili is praised as training wheels and criticised as a crutch.</li>
+    <li>Blizzard's Assisted Combat is aimed at new players but doesn't explain its choices.</li>
+    <li>Pawn-style weights break near caps.</li>
+    <li>"Last verified" dates on hand-curated data are a defensible position.</li>
+  </ul>
+</section>
+
+<section id="topic-axes">
+  <h2>Topic Axes</h2>
+  <p>Decomposition skipped — surprise-me mode</p>
+</section>
+
+<section id="ranked-ideas">
+  <h2>Ranked Ideas</h2>
+  <nav class="jump" aria-label="Ranked ideas">
+    <ol>
+      <li><a href="#i1">The addon keeps its own in-game evidence log</a></li>
+      <li><a href="#i2">Let the evidence decide release or beta</a></li>
+      <li><a href="#i3">Record the real game's API once, and test against that</a></li>
+      <li><a href="#i4">Spell debuts: teach each new spell once, then step back</a></li>
+      <li><a href="#i5">Measure before trusting the gear percentage</a></li>
+      <li><a href="#i6">A "last checked" date for each talent tree</a></li>
+      <li><a href="#i7">A one-line player report you can paste</a></li>
+    </ol>
+  </nav>
+
+  <article class="idea" id="i1">
+    <h3>1. The addon keeps its own in-game evidence log</h3>
+    <div class="chips"><span class="chip conf">Confidence 80%</span><span class="chip cx">Complexity Medium</span><span class="chip src">Proposed by all 6 angles</span></div>
+    <dl>
+      <dt>Description</dt>
+      <dd>While you play normally, Everfrost quietly notes the first time each checklist item actually happens, and saves it in its own saved-variables file:
+        <ul class="tight">
+          <li>the HUD drew a NOW icon in combat, and where it came from (Blizzard's assistant or the guide);</li>
+          <li>the enemy estimate showed a number rather than <code>?</code>;</li>
+          <li>the talent NEXT mark was drawn;</li>
+          <li>which layout and input device were active;</li>
+          <li>the interface number;</li>
+          <li>the first error each part of the addon hit.</li>
+        </ul>
+        Secret combat readings are stored only as a "was secret" flag, never compared. <code>/everfrost proof</code> lists what this version has witnessed. Afterwards an agent on the Mac reads the file and writes dated "seen in game" lines into the changelog and README.</dd>
+      <dt>Basis</dt>
+      <dd><code>direct:</code> README.md:29 says "Nothing new in 0.10.0 … 0.10.1 … 0.10.2 … or 0.11.0 … has been seen in game". The storage channel already exists: Everfrost.toc declares <code>## SavedVariables: EverfrostAccountDB</code>. docs/INGAME_CHECKLIST.md:3–4 asks for a 20-minute walkthrough recorded by hand. Secret-safe branching already exists as <code>NS.Public</code> (Main.lua:768). Confirmed by the evidence check.</dd>
+      <dt>Rationale</dt>
+      <dd>Verification is the project's biggest gap, and it currently depends on a non-technical owner watching for 32 things and writing them down. Here, any ordinary play session becomes evidence an agent can read. That keeps the "don't claim it unless it was tested" rule honest, with proof attached.</dd>
+      <dt>Downsides</dt>
+      <dd>It proves code <em>ran</em>, not that it <em>looked right</em>, so a few visual checks stay manual. It adds a small amount of saved data and code that must itself stay out of the way in combat. The owner still has to log in and play.</dd>
+      <dt>Confidence</dt><dd>80%</dd>
+      <dt>Complexity</dt><dd>Medium</dd>
+    </dl>
+    <figure>
+      <svg viewBox="0 0 680 210" role="img" aria-labelledby="loop-title" xmlns="http://www.w3.org/2000/svg">
+        <title id="loop-title">Evidence loop: play, record, read, decide</title>
+        <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6675"/></marker></defs>
+        <rect x="10" y="30" width="140" height="64" rx="10" fill="#e6f1fa" stroke="#1f5a85"/>
+        <text x="80" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#1d2733">Owner plays</text>
+        <text x="80" y="78" text-anchor="middle" font-size="12" fill="#5a6675">as normal</text>
+        <rect x="185" y="30" width="140" height="64" rx="10" fill="#e6f1fa" stroke="#1f5a85"/>
+        <text x="255" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#1d2733">Addon records</text>
+        <text x="255" y="78" text-anchor="middle" font-size="12" fill="#5a6675">first-time evidence</text>
+        <rect x="360" y="30" width="140" height="64" rx="10" fill="#e6f1fa" stroke="#1f5a85"/>
+        <text x="430" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#1d2733">Agent reads file</text>
+        <text x="430" y="78" text-anchor="middle" font-size="12" fill="#5a6675">on the Mac</text>
+        <polygon points="605,22 670,62 605,102 540,62" fill="#fbf1e3" stroke="#7a4a12"/>
+        <text x="605" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#1d2733">Release</text>
+        <text x="605" y="75" text-anchor="middle" font-size="12" fill="#5a6675">or beta?</text>
+        <line x1="150" y1="62" x2="182" y2="62" stroke="#5a6675" stroke-width="2" marker-end="url(#arr)"/>
+        <line x1="325" y1="62" x2="357" y2="62" stroke="#5a6675" stroke-width="2" marker-end="url(#arr)"/>
+        <line x1="500" y1="62" x2="537" y2="62" stroke="#5a6675" stroke-width="2" marker-end="url(#arr)"/>
+        <rect x="360" y="140" width="140" height="56" rx="10" fill="#ffffff" stroke="#5a6675" stroke-dasharray="5 4"/>
+        <text x="430" y="165" text-anchor="middle" font-size="13" font-weight="700" fill="#1d2733">Player reports</text>
+        <text x="430" y="183" text-anchor="middle" font-size="12" fill="#5a6675">(idea 7, optional)</text>
+        <line x1="430" y1="140" x2="430" y2="97" stroke="#5a6675" stroke-width="2" marker-end="url(#arr)"/>
+      </svg>
+      <figcaption>Ideas 1, 2 and 7 together form a loop from the game back to the repo.</figcaption>
+    </figure>
+  </article>
+
+  <article class="idea" id="i2">
+    <h3>2. Let the evidence decide release or beta</h3>
+    <div class="chips"><span class="chip conf">Confidence 85%</span><span class="chip cx">Complexity Low</span><span class="chip src">Analogy, pain and inversion angles</span></div>
+    <dl>
+      <dt>Description</dt>
+      <dd>Versions whose new features haven't been seen in game get a beta tag (for example <code>v0.12.0-beta.1</code>). CurseForge then labels the file beta, and players on the default "Release" setting keep the last version that was actually checked. Once the evidence log (idea 1) or the owner confirms the new items, the same code is tagged as a full release.</dd>
+      <dt>Basis</dt>
+      <dd><code>direct:</code> docs/INGAME_CHECKLIST.md:4–6 already says "Anything not checked ships as a beta tag (<code>v0.7.0-beta.1</code>), which CurseForge labels as beta". Yet 0.10.0, 0.10.1, 0.10.2 and 0.11.0 all shipped as full releases, with README.md:29 saying none were seen. <code>external:</code> browser release channels (Canary, Beta, Stable), and CurseForge's packager reading "beta" in tag names.</dd>
+      <dt>Rationale</dt>
+      <dd>The project already wrote this policy down and then stopped following it. Brand-new players are the least able to work out why a HUD misbehaves, so untested combat code shouldn't reach them by default. This is a one-line decision for the owner and needs almost no new tooling.</dd>
+      <dt>Downsides</dt>
+      <dd>Fewer people get new features straight away, and beta files tend to be downloaded less. Without idea 1 or regular play, versions could sit in beta for a long time.</dd>
+      <dt>Confidence</dt><dd>85%</dd>
+      <dt>Complexity</dt><dd>Low</dd>
+    </dl>
+  </article>
+
+  <article class="idea" id="i3">
+    <h3>3. Record the real game's API once, and test against that</h3>
+    <div class="chips"><span class="chip conf">Confidence 70%</span><span class="chip cx">Complexity Medium</span><span class="chip src">Leverage, pain, inversion and analogy angles</span></div>
+    <dl>
+      <dt>Description</dt>
+      <dd>Once per version, out of combat at login, Everfrost records whether each game function it relies on exists, and the type and shape of what it returns. That covers Blizzard's rotation assistant, nameplates, talent windows, the client build and spell IDs. A small script turns that file into a test fixture, and the automated tests check their imitation client against it. The same data refreshes the spell ID table, so checklist item 12 (copying IDs off the screen) disappears.</dd>
+      <dt>Basis</dt>
+      <dd><code>direct:</code> tests/check.cjs:155 fakes the game with <code>C_Spell={GetSpellInfo=function() return nil end}</code>, a hand-written guess. docs/INGAME_CHECKLIST.md:32 "Spell IDs. On characters that know them, run <code>/everfrost spellids</code> and add the IDs it [prints]". Main.lua:641 shows in-game data collection already has a precedent.</dd>
+      <dt>Rationale</dt>
+      <dd>Today a green test run shows the code agrees with the agents' guess about the game. Afterwards it would show the code agrees with the real game. One login improves every future release's tests.</dd>
+      <dt>Downsides</dt>
+      <dd>It shows what exists, not how it behaves in combat. Secret combat values can't be recorded, which limits what it can describe. The fixture needs refreshing when the client updates.</dd>
+      <dt>Confidence</dt><dd>70%</dd>
+      <dt>Complexity</dt><dd>Medium</dd>
+    </dl>
+  </article>
+
+  <article class="idea" id="i4">
+    <h3>4. Spell debuts: teach each new spell once, then step back</h3>
+    <div class="chips"><span class="chip conf">Confidence 65%</span><span class="chip cx">Complexity Medium</span><span class="chip src">Analogy and assumption angles</span></div>
+    <dl>
+      <dt>Description</dt>
+      <dd>When the game says you've learned a spell, Everfrost gives it a "debut". The spell is pinned on the HUD with its one-line guide hint for the next few fights. Once the API is confirmed, the debut also mentions if the spell isn't on any action bar. After that it joins the normal list. Because every guide step already knows its level, the HUD can also preview what's coming ("at 20 you get Seal of Command"). Familiar basics can shrink as level milestones pass. All of this runs on public, out-of-combat information, so it never compares secret values.</dd>
+      <dt>Basis</dt>
+      <dd><code>direct:</code> Main.lua:661 already registers <code>"PLAYER_LEVEL_UP","SPELLS_CHANGED","LEARNED_SPELL_IN_TAB"</code>. Profile steps carry an entry level, for example Profiles.lua:31 <code>S("Seal of Command", …, {min=20})</code>. <code>external:</code> spaced-repetition learning, which introduces one item at a time and then retires it. The research also found a "training wheels or crutch" split around helpers like Hekili, and nothing that teaches at the moment a spell arrives.</dd>
+      <dt>Rationale</dt>
+      <dd>New players get overwhelmed when buttons arrive, and the classic beginner mistake is learning a spell and never using it. A next-spell HUD can hide that mistake. This gives Everfrost a teaching role that neither Blizzard's assistant nor Hekili fills, within the advice-only rules.</dd>
+      <dt>Downsides</dt>
+      <dd>It is new HUD behaviour that needs care to stay compact. The action-bar check depends on an API that hasn't been checked against the Forever source. Event names must be confirmed against wow-ui-source (branch forever).</dd>
+      <dt>Confidence</dt><dd>65%</dd>
+      <dt>Complexity</dt><dd>Medium</dd>
+    </dl>
+    <figure>
+      <svg viewBox="0 0 680 120" role="img" aria-labelledby="debut-title" xmlns="http://www.w3.org/2000/svg">
+        <title id="debut-title">Life of a new spell: preview, debut, normal, shrinks</title>
+        <defs><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6675"/></marker></defs>
+        <rect x="10" y="25" width="140" height="64" rx="10" fill="#ffffff" stroke="#5a6675" stroke-dasharray="5 4"/>
+        <text x="80" y="53" text-anchor="middle" font-size="14" font-weight="700" fill="#1d2733">Preview</text>
+        <text x="80" y="73" text-anchor="middle" font-size="12" fill="#5a6675">"at 20 you get…"</text>
+        <rect x="185" y="25" width="140" height="64" rx="10" fill="#e6f1fa" stroke="#1f5a85" stroke-width="2"/>
+        <text x="255" y="53" text-anchor="middle" font-size="14" font-weight="700" fill="#1d2733">Debut</text>
+        <text x="255" y="73" text-anchor="middle" font-size="12" fill="#5a6675">pinned + hint</text>
+        <rect x="360" y="25" width="140" height="64" rx="10" fill="#e6f1fa" stroke="#1f5a85"/>
+        <text x="430" y="53" text-anchor="middle" font-size="14" font-weight="700" fill="#1d2733">Normal list</text>
+        <text x="430" y="73" text-anchor="middle" font-size="12" fill="#5a6675">guide priority</text>
+        <rect x="535" y="35" width="135" height="44" rx="10" fill="#f7f9fb" stroke="#5a6675"/>
+        <text x="602" y="62" text-anchor="middle" font-size="13" fill="#5a6675">Shrinks later</text>
+        <line x1="150" y1="57" x2="182" y2="57" stroke="#5a6675" stroke-width="2" marker-end="url(#arr2)"/>
+        <line x1="325" y1="57" x2="357" y2="57" stroke="#5a6675" stroke-width="2" marker-end="url(#arr2)"/>
+        <line x1="500" y1="57" x2="532" y2="57" stroke="#5a6675" stroke-width="2" marker-end="url(#arr2)"/>
+      </svg>
+      <figcaption>Each spell gets attention when it arrives, then gives the space back.</figcaption>
+    </figure>
+  </article>
+
+  <article class="idea" id="i5">
+    <h3>5. Measure before trusting the gear percentage</h3>
+    <div class="chips"><span class="chip conf">Confidence 70%</span><span class="chip cx">Complexity Low</span><span class="chip src">Assumption, analogy, constraint and inversion angles</span></div>
+    <dl>
+      <dt>Description</dt>
+      <dd>First, a cheap experiment. Run the existing gear-verdict tests twice: once with today's simulator and estimated weights, and once with a rough rule ("your main stats count, the rest barely matter"). Then count how many levelling-range verdicts change. The result decides the next step:
+        <ul class="tight">
+          <li>If almost nothing changes, levelling advice doesn't depend on hand-copied weights, and syncing them becomes a level-60 concern.</li>
+          <li>If verdicts change, the green "+N%" should become a plain "likely upgrade" on the 10 trees with estimated weights, and on close calls. The tooltip would say why.</li>
+        </ul>
+      </dd>
+      <dt>Basis</dt>
+      <dd><code>direct:</code> GearProfiles.lua:7–9 says simulated weights "are level 60 values against a raid boss" and estimates are "turned into rank weights" from a guide's stat order. docs/GEAR.md:39 notes the Fire Mage page calls its own order speculative. The Attack Power credit question has been open since 0.6.3. tests/gear-verdicts.cjs already exists. <code>external:</code> Pawn-style weights break near caps, and weather ensemble forecasting turns model disagreement into an honest "70% chance".</dd>
+      <dt>Rationale</dt>
+      <dd>A beginner sees one confident number and trusts it. One afternoon's experiment either justifies the weight work or shows it doesn't matter while levelling. It also stops a precise-looking percentage resting on a guess for over a third of the trees.</dd>
+      <dt>Downsides</dt>
+      <dd>The experiment only covers the fixtures that exist. Dropping the percentage on some trees makes the display less uniform. Weight-source labels already exist in tooltips, so only the percentage change is new.</dd>
+      <dt>Confidence</dt><dd>70%</dd>
+      <dt>Complexity</dt><dd>Low</dd>
+    </dl>
+  </article>
+
+  <article class="idea" id="i6">
+    <h3>6. A "last checked" date for each talent tree</h3>
+    <div class="chips"><span class="chip conf">Confidence 75%</span><span class="chip cx">Complexity Low</span><span class="chip src">Leverage and pain angles</span></div>
+    <dl>
+      <dt>Description</dt>
+      <dd>Replace the single "Guides last checked" line with a page link and two dates for each of the 27 trees and 9 baseline profiles: when Icy Veins last updated the page, and when Everfrost last checked it. Players see the date for their own tree. A guide refresh then only reads pages updated since their stored date, not all of them. Later, the guide steps could become generated data, the way talent builds already are.</dd>
+      <dt>Basis</dt>
+      <dd><code>direct:</code> Profiles.lua:12 <code>NS.guideReviewed = "Guides last checked 6 December 2026."</code> is one string for 36 profiles. The comment above it (Profiles.lua:8–9) already mixes two review dates, so the single date overstates how fresh parts are. scripts/talent-data.py is the existing generator to copy.</dd>
+      <dt>Rationale</dt>
+      <dd>Guide refreshes are the biggest recurring job, because Icy Veins blocks scripts and each page has to be read in the owner's Chrome. Knowing which pages changed makes each refresh smaller. Per-tree dates also make the freshness claim players see actually true.</dd>
+      <dt>Downsides</dt>
+      <dd>36 dates to keep, and a page date can change without anything relevant changing. Fully generating the guide data is a larger job than the dates alone.</dd>
+      <dt>Confidence</dt><dd>75%</dd>
+      <dt>Complexity</dt><dd>Low</dd>
+    </dl>
+  </article>
+
+  <article class="idea" id="i7">
+    <h3>7. A one-line player report you can paste</h3>
+    <div class="chips"><span class="chip conf">Confidence 55%</span><span class="chip cx">Complexity Low</span><span class="chip src">Five of six angles</span></div>
+    <dl>
+      <dt>Description</dt>
+      <dd><code>/everfrost report</code> opens a small, Everfrost-owned copy box, never inside a Blizzard window. It holds one short line: version, client build, class, tree and level, input device and layout, the last few errors caught, and the evidence-log summary from idea 1. A GitHub issue form asks players to paste that line. Keep it simple: no decoding bot, since an agent can read the line directly.</dd>
+      <dt>Basis</dt>
+      <dd><code>direct:</code> README.md:311 asks reporters to gather five things by hand, and the changelog ends with "please report anything odd". There is no <code>.github/ISSUE_TEMPLATE</code> and no open issues. <code>/everfrost status</code> already exists (Main.lua:654), so only the packaging is new. <code>external:</code> crash reporters such as Mozilla's and Minecraft's collect structured details because free-text reports from non-experts are hard to act on.</dd>
+      <dt>Rationale</dt>
+      <dd>It is the only route to evidence from classes and controllers the owner doesn't play. With about 100 downloads per version, even two reports would beat everything collected so far.</dd>
+      <dt>Downsides</dt>
+      <dd>Demand is unproven: zero issues so far could mean few players care to report. It's most useful once idea 1 exists, because otherwise the line carries little evidence.</dd>
+      <dt>Confidence</dt><dd>55%</dd>
+      <dt>Complexity</dt><dd>Low</dd>
+    </dl>
+  </article>
+</section>
+
+<section id="rejection-summary">
+  <h2>Rejection Summary</h2>
+  <p>The six agents produced 44 raw ideas. After merging duplicates, 20 ideas and 6 combinations remained. A separate fresh-context agent checked each one's evidence against the code before the final cut.</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>#</th><th>Idea</th><th>Reason Rejected</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Grade the player's casts against the suggestion and fade the HUD as accuracy improves</td><td>Basis refuted by verification: comparing the assistant's suggestion with casts breaks the "never compare secret values" rule (AGENTS.md).</td></tr>
+      <tr><td>2</td><td>Record real combat traces and replay them as tests</td><td>Combat inputs can be secret, so recording them conflicts with the same rule; what remains is covered by idea 3.</td></tr>
+      <tr><td>3</td><td>Everfrost explains Blizzard's pick in a caption under NOW</td><td>Hover tooltips already explain the pick. The caption disappears exactly when the pick is secret in combat, and whether it's public is unverified. Record that first (idea 1).</td></tr>
+      <tr><td>4</td><td>Blizzard's assistant as a "shadow mode" flag for stale guides</td><td>Disagreement with Blizzard isn't proof a guide is stale, and it only works when the pick is public.</td></tr>
+      <tr><td>5</td><td>A claims ledger that generates README, changelog, CurseForge text and handoff</td><td>Too expensive relative to value: a third store a non-technical owner won't tend; a plain HANDOFF trim gets most of the benefit.</td></tr>
+      <tr><td>6</td><td>Nightly Chrome task watching Icy Veins page dates</td><td>Weak: depends on the owner's browser and a site that blocks bots, and a date change isn't a content change. Per-tree dates (idea 6) come first.</td></tr>
+      <tr><td>7</td><td>Weekly bot that syncs wowsims weights, plus computing weights for the 10 estimated trees</td><td>Weak value for now: more moving parts than a manual copy every few weeks, and whether the sim supports those specs is unknown. Revisit after idea 5's experiment.</td></tr>
+      <tr><td>8</td><td>Pre-pull plan that resolves "Undead only" and "multiple enemies" hints before combat</td><td>Not grounded enough: creature and pack information may be restricted, and the gain is small.</td></tr>
+      <tr><td>9</td><td>A first-run in-game tutorial that doubles as the release checklist</td><td>The checklist is tester instructions, not tutorial prose; a tutorial window is a large new surface for a lightweight addon.</td></tr>
+      <tr><td>10</td><td>Claude runs the menu-only checklist items on the Mac by computer use</td><td>Not grounded: needs the Forever client on the Mac (unverified), raises terms-of-service questions, and covers the least valuable items.</td></tr>
+      <tr><td>11</td><td>HUD fades out over time or levels</td><td>Duplicates a stronger idea: folded into spell debuts (idea 4); on its own it overlaps the existing 0–6 upcoming-icons setting.</td></tr>
+      <tr><td>12</td><td>"Not on your bars" tag on HUD icons</td><td>Folded into spell debuts (idea 4) as an optional check, pending an API check.</td></tr>
+      <tr><td>13</td><td>Score gear under several weight sets / honest "close call" badge</td><td>Folded into idea 5, after its experiment; weight-source labels already exist in tooltips.</td></tr>
+      <tr><td>14</td><td>Combination: two-signal guide freshness (page dates plus in-game disagreement)</td><td>Rests on rejected ideas 4 and 6; only the per-tree dates survive (idea 6).</td></tr>
+      <tr><td>15</td><td>Combination: tutorial that drives the evidence log</td><td>Rests on rejected idea 9; the evidence log works without a tutorial.</td></tr>
+      <tr><td>16</td><td>Replace levelling guidance with the free OpenXP guides</td><td>Cut by the generating agents: Everfrost's levelling content is rotation hints per level, not quest routes, so they barely overlap.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+</main>
+<footer class="composition-signal">Composed 2026-12-06 by ce-ideate from the user's open request ("Surprise me") in the Everfrost repository.</footer>
+</body>
+</html>

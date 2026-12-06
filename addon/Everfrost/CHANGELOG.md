@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased — Evidence and new spells
+
+- **New spells are introduced.** When you train a spell your guide uses, Everfrost says so once in chat with the guide's tip for it, tags its HUD icon **NEW** for your next three fights, and shows a line under the HUD out of combat. If the spell isn't on any of your action bars, it tells you to drag it there. `/everfrost soon` lists guide spells your spellbook already shows for a later level, if the game lists them.
+- **Honest numbers for estimated stat weights.** Ten talent trees (Mage, Warlock, Holy and Protection Paladin, Restoration Druid and Shaman) have no simulator weights, only an order of stats from their guide. Their upgrades now say **Likely upgrade** or **Possible upgrade**, and the icon shows **UP** instead of an exact percentage. A test on generated levelling items found that a rough alternative ranking changes about a quarter of those trees' verdicts, so a figure like +23% claimed more precision than the weights have. The 17 simulator trees, starter levels and your own weights keep their percentages.
+- **Each guide shows its own date.** The HUD tooltip and `/everfrost status` name your talent tree's Icy Veins page date and when Everfrost last checked it, for example "Protection guide: Icy Veins page dated 27 Nov 2026, checked 6 Dec 2026."
+- **`/everfrost report`** opens a small box with one line to copy (Ctrl+C) into a GitHub issue: version, game build, class, tree, level, HUD settings, what has been seen working, and any Everfrost errors. No character, realm or account names. A new issue form on GitHub asks for it.
+- **`/everfrost proof`** lists which parts of Everfrost this version has been seen doing in your game, and which not yet. Everfrost notes the first time each one happens (the HUD in combat, a bag upgrade mark, a Need ring, the NEXT talent, and so on), and any error in its own code, in your saved settings. Nothing is sent anywhere.
+- **For the developer:** Everfrost records, once per game build, which game functions exist and the spell IDs of guide spells it has no ID for. `scripts/evidence.cjs` reads that from the saved-variables file and can save it as a test fixture.
+
+Simulated-client tests and the Lua lint pass. Not seen in game.
+
 ## 0.11.0 — December guide refresh
 
 - **Guides rechecked on 6 December.** Every Icy Veins Forever rotation and levelling page was checked for changes since 24 November. What changed:
