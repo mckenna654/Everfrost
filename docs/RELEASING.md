@@ -386,3 +386,19 @@ The CurseForge webhook returned HTTP 200. The author console shows v0.11.0 as a 
 updated in Markdown mode to match docs/CURSEFORGE.md (checked by SHA-256 before saving) and the
 project page shows "What's new in 0.11.0". wowsims: no new commits since 010d84c when tagged.
 Not done: downloading the generated CurseForge ZIP to compare its contents with the tag.
+
+## 0.12.0 — December 6, 2026
+
+Released the evidence log, spell debuts, report box, "Likely upgrade" for estimated trees and per-tree
+guide dates from PR #15 as GitHub latest v0.12.0, annotated tag at 023466c on main, at the user's
+request ("publish to github and curseforge"). Published as a release, not a beta, because the user
+asked to publish and nothing has been seen in game; this is the first version that records in-game
+evidence itself, so the next release can follow "Beta first, release on evidence". GitHub Actions
+passed on main before tagging; npm ci, npm test, luacheck and npm run build passed locally, and all
+packaged files match source byte for byte. The GitHub release asset was downloaded again and its
+SHA-256 matches the local build: 44c13fc81b93abbfa843ad264b8881d076142e0ad6c48514bc3c8c60448e0ff2.
+CurseForge built v0.12.0 as a Release for 1.60.1, Under Review when checked; v0.11.0 is Approved.
+The description was replaced in Markdown mode from docs/CURSEFORGE.md at 023466c (fetched and checked
+by SHA-256, and the saved editor text compared with it after reloading). The public project page still
+showed "What's new in 0.11.0" a few minutes later. Not done: downloading the generated CurseForge ZIP
+to compare its contents with the tag.
