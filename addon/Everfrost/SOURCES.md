@@ -78,6 +78,15 @@ Seventeen talent trees now score gear with numeric stat weights from the **wowsi
 
 At that commit the simulator had no weights for Mage, Warlock, Holy Paladin, Protection Paladin, Restoration Druid or Restoration Shaman (`epWeights: new Stats()` in their `spec.ts`). Wowhead's Forever stat pages for those specs were read in the browser the same day: they give a stat order without numbers, and the Fire Mage page describes its order as speculative. Those ten trees keep the Icy Veins order as an Everfrost estimate. Other Forever tools that publish weights (Pawn's defaults, MythicSim, several small addons) were found but not used: wowsims is the only one with open, per-preset measurements and a licence that allows copying. Check the simulator again before each release; presets change as it is corrected. The full table and how the numbers are converted are in docs/GEAR.md.
 
+## December 6 stat weight refresh
+
+The wowsims presets were copied again on December 6, 2026 from commit `010d84c697afa6943ec62a0eb5cf1ff67ec136c7` (game build 1.60.1.71309 and the December 4 hotfixes). Changed: Protection Warrior (Balanced and Offensive), all three Hunter presets, Shadow, Balance, Cat, Bear and Enhancement. Unchanged: Arms, Fury, the three Rogue presets, Retribution, Discipline, Holy Priest and Elemental. Notes:
+
+- Mage, Warlock, Holy and Protection Paladin, Restoration Druid and Restoration Shaman still have no weights (`epWeights: new Stats()`), so they stay Everfrost estimates.
+- Shadow's haste is now -0.09 per rating point in the simulator. Everfrost counts it as 0 rather than marking items down for it.
+- The Hunter default is now a new "Weave" preset (melee weaving). Beast Mastery and Marksmanship keep Turret, because the Icy Veins guides keep them at range.
+- Balance has a single Pre-BiS preset now (P1 was removed). Enhancement splits its spell damage evenly between Fire and Nature.
+
 ## November 11 level 60 update
 
 WoW Forever launched on November 4, 2026 with a level cap of 60, and all 27 guides were updated for it (pages dated November 4 to 9). The Rotation, Stats and Milestones sections of every levelling guide (`https://www.icy-veins.com/wow-forever/<spec>-<class>-leveling`) and the priority table of every stat page were read on November 11.

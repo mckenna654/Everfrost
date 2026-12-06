@@ -231,7 +231,7 @@ check(simulated==17 and estimated==10,'17 simulated trees, 10 estimates')
 for _,pair in ipairs({{'MAGE',1},{'MAGE',2},{'MAGE',3},{'WARLOCK',1},{'WARLOCK',2},{'WARLOCK',3},{'PALADIN',1},{'PALADIN',2},{'DRUID',3},{'SHAMAN',3}}) do
  check(not NS.gearProfiles[pair[1]][pair[2]].sim,'no simulator weights for '..pair[1]..pair[2])
 end
-check(NS.gearWeightSource.url=='wowsims.com/forever' and NS.gearWeightSource.commit=='d45287b','the source is on record')
+check(NS.gearWeightSource.url=='wowsims.com/forever' and NS.gearWeightSource.commit=='010d84c','the source is on record')
 -- Items show Hit, Crit and the like as whole percentages; the simulator weighs rating points.
 local U=NS.gearStatUnits
 check(U.hit==10 and U.crit==14 and U.haste==10 and U.expertise==10 and U.dodge==12 and U.parry==15 and U.blockpct==5,'rating per 1%')
@@ -240,11 +240,11 @@ check(math.abs(A.hit-50.3)<1e-9 and math.abs(A.crit-32.48)<1e-9 and A.dps==16.71
 local F=NS.gearProfiles.WARRIOR[2].weights
 check(F.dps==12.59 and F.dps2==2.66 and math.abs(F.expertise-23.5)<1e-9,'Fury preset')
 local B=NS.GearFocusProfile('DRUID',2,'balanced')
-check(B.sim=='Bear' and B.kind=='tank' and B.armorRanked and B.weights.armor==0.174 and B.weights.stamina==1.003,'Bear preset')
+check(B.sim=='Bear' and B.kind=='tank' and B.armorRanked and B.weights.armor==0.202 and B.weights.stamina==1.02,'Bear preset')
 check(NS.GearFocusProfile('WARRIOR',3,'threat').sim=='Pre-BiS Offensive' and not NS.GearFocusProfile('WARRIOR',3,'survival').sim,'warrior tank focuses')
 -- School damage counts at the share the simulator gives it.
 local moon=NS.gearProfiles.DRUID[1]
-check(G.Score(item(100,nil,{ITEM_MOD_ARCANE_DAMAGE_SHORT=100}),ctx('DRUID',1),moon)==68 and G.Score(item(101,nil,{ITEM_MOD_NATURE_DAMAGE_SHORT=100}),ctx('DRUID',1),moon)==32,'Balance school shares')
+check(G.Score(item(100,nil,{ITEM_MOD_ARCANE_DAMAGE_SHORT=100}),ctx('DRUID',1),moon)==62 and G.Score(item(101,nil,{ITEM_MOD_NATURE_DAMAGE_SHORT=100}),ctx('DRUID',1),moon)==38,'Balance school shares')
 -- The simulator measures damage, so Stamina and armour are a small levelling allowance there.
 local R=NS.gearProfiles.ROGUE[2]
 check(R.weights.stamina==0.25 and R.weights.armor==0.02 and not R.armorRanked and R.allowance,'levelling allowance')
