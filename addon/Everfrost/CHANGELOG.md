@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased — December guide refresh
+## 0.11.0 — December guide refresh
 
 - **Guides rechecked on 6 December.** Every Icy Veins Forever rotation and levelling page was checked for changes since 24 November. What changed:
     - **Protection Paladin:** Holy Wrath and Hammer of Wrath appear for when you're not the active tank (Holy Wrath against Undead and Demons only). Holy Strike's hint says to time it for big hits, because with Shieldsworn it also triggers Holy Shield.
