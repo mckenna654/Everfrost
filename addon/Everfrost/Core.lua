@@ -1,5 +1,7 @@
 local _, NS = ...
 function NS.Public(value) return not (issecretvalue and issecretvalue(value)) end
+-- Notes that something worked in the real client (Evidence.lua); harmless when it isn't loaded.
+function NS.Witness(key, detail) if NS.Evidence then NS.Evidence.Witness(key, detail) end end
 local function pack(...) return {n=select("#",...),...} end
 local function call(fn, ...)
  if type(fn)~="function" then return nil end
@@ -216,7 +218,7 @@ function NS.ScanSpells(class)
  if InCombatLockdown() then return nil,"Waiting for combat to end" end
  local api=C_SpellBook or {}
  if not (api.GetNumSpellBookSkillLines and api.GetSpellBookSkillLineInfo and api.GetSpellBookItemInfo) then return nil,"Spellbook API unavailable" end
- local names,known=NS.SpellNames(class),{}
+ local names,known,future=NS.SpellNames(class),{},{}
  local count=call(api.GetNumSpellBookSkillLines)
  if not count or type(count[1])~="number" then return nil,"Spellbook not ready" end
  local bank=Enum and Enum.SpellBookSpellBank and Enum.SpellBookSpellBank.Player
@@ -230,6 +232,11 @@ function NS.ScanSpells(class)
      and NS.Public(item.isPassive) and NS.Public(item.isOffSpec) and not item.isPassive and not item.isOffSpec then
      local key=names[item.name]
      local learned=call(api.IsSpellKnown or IsPlayerSpell,item.spellID,bank); learned=learned and learned[1]
+     -- A guide spell the spellbook lists but you haven't learned yet: kept for "coming soon".
+     if key and NS.Public(learned) and learned==false then
+      local due=call(api.GetSpellBookItemLevelLearned,slot,bank); due=due and due[1]
+      if NS.Public(due) and type(due)=="number" and (not future[key] or due<future[key].level) then future[key]={id=item.spellID,level=due} end
+     end
      if key and NS.Public(learned) and learned then
       local required=call(api.GetSpellBookItemLevelLearned,slot,bank); required=required and required[1]
       if not NS.Public(required) or type(required)~="number" then required=0 end
@@ -243,6 +250,8 @@ function NS.ScanSpells(class)
    end
   end
  end
+ for key in pairs(known) do future[key]=nil end
+ NS.futureSpells=future
  return known
 end
 

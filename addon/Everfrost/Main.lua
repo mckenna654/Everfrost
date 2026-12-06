@@ -44,6 +44,64 @@ local function sanitiseHUD(hud,legacyAoE)
  if type(hud.pad)~="table" then hud.pad=nil end
  return hud
 end
+-- Spell debuts. A guide spell learned since the last scan is announced once in chat with its
+-- guide hint, tagged NEW on the HUD for a few fights, and checked against your action bars.
+-- The first scan on a character only records what is already known, and a burst of more than
+-- a few at once is a catch-up (spell data still loading, a character new to Everfrost), not
+-- training, so it is recorded silently.
+local DEBUT_FIGHTS,DEBUT_BURST=3,3
+local function guideHint(key)
+ for _,p in pairs(NS.profiles[class] or {}) do
+  for _,list in ipairs({p.steps,p.healing or {},p.bear or {},p.caster or {},p.melee or {}}) do
+   for _,entry in ipairs(list) do if entry.name==key and entry.hint then return entry.hint end end
+  end
+ end
+end
+-- True or false when the game says whether a spell is on your action bars; nil when it can't.
+local function onBars(spellID)
+ local api=C_ActionBar
+ if not (api and api.FindSpellActionButtons) then return nil end
+ local result=NS.Call(api.FindSpellActionButtons,spellID)
+ if not result then return nil end
+ local slots=result[1]
+ if not NS.Public(slots) then return nil end
+ if slots==nil then return false end
+ return type(slots)=="table" and #slots>0
+end
+local function checkBars(key,spellID)
+ -- A moment's wait, in case the game places a newly trained spell on a bar itself.
+ local function check()
+  if InCombatLockdown() or not db then return end
+  if onBars(spellID)==false then
+   say(key.." isn't on your action bars yet: drag it from your spellbook (P) to a bar.")
+   NS.Witness("notOnBars",key)
+  end
+ end
+ if C_Timer and C_Timer.After then C_Timer.After(3,check) else check() end
+end
+local function noteDebuts()
+ if next(known)==nil then return end
+ if type(db.seenSpells)~="table" then
+  db.seenSpells={}; for key in pairs(known) do db.seenSpells[key]=true end
+  return
+ end
+ local fresh={}
+ for key in pairs(known) do if not db.seenSpells[key] then fresh[#fresh+1]=key; db.seenSpells[key]=true end end
+ if #fresh==0 or #fresh>DEBUT_BURST then return end
+ table.sort(fresh)
+ for _,key in ipairs(fresh) do
+  db.debuts[key]=DEBUT_FIGHTS
+  local hint=guideHint(key)
+  say("New spell: "..key..". "..(hint or "It's part of your guide now."))
+  NS.Witness("spellDebut",key)
+  checkBars(key,known[key].id)
+ end
+end
+local function debutCaption()
+ local first
+ for key in pairs(db.debuts) do if not first or key<first then first=key end end
+ return first and ("New spell: "..first..". Hover its icon to see how it's used.") or ""
+end
 local function refresh()
  if InCombatLockdown() then pending=true; return end
  local talentPointsAvailable
@@ -62,8 +120,13 @@ local function refresh()
   else gearReason="No talent points spent yet. Spend a talent point or choose a specialisation to score gear." end
  end
  local spells,err=NS.ScanSpells(class)
- if spells then known=spells end
+ if spells then known=spells; noteDebuts() end
  scanError=err; pending=false
+ if NS.Evidence then
+  NS.Evidence.SetContext(class,spec,level,NS.Input.device)
+  if detectedSpec>0 then NS.Witness("specDetected") end
+  NS.Evidence.Census(known)
+ end
  if NS.Talents then
   -- The chosen tree's build, or the detected tree's while the general Levelling guide is shown.
   local tree=spec>0 and spec or detectedSpec
@@ -177,6 +240,8 @@ local function applyPosition()
  end
 end
 local function savePosition(point,relativePoint,x,y)
+ NS.Witness("hudMoved")
+ if NS.Input.placing then NS.Witness(NS.Input.placing=="pad" and "placedPad" or "placedKbm") end
  if layoutKey()=="pad" then db.hud.pad={point=point,relativePoint=relativePoint,x=x,y=y}
  else db.point,db.relativePoint,db.x,db.y=point,relativePoint,x,y end
 end
@@ -233,7 +298,7 @@ local function captionText()
  local _,noWeapon=emptySlotText()
  if noWeapon then return "No weapon equipped: check your bags or a vendor",true end
  if pending then return "Updates after combat" end
- return ""
+ return debutCaption()
 end
 local function hudVisible(result,urgent)
  if not panelShown() then return false end
@@ -248,6 +313,26 @@ local function placeholder(profile,note)
  if level>NS.maxLevel then return "Level 1-"..NS.maxLevel.." guide" end
  return scanError or "Train a spell to get started"
 end
+-- Notes, once per version, which parts of the HUD the real client has drawn (Evidence.lua).
+local function witnessHUD(result,withUtility)
+ local W=NS.Witness
+ W("layout_"..db.hud.layout)
+ if inCombat then
+  W("hudCombat")
+  local now=result.now
+  if now then
+   if now.secret then W("nowAssistSecret") elseif result.source=="assist" then W("nowAssist") else W("nowGuide") end
+  end
+  if #result.upcoming>0 then W("upcoming") end
+  if withUtility and #result.utility>0 then W("utilityRow") end
+  if layoutKey()=="pad" then W("padCombat") end
+  if db.hud.mode=="auto" then
+   if NS.Enemies.count then W("enemyCount") else W("enemyUnknown") end
+   if activeMode=="cleave" then W("autoCleave") elseif activeMode=="aoe" then W("autoAoe") end
+  end
+ elseif db.hud.preview then W("hudPreview")
+ elseif #result.reminders>0 then W("reminder") end
+end
 -- Recomputes the recommendation and redraws the icons. Cheap: it runs on combat events and on
 -- the HUD's ticker, not every frame.
 local function updateHUD()
@@ -255,6 +340,7 @@ local function updateHUD()
  local role=effectiveRole()
  activeMode=currentMode()
  local rows,note,profile=NS.BuildRows(class,spec,level,known,activeMode,role)
+ for _,row in ipairs(rows) do if db.debuts[row.key] then row.debut=true end end
  local assist
  if db.hud.source=="assist" then assist=NS.Rotation.AssistSpell() end
  -- The Tank layout is the track plus the defensive row, whatever the row's own setting.
@@ -281,6 +367,7 @@ local function updateHUD()
  frame.caption:SetWidth(math.max(width,180))
  frame:SetHeight(20+height+(caption~="" and 18 or 0))
  NS.HUD.Cooldowns(frame)
+ witnessHUD(result,withUtility)
 end
 NS.UpdateHUD=updateHUD
 render=function()
@@ -411,7 +498,7 @@ local function createUI()
  frame:SetScript("OnEnter",function(self)
   tip(self,"Everfrost",(frame.info or "").."\n\nNOW is the spell to press; the icons to its right follow in priority order, not a guaranteed cast order."
    ..(lastResult and lastResult.source=="assist" and "\nNOW comes from Blizzard's rotation assistant." or "\nNOW is the highest guide priority that is ready.")
-   .."\n"..NS.guideReviewed..(NS.Talents and NS.Talents.Summary() and ("\n"..NS.Talents.Summary()) or "")
+   .."\n"..NS.GuideDateText(class,spec)..(NS.Talents and NS.Talents.Summary() and ("\n"..NS.Talents.Summary()) or "")
    .."\nLeft-click the mode to switch it. Right-click for settings. Drag to move when unlocked.")
  end)
  frame:SetScript("OnLeave",function() GameTooltip:Hide() end)
@@ -505,6 +592,8 @@ end
 local ticker=CreateFrame("Frame")
 local sinceEnemies,sinceAssist,lastAssist=0,0,nil
 local function inputChanged()
+ NS.Witness("deviceSwitch")
+ if NS.Evidence then NS.Evidence.SetContext(nil,nil,nil,NS.Input.device) end
  applyPosition(); updateHUD()
  if NS.Settings then NS.Settings:Refresh() end
 end
@@ -536,7 +625,16 @@ local function tick(_,elapsed)
  end
  if changed or (hudDirty and sinceAssist==0) then hudDirty=false; updateHUD() end
 end
-local function startTicker() ticker:SetScript("OnUpdate",tick) end
+-- Errors in Everfrost's own handlers are remembered for /everfrost proof and reports, then
+-- passed on unchanged to the game's error display.
+local function guarded(where,fn)
+ return function(...)
+  if NS.Evidence then return NS.Evidence.Guard(where,fn,...) end
+  return fn(...)
+ end
+end
+local guardedTick=guarded("combat",tick)
+local function startTicker() ticker:SetScript("OnUpdate",guardedTick) end
 local function offerDevice(device)
  if not db or not db.hud.autoSwitch or db.hud.input~="auto" then return end
  if NS.Input.Offer(device) then inputChanged() elseif NS.Input.pendingDevice then startTicker() end
@@ -557,7 +655,7 @@ function EverfrostSetMode(mode)
  if not db then return end
  if mode=="cycle" then cycleMode() else setMode(NS.Modes.Normal(mode) or "auto") end
 end
-local usage="/everfrost settings | show | hide | lock | unlock | mode auto/st/cleave/aoe | layout track/classic/minimal/tank | input auto/pad/kbm/custom | upcoming 0-6 | utility auto/on/off | preview | enemies | heal | damage | bear | cat | ranged | melee | spec auto/1/2/3 | gear on/off | weights | weights reset | minimap on/off | scale 1 | opacity 100 | talents on/off | reset | refresh | source | status | spellids"
+local usage="/everfrost settings | show | hide | lock | unlock | mode auto/st/cleave/aoe | layout track/classic/minimal/tank | input auto/pad/kbm/custom | upcoming 0-6 | utility auto/on/off | preview | enemies | heal | damage | bear | cat | ranged | melee | spec auto/1/2/3 | gear on/off | weights | weights reset | minimap on/off | scale 1 | opacity 100 | talents on/off | reset | refresh | source | status | spellids | soon | proof | report"
 SLASH_EVERFROST1="/everfrost"
 SLASH_EVERFROST2="/fguide"
 SLASH_EVERFROST3="/frh"
@@ -645,6 +743,38 @@ SlashCmdList.EVERFROST=function(message)
   for key,spell in pairs(known) do if not NS.baseIDs[key] then found[#found+1]=key.."="..tostring(spell.id) end end
   table.sort(found)
   say(#found>0 and ("Spell IDs to report: "..table.concat(found,", ")) or "This character has learned none of the guide spells that still need an ID.")
+ elseif command=="soon" then
+  -- Guide spells your spellbook already lists for a later level, soonest first.
+  local list={}
+  for key,spell in pairs(NS.futureSpells or {}) do list[#list+1]={key=key,level=spell.level} end
+  table.sort(list,function(a,b) if a.level~=b.level then return a.level<b.level end; return a.key<b.key end)
+  local parts={}
+  for index,entry in ipairs(list) do if index<=6 then parts[#parts+1]=entry.key.." ("..entry.level..")" end end
+  say(#parts>0 and ("Coming up from your trainer: "..table.concat(parts,", ")..".") or "Your spellbook doesn't list any guide spells you can learn later, or this client doesn't show future spells.")
+ elseif command=="proof" then
+  -- What this version has seen working in the real client, for the release checklist.
+  local E=NS.Evidence
+  if not (E and E.Current()) then say("Nothing recorded yet.")
+  else
+   local seen,missing=E.Proof()
+   local labels={}
+   for _,entry in ipairs(seen) do labels[#labels+1]=entry.label end
+   say("Everfrost "..E.version.." has seen "..#seen.." of "..(#seen+#missing).." checks in this client"..(#labels>0 and (": "..table.concat(labels,"; ")) or "")..".")
+   local waiting={}
+   for index,entry in ipairs(missing) do if index<=8 then waiting[#waiting+1]=entry.label end end
+   if #waiting>0 then say("Not seen yet: "..table.concat(waiting,"; ")..(#missing>8 and ("; and "..(#missing-8).." more") or "")..".") end
+   local errors=E.ErrorCount()
+   say(errors>0 and (errors.." Everfrost error"..(errors==1 and "" or "s").." recorded: /everfrost report to share them.") or "No Everfrost errors recorded.")
+  end
+ elseif command=="report" then
+  if NS.Evidence then
+   NS.Evidence.ShowReport(NS.Evidence.ReportLine({
+    "tree "..((NS.trees[class] or {})[spec] or "Levelling").." ("..status..")",
+    "layout "..db.hud.layout.."/"..layoutKey(),"input "..db.hud.input,"source "..db.hud.source,"mode "..db.hud.mode,
+    "assistant "..(NS.Rotation.AssistReason() or "available"),
+    scanError and ("scan "..scanError) or nil}))
+  end
+  return
  elseif command=="scale" then
   local n=tonumber(arg); if n and n>=0.6 and n<=2 then setScale(n) else say("Scale must be 0.6-2.") end
  elseif command=="opacity" then
@@ -653,12 +783,12 @@ SlashCmdList.EVERFROST=function(message)
  elseif command=="source" then say(frame.profile and frame.profile.source or "No profile for this class.")
  elseif command=="status" then
   say(class.." / "..spec.." / "..level.." / "..status..(detectedPoints and (" / Talents: "..table.concat(detectedPoints," / ")) or "")..(detectedSource and (" / "..detectedSource) or "")..(scanError and " / "..scanError or "")
-   .." / Layout: "..layoutKey().." / Mode: "..db.hud.mode..(NS.Rotation.AssistReason() and (" / "..NS.Rotation.AssistReason()) or " / Blizzard assistant: available"))
+   .." / "..NS.GuideDateText(class,spec).." / Layout: "..layoutKey().." / Mode: "..db.hud.mode..(NS.Rotation.AssistReason() and (" / "..NS.Rotation.AssistReason()) or " / Blizzard assistant: available"))
  else say(usage) end
  render()
 end
 local events=CreateFrame("Frame")
-for _,event in ipairs({"PLAYER_LOGIN","PLAYER_ENTERING_WORLD","PLAYER_LEVEL_UP","SPELLS_CHANGED","LEARNED_SPELL_IN_TAB",
+for _,event in ipairs({"PLAYER_LOGIN","PLAYER_ENTERING_WORLD","PLAYER_LEVEL_UP","SPELLS_CHANGED","LEARNED_SPELL_IN_TAB","LEARNED_SPELL_IN_SKILL_LINE",
  "PLAYER_TALENT_UPDATE","CHARACTER_POINTS_CHANGED","ACTIVE_TALENT_GROUP_CHANGED","PLAYER_SPECIALIZATION_CHANGED",
  "ACTIVE_PLAYER_SPECIALIZATION_CHANGED","ACTIVE_COMBAT_CONFIG_CHANGED","TRAIT_CONFIG_UPDATED","TRAIT_CONFIG_LIST_UPDATED","TRAIT_TREE_CHANGED","TRAIT_TREE_CURRENCY_INFO_UPDATED",
  "PLAYER_REGEN_ENABLED","PLAYER_REGEN_DISABLED","SPELL_UPDATE_COOLDOWN","SPELL_DATA_LOAD_RESULT","ADDON_LOADED",
@@ -688,7 +818,7 @@ local function scheduleHUD()
   if queued then queued=false; refresh(); render() else updateHUD() end
  end)
 end
-events:SetScript("OnEvent",function(_,event,value)
+local function onEvent(_,event,value)
  if event=="PLAYER_LOGIN" then
   local firstLogin=type(EverfrostDB)~="table" or next(EverfrostDB)==nil
   EverfrostDB=type(EverfrostDB)=="table" and EverfrostDB or {}
@@ -711,7 +841,18 @@ events:SetScript("OnEvent",function(_,event,value)
   db.opacity=NS.Public(opacity) and type(opacity)=="number" and opacity==opacity and opacity~=math.huge and opacity~=-math.huge and math.max(0.1,math.min(1,opacity)) or 1
   db.hud=sanitiseHUD(db.hud,db.aoe==true); db.aoe=nil; db.version=2
   NS.Input.device=NS.Input.Detect() or "kbm"
-  className,class=UnitClass("player"); level=UnitLevel("player"); refresh(); createUI()
+  -- Spells learned recently (NEW on the HUD for a few fights) and every guide spell seen.
+  if type(db.seenSpells)~="table" then db.seenSpells=nil end
+  local debuts={}
+  if type(db.debuts)=="table" then
+   for key,n in pairs(db.debuts) do if type(key)=="string" and type(n)=="number" and n>=1 then debuts[key]=math.min(DEBUT_FIGHTS,math.floor(n)) end end
+  end
+  db.debuts=debuts
+  className,class=UnitClass("player"); level=UnitLevel("player")
+  if NS.Evidence then
+   NS.Evidence.Start(); NS.Evidence.SetContext(class,0,level,NS.Input.device); NS.Witness("login")
+  end
+  refresh(); createUI()
   if NS.CreateSettings then
    NS.CreateSettings({DB=function() return db end,Command=function(message) SlashCmdList.EVERFROST(message) end,
     SelectGuide=selectGuide,ToggleRole=toggleRole,CloseGuide=function() frame.guideMenu:Hide() end,
@@ -756,6 +897,8 @@ events:SetScript("OnEvent",function(_,event,value)
   if NS.Settings then NS.Settings:Refresh() end
  elseif event=="PLAYER_REGEN_ENABLED" then
   inCombat=false; NS.Enemies.Clear(); NS.Modes.Reset()
+  -- Each fight counts down a new spell's NEW tag.
+  for key,n in pairs(db.debuts) do db.debuts[key]=n>1 and n-1 or nil end
   if pending then schedule() else updateHUD(); if NS.Settings then NS.Settings:Refresh() end end
  elseif event=="SPELL_UPDATE_COOLDOWN" then NS.HUD.Cooldowns(frame); if not inCombat then scheduleHUD() end
  elseif event=="SPELL_UPDATE_USABLE" or event=="PLAYER_TARGET_CHANGED" then
@@ -781,4 +924,5 @@ events:SetScript("OnEvent",function(_,event,value)
   -- still missing; once they have all resolved there is nothing left to pick up.
   if not NS.SpellNamesReady(class) then schedule() end
  else schedule() end
-end)
+end
+events:SetScript("OnEvent",guarded("event",onEvent))

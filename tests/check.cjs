@@ -5,7 +5,7 @@ const parser = require('luaparse');
 const {lua, lauxlib, lualib, to_luastring, to_jsstring} = require('fengari');
 const root = path.resolve(__dirname, '../addon/Everfrost');
 const sources = {};
-for (const name of ['Profiles.lua','Core.lua','GearProfiles.lua','Gear.lua','GearUI.lua','TalentData.lua','Talents.lua','Settings.lua','Combat.lua','HUD.lua','Main.lua']) {
+for (const name of ['Profiles.lua','Core.lua','GearProfiles.lua','Gear.lua','GearUI.lua','TalentData.lua','Talents.lua','Settings.lua','Combat.lua','HUD.lua','Evidence.lua','Main.lua']) {
  sources[name]=fs.readFileSync(path.join(root,name),'utf8');
  parser.parse(sources[name],{luaVersion:'5.1'});
  console.log(name+': Lua 5.1 syntax passed');
@@ -14,6 +14,19 @@ const L=lauxlib.luaL_newstate(); lualib.luaL_openlibs(L);
 function run(s) { if(lauxlib.luaL_dostring(L,to_luastring(s))!==lua.LUA_OK) throw Error(to_jsstring(lua.lua_tostring(L,-1))); }
 function load(name) { run(`local function loadAddon(...)\n${sources[name]}\nend\nloadAddon('Everfrost',NS)`); }
 run('NS={}'); load('Profiles.lua'); load('Core.lua');
+run(`
+-- Every tree has its rotation page's date, no later than the last check, shown in plain words.
+for class,trees in pairs(NS.trees) do
+ for spec=1,3 do
+  local page=NS.guideDates[class][spec]
+  assert(page:match('^2026%-%d%d%-%d%d$') and page<=NS.guideChecked, class..spec)
+  assert(NS.GuideDateText(class,spec)==trees[spec]..' guide: Icy Veins page dated '..tonumber(page:sub(9))..' '..({'Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'})[tonumber(page:sub(6,7))]..' 2026, checked 6 Dec 2026.')
+ end
+end
+assert(NS.GuideDateText('PALADIN',2)=='Protection guide: Icy Veins page dated 27 Nov 2026, checked 6 Dec 2026.')
+assert(NS.GuideDateText('PALADIN',0)==NS.guideReviewed and NS.GuideDateText('NOBODY',1)==NS.guideReviewed)
+print('Guide dates: each tree names its page date and last check: passed')
+`);
 run(`
 function issecretvalue(v) return v=='SECRET' end
 combat=false
@@ -259,6 +272,7 @@ NS.Gear={SetContext=function(...) lastGearContext={...} end,Schedule=function() 
 load('Settings.lua');
 load('Combat.lua');
 load('HUD.lua');
+load('Evidence.lua');
 load('Main.lua');
 run(`
 fire('PLAYER_LOGIN'); local f=EverfrostFrame
@@ -851,12 +865,23 @@ print('Legacy native settings registration and missing minimap fallback: passed'
   assert.deepEqual(gearFrames, ['"Frame"'], 'GearUI.lua may only create its own parentless event frame');
   // Every other frame hangs off UIParent, the minimap or another Everfrost frame.
   const parents = new Set();
-  for (const name of ['Main.lua', 'Settings.lua', 'HUD.lua']) {
+  for (const name of ['Main.lua', 'Settings.lua', 'HUD.lua', 'Evidence.lua']) {
     for (const m of sources[name].replace(/--[^\n]*/g, '').matchAll(/CreateFrame\s*\(\s*"[A-Za-z]+"\s*,\s*[^,)]+\s*,\s*([A-Za-z_.]+)/g)) parents.add(m[1]);
   }
-  const allowed = new Set(['UIParent', 'Minimap', 'parent', 'catcher', 'menu', 'frame', 'window', 'window.inset', 'weights', 'b']);
+  const allowed = new Set(['UIParent', 'Minimap', 'parent', 'catcher', 'menu', 'frame', 'window', 'window.inset', 'weights', 'b', 'box']);
   assert.deepEqual([...parents].filter(p => !allowed.has(p)), [], 'a frame is created under an unexpected parent');
   console.log('Controller safety: no frames created inside game windows, UISpecialFrames only appended to: passed');
+}
+
+// The in-game API census (Evidence.lua) must record every game namespace the addon calls, so a
+// census from the real client can confirm or refute each one.
+{
+  const census = sources['Evidence.lua'].match(/V\.namespaces=\{([^}]*)\}/)[1];
+  const listed = new Set([...census.matchAll(/"(C_[A-Za-z]+)"/g)].map(m => m[1]));
+  const used = new Set();
+  for (const source of Object.values(sources)) for (const m of source.replace(/--[^\n]*/g, '').matchAll(/\b(C_[A-Za-z]+)\b/g)) used.add(m[1]);
+  assert.deepEqual([...used].filter(name => !listed.has(name)).sort(), [], 'namespaces missing from the census list in Evidence.lua');
+  console.log('API census covers every game namespace the addon uses: passed');
 }
 
 const packageVersion = require('../package.json').version;

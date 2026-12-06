@@ -187,6 +187,8 @@ end
 function G.GainText(result)
  if not result or result.kind~="need" or not result.pct then return nil end
  if result.empty or (result.previous or 0)<1 then return "NEW" end
+ -- Estimated weights rank stats without measuring them, so no exact figure is claimed.
+ if result.estimate then return "UP" end
  local n=math.floor(result.pct*100+0.5)
  if n>200 then return ">200%" end
  return "+"..n.."%"
@@ -205,7 +207,9 @@ end
 function G.Headline(result)
  local v=result.verdict
  local text
- if v=="clear" then text=result.empty and "Clear upgrade (empty slot)" or "Clear upgrade"..percent(result)
+ if result.estimate and not result.empty and (v=="clear" or v=="minor") then
+  text=v=="clear" and "Likely upgrade" or "Possible upgrade"
+ elseif v=="clear" then text=result.empty and "Clear upgrade (empty slot)" or "Clear upgrade"..percent(result)
  elseif v=="minor" then text="Minor upgrade"..percent(result)
  elseif v=="sidegrade" then text="Sidegrade"
  elseif v=="spec" then text="Better for "..(result.altLabel or "another spec")
@@ -240,6 +244,9 @@ function G.Tooltip(tooltip,result,roll)
  if result.slotNote then line(result.slotNote,dim) end
  for _,note in ipairs(result.notes or {}) do line(note,gold) end
  if result.combined then line("Pair with: "..result.companionName,gold) end
+ if result.estimate and result.kind=="need" and not result.empty then
+  line("No simulator measures this spec yet, so the weights are an estimate: likely, not measured.",gold)
+ end
  local c=G.context
  local p=c and NS.GearProfile(c.class,c.spec,c.role,c.level)
  if p then
@@ -256,7 +263,11 @@ function G.PaintBag(button)
  local entry=bags[button]
  if not entry then return end
  local cached=G.enabled and not G.pending and G.bags[entry.bag] and G.bags[entry.bag][entry.slot]
- mark(button,cached and itemStyle(cached.result) or nil,nil,nil,nil,cached and G.GainText(cached.result))
+ local style=cached and itemStyle(cached.result) or nil
+ local gain=cached and G.GainText(cached.result)
+ mark(button,style,nil,nil,nil,gain)
+ if style then NS.Witness("bagMark") end
+ if gain then NS.Witness("gainText") end
 end
 function G.TrackBag(button,bag,slot)
  if not button then return end
@@ -339,6 +350,8 @@ function G.PaintRoll(frame)
  local greedStyle=result.kind=="greed" and (result.verdict=="downgrade" or result.verdict=="unusable") and
   data.canGreed and available(greed) and STYLE.greedHint or nil
  mark(need,needStyle); mark(greed,greedStyle)
+ if needStyle then NS.Witness("rollNeed") end
+ if greedStyle then NS.Witness("rollGreed") end
  mark(icon,itemStyle(result),nil,nil,nil,G.GainText(result))
 end
 function G.TrackRoll(frame)
@@ -387,6 +400,7 @@ local function paintOverlay(button)
  if entry.mark=="sell" then mark(button,STYLE.sell,target,"Best sell value")
  elseif entry.mark=="recommended" then mark(button,itemStyle(entry.result) or STYLE.minor,target,"Recommended",STYLE.clear.color,gain)
  else mark(button,itemStyle(entry.result),target,nil,nil,gain) end
+ NS.Witness(entry.kind=="quest" and "questMark" or "vendorMark")
 end
 function G.Paint()
  for button in pairs(bags) do G.PaintBag(button) end

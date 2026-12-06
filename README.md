@@ -117,7 +117,7 @@ Gear hints are enabled by default. Every mark comes from one scoring engine, whi
 
 On standard dungeon or raid group-loot windows, a bright green glowing ring marks **Need** for an upgrade (pulsing for a clear one, steady for a minor one) and a gold ring marks **Greed** for a downgrade or an item you can't use. Where the roll window has an item icon, it shows the same green border and percentage as an upgrade in your bags. Sidegrades get no mark. Disabled roll options are respected. You still choose and click the roll, following your group's loot rules. Missing or restricted data produces no highlight.
 
-**Where the weights come from.** Seventeen talent trees use the stat weights the open-source [wowsims Forever simulator](https://wowsims.com/forever) publishes with its presets (first read on November 25, 2026, rechecked December 6): Arms, Fury and Protection Warrior, all three Rogue and Hunter trees, Retribution, all three Priest trees, Balance and Feral (Cat and Bear), Elemental and Enhancement. They are level 60 values measured against a raid boss, so treat them as a guide while levelling; Everfrost adds a small allowance for Stamina and armour, which a damage simulator values at nothing. No simulator publishes weights yet for Mage, Warlock, Holy and Protection Paladin, Restoration Druid or Restoration Shaman, so those keep an Everfrost estimate built from the stat order of their Icy Veins Forever guide (checked **November 11, 2026**, rechecked December 6). **Settings → Gear & Loot → Stat weights** (or `/everfrost weights`) shows every number, says where it came from, and lets you type your own; the changes save per character and per spec, and **Reset to defaults** undoes them. Scores are estimates, not guaranteed best-in-slot results. Weapon speed, dual-wield damage penalties, procs, set bonuses, on-use effects, sockets, enchants, professions and hit caps can change the real result. See [gear scoring and all 27 priorities](docs/GEAR.md) for the formula and limits.
+**Where the weights come from.** Seventeen talent trees use the stat weights the open-source [wowsims Forever simulator](https://wowsims.com/forever) publishes with its presets (first read on November 25, 2026, rechecked December 6): Arms, Fury and Protection Warrior, all three Rogue and Hunter trees, Retribution, all three Priest trees, Balance and Feral (Cat and Bear), Elemental and Enhancement. They are level 60 values measured against a raid boss, so treat them as a guide while levelling; Everfrost adds a small allowance for Stamina and armour, which a damage simulator values at nothing. No simulator publishes weights yet for Mage, Warlock, Holy and Protection Paladin, Restoration Druid or Restoration Shaman, so those keep an Everfrost estimate built from the stat order of their Icy Veins Forever guide (checked **November 11, 2026**, rechecked December 6). Because an order of stats isn't a measurement, their upgrades say **Likely upgrade** and show **UP** rather than an exact percentage (`scripts/weights-experiment.cjs` shows why). **Settings → Gear & Loot → Stat weights** (or `/everfrost weights`) shows every number, says where it came from, and lets you type your own; the changes save per character and per spec, and **Reset to defaults** undoes them. Scores are estimates, not guaranteed best-in-slot results. Weapon speed, dual-wield damage penalties, procs, set bonuses, on-use effects, sockets, enchants, professions and hit caps can change the real result. See [gear scoring and all 27 priorities](docs/GEAR.md) for the formula and limits.
 
 Metadata refreshes outside combat; changes and new loot during combat wait until combat ends. The feature supports the standard bag and group-loot frames, including modern combined bags and classic bags where those hooks exist. Custom inventory/loot replacements are not integrated. **Below level 10, gear hints use a simple starter priority for your class**, because there is usually no talent tree to read yet. These lists are Everfrost estimates, not guide rankings. Talent-based priorities start at level 10. This applies even when a spec is selected manually. Levelling uses the active talent group's dominant tree for gear, while retaining the general spell guide. All three point counts must be available; ties, unspent talents and unavailable data remain unscored. From level 10, explicit spec selections override detection. Gear comparisons cover levels 10–30; a healer's DAMAGE view keeps the healer gear profile, and Survival uses ranged priorities until its melee requirements are met or RANGED is selected.
 
@@ -224,7 +224,10 @@ Several specialisations share early-level priorities until their distinct abilit
 | `/everfrost minimap on` / `/everfrost minimap off` | Show or hide the minimap settings button |
 | `/everfrost refresh` | Refresh cached metadata outside combat |
 | `/everfrost source` | Print the current profile's guide URL |
-| `/everfrost status` | Print class, tree, level, detection status, cached talent totals/source, and any scan error |
+| `/everfrost status` | Print class, tree, level, detection status, cached talent totals/source, your guide's date, and any scan error |
+| `/everfrost soon` | List guide spells your spellbook shows for a later level, soonest first |
+| `/everfrost proof` | List what this version has been seen doing in your game, what not yet, and any Everfrost errors |
+| `/everfrost report` | Open a box with one line to copy into a bug report |
 | `/everfrost help` | Display command help |
 
 `reset` resets the current layout's position and size and shows the HUD; it does not clear other preferences. **Reset HUD settings** on the HUD settings page restores every HUD default.
@@ -280,12 +283,16 @@ addon/Everfrost/
   Gear.lua           Item cache, eligibility and equipped-slot comparisons
   GearUI.lua         Bag/loot borders and tooltip hooks
   Settings.lua       Settings window, native settings entry and minimap button
+  Evidence.lua       In-game evidence log, API census, /everfrost proof and report
   Main.lua           Panel, event handling, settings controller and commands
   README.md          Packaged user instructions
   SOURCES.md         Guide links and source-review notes
 scripts/build.cjs    Cross-platform addon-only ZIP packaging
+scripts/evidence.cjs Reads what Everfrost saw in game from its saved-variables file
+scripts/weights-experiment.cjs  How much stat-weight precision changes gear verdicts
 tests/check.cjs      Syntax and simulated-client regression checks
 tests/gear.cjs       Gear scoring, cache and UI regression checks
+tests/api-census.cjs Checks the addon against game functions recorded in the real client
 docs/GEAR.md         Stat audit, scoring formula and limitations
 docs/HANDOFF.md      Project history and outstanding in-game checks
 docs/INGAME_CHECKLIST.md  What to check in the game before a release
@@ -308,13 +315,9 @@ Run `npm test` after Lua behavior changes. Include the relevant class, specialis
 - **Manual combat conditions.** Talent build details, gear, weapon setup, proc conditions, and encounter context must be checked by the player.
 - **Spellbook API dependence.** Missing or incomplete client metadata can leave abilities absent from the HUD.
 
-If a learned ability is missing, leave combat and run `/everfrost refresh`. Check that the selected role, encounter mode, specialisation, and level are appropriate. For an issue report, include:
+If a learned ability is missing, leave combat and run `/everfrost refresh`. Check that the selected role, encounter mode, specialisation, and level are appropriate. To report a problem, type `/everfrost report`, press Ctrl+C to copy the line, and paste it into a [new issue](https://github.com/mckenna654/Everfrost/issues/new/choose) with what you expected and what you saw. The line has the addon version, game build, class, tree, level, HUD settings and any Everfrost errors, and no character, realm or account names. For layout issues, add a screenshot.
 
-- Addon version and Forever client build.
-- Class, level, talent tree, and relevant learned spell/rank.
-- Output from `/everfrost status`.
-- Expected behavior, observed behavior, and reproduction steps.
-- Any Lua error and, for layout issues, a screenshot.
+**What Everfrost remembers.** Once per version, Everfrost notes the first time each part of it works in your game (the HUD in combat, a bag upgrade mark, a Need ring, the NEXT talent and so on), any error in its own code, and which game functions exist. It is kept in your saved settings (`WTF/Account/<account>/SavedVariables/Everfrost.lua`) for the last three versions and never sent anywhere. `/everfrost proof` shows it.
 
 Before treating a build as game-tested, verify login and trained icons, training and respec updates, level thresholds, role/AoE controls, cooldown sweeps, dragging, and persistence after reload or logout. Repeat on another class.
 

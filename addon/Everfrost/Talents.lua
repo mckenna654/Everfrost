@@ -486,6 +486,8 @@ local function setOverlay(button,shown)
   for _,made in ipairs(overlay.regions) do made:Show() end
   for _,pulse in ipairs(overlay.pulses) do if not pulse:IsPlaying() then pulse:Play() end end
   overlay.shown=true
+  NS.Witness("talentNext")
+  if NS.Input and NS.Input.device=="pad" then NS.Witness("padTalent") end
  else hideOverlay(overlay) end
 end
 T.Overlay=function(button) return overlays[button] end

@@ -558,6 +558,8 @@ end
 -- a result that is no upgrade for you is checked against the class's other focuses and trees.
 function G.Compare(item, equipped, context, carried, candidate, profile)
  local result=settle(compare(item,equipped,context,carried,candidate,profile))
+ local used=profile or (context and NS.GearProfile(context.class,context.spec,context.role,context.level))
+ if used and used.estimate then result.estimate=true end
  local v=result.verdict
  -- Procs and on-use effects are reported, never given an invented score.
  if item and item.unscored and result.kind~="unknown" then result.unscored=item.unscored end

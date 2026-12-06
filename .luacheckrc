@@ -35,6 +35,8 @@ read_globals = {
   "UIParent", "UnitClass", "UnitLevel",
   "hooksecurefunc", "issecretvalue",
   -- Rotation HUD (Combat.lua, HUD.lua): checked against the Forever 1.60.1 API definitions.
+  -- Evidence log, report box and spell debuts (Evidence.lua, Main.lua).
+  "C_ActionBar", "C_AddOns", "C_Timer", "GetAddOnMetadata", "GetBuildInfo", "time",
   "C_AssistedCombat", "C_UnitAuras", "C_InputInterfaceStyle", "C_GamePad", "GetTime",
   "UnitExists", "UnitCanAttack", "UnitIsDead", "UnitPlayerControlled", "UnitCreatureType",
   "UnitAffectingCombat", "UnitThreatSituation", "UnitIsUnit", "IsInGroup",

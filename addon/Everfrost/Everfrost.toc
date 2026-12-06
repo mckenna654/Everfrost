@@ -16,6 +16,7 @@ Talents.lua
 Settings.lua
 Combat.lua
 HUD.lua
+Evidence.lua
 Main.lua
 
 

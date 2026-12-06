@@ -1,0 +1,35 @@
+name: Something looks wrong in game
+description: A wrong spell, a bad gear verdict, an error or anything else Everfrost got wrong
+labels: ["needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. In game, type `/everfrost report`, press Ctrl+C to copy the line it shows, and paste it below.
+        The line holds your class, talent tree, level, HUD settings and any Everfrost errors. It has no character, realm or account names.
+  - type: textarea
+    id: report
+    attributes:
+      label: Report line
+      description: Paste the line from /everfrost report.
+      placeholder: "Everfrost 0.12.0; client 1.60.1.12345 (16001); PALADIN tree 2 level 30; ..."
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What looked wrong?
+      description: What you expected and what Everfrost showed instead. Name the spell, item or talent if you can.
+    validations:
+      required: true
+  - type: textarea
+    id: when
+    attributes:
+      label: When did it happen?
+      description: In combat, in a dungeon, at a vendor, after levelling up, using a controller...
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot (optional)
+      description: Drag an image here. Please crop out character and guild names.

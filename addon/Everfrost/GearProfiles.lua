@@ -42,6 +42,10 @@ local function build(class, spec, order, options)
  p.class, p.spec = class, spec
  p.id = class..":"..spec
  p.weightSource = "Everfrost estimate from the Icy Veins stat order"
+ -- A talent tree's estimate is a ranking, not a measurement, so its upgrades are shown as likely
+ -- rather than with a precise percentage (scripts/weights-experiment.cjs: about a quarter of
+ -- levelling verdicts change under a rough alternative ranking). The starter lists are spec 0.
+ p.estimate = spec ~= 0 or nil
  return p
 end
 -- The stat order a set of weights implies, heaviest first, for the priority line and the
@@ -284,6 +288,7 @@ function NS.GearCustomised(p)
  c.base, c.custom = p, true
  c.order = NS.GearOrderFromWeights(c)
  c.weightSource = "your own weights"
+ c.estimate = nil
  customised[p.id] = c
  return c
 end

@@ -15,10 +15,34 @@ A GitHub push webhook must notify the CurseForge package endpoint using a
 CurseForge API token. Never put that token or the full webhook URL in this
 repository, screenshots, release notes, or logs.
 
+## Beta first, release on evidence
+
+Simulated tests can't see the game, so a version goes out as a **beta** (`vX.Y.Z-beta.N`, which
+CurseForge labels Beta) and is promoted to a release (`vX.Y.Z`) once it has been seen working in
+the real client. Everfrost collects that evidence itself while you play:
+
+1. Install the beta and play normally: a few fights, open bags, a vendor, the talent window, a
+   group loot roll if one comes up. `/everfrost proof` shows what has been seen so far.
+2. `/reload` or log out, so the game writes the saved-variables file:
+   `<WoW Forever folder>/_forever_/WTF/Account/<ACCOUNT>/SavedVariables/Everfrost.lua`
+   (the folder before `WTF` can differ by install).
+3. `node scripts/evidence.cjs path/to/Everfrost.lua` lists what each version has seen,
+   grouped by [INGAME_CHECKLIST.md](INGAME_CHECKLIST.md) item, plus any Everfrost errors and the
+   spell IDs to add to `NS.baseIDs` in `Core.lua`.
+4. Add `--fixture` to save the game-function census as `tests/fixtures/forever-api.json`.
+   `tests/api-census.cjs` then checks every `C_*` call in the addon against the real client
+   and fails if the recording is from a different interface number. Read the file before
+   committing it: it should hold only the build, function names and spell IDs.
+5. Promote when the checklist items the change touched have been seen, with no Everfrost errors.
+   Record what was seen (the script's output) in the release notes and `docs/HANDOFF.md`.
+   Items nobody has seen are named in the changelog as not seen. Releasing without evidence
+   happens only when the user asks, and the notes say so.
+
 ## Before pushing a new tag
 
-0. **Check it in the game.** Walk through [INGAME_CHECKLIST.md](INGAME_CHECKLIST.md) with the
-   build from `npm run build`. A version nobody has seen in game is tagged as a beta, not a release.
+0. **Check it in the game.** Gather evidence as above, and walk through the remaining items of
+   [INGAME_CHECKLIST.md](INGAME_CHECKLIST.md) by hand. A version nobody has seen in game is
+   tagged as a beta, not a release.
 
 1. Update `addon/Everfrost/Everfrost.toc`, the metadata-only root
    `Everfrost-Source.toc`, `package.json`, and lockfile versions together.

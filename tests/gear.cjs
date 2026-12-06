@@ -661,7 +661,9 @@ assert(shown(bag) and shown(offBag))
 assert(G.bags[0][1].result.companion=='item:202' and G.bags[1][1].result.companion=='item:201')
 GameTooltip:ClearLines(); bag.hooks.OnEnter(bag)
 assert(lines():find('Pair with: Item',1,true))
-assert(lines():find('Clear upgrade (+10%) (equip both)',1,true))
+-- Fire Mage's weights are an estimate, so the pair is a likely upgrade with no exact figure.
+assert(lines():find('Likely upgrade (equip both)',1,true) and lines():find('likely, not measured',1,true))
+assert(G.bags[0][1].result.estimate and G.GainText(G.bags[0][1].result)=='UP')
 -- Loot hints use the same carried partners and react to partner removal/loading.
 frame.rollID=2; rollLinks[2]='item:201'; fire('START_LOOT_ROLL',2); tick()
 assert(shown(need) and G.rolls[2].result.companion=='item:202')
