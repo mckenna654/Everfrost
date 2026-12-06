@@ -4,7 +4,17 @@
 
 A lightweight, standalone addon for **WoW Forever 1.60.1**, covering **levels 1–60, nine classes and 27 talent trees**. Built with AI assistance. No third-party addon libraries are required.
 
-## What's new in 0.11.0
+## What's new in 0.12.0
+
+- **New spells are introduced.** When you learn a spell your guide uses, chat names it once with the guide's tip, its icon on the HUD is tagged **NEW** for your next three fights, and Everfrost tells you if it isn't on your action bars yet. `/everfrost soon` lists guide spells your spellbook shows for later levels.
+- **Honest numbers for estimated stat weights.** Mage, Warlock, Holy and Protection Paladin and Restoration Druid and Shaman have no simulator weights, only a stat order. Their upgrades now say **Likely upgrade** and show **UP** instead of an exact percentage.
+- **Each guide shows its own date** in the HUD tooltip and `/everfrost status`.
+- **`/everfrost report`** gives you one line to copy into a bug report on GitHub (no character, realm or account names).
+- **`/everfrost proof`** shows which parts of Everfrost have been seen working in your game. It's kept in your saved settings and never sent anywhere.
+
+Not yet checked in game; please report anything odd with `/everfrost report`.
+
+## Included from 0.11.0
 
 Every Icy Veins WoW Forever rotation and levelling page was rechecked on 6 December.
 

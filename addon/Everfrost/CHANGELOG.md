@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased — Evidence and new spells
+## 0.12.0 — Evidence and new spells
 
 - **New spells are introduced.** When you train a spell your guide uses, Everfrost says so once in chat with the guide's tip for it, tags its HUD icon **NEW** for your next three fights, and shows a line under the HUD out of combat. If the spell isn't on any of your action bars, it tells you to drag it there. `/everfrost soon` lists guide spells your spellbook already shows for a later level, if the game lists them.
 - **Honest numbers for estimated stat weights.** Ten talent trees (Mage, Warlock, Holy and Protection Paladin, Restoration Druid and Shaman) have no simulator weights, only an order of stats from their guide. Their upgrades now say **Likely upgrade** or **Possible upgrade**, and the icon shows **UP** instead of an exact percentage. A test on generated levelling items found that a rough alternative ranking changes about a quarter of those trees' verdicts, so a figure like +23% claimed more precision than the weights have. The 17 simulator trees, starter levels and your own weights keep their percentages.
