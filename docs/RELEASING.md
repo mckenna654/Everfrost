@@ -411,7 +411,10 @@ the user's request and without an in-game check (the notes say so). GitHub Actio
 before tagging; npm ci, npm test, luacheck and npm run build passed locally, and all packaged files
 match source. The GitHub release asset was downloaded again and its SHA-256 matches the local build:
 06cc991ef1f5d4aa0ccb69725e76c3badcdfac8b95c7b2fbcb790ff3bcdb2b30.
-CurseForge: not checked. The BrowserOS agent browser isn't signed in to CurseForge and the Claude in
-Chrome extension wasn't connected, so the author console (build status) and the description update
-from docs/CURSEFORGE.md were not done. CurseForge's public file list showed v0.12.0 (file 10081531)
-approved for 1.60.1; v0.12.1 was not listed yet, which is expected while it is processing or under review.
+CurseForge: the webhook built v0.12.1 as file 10379697, a Release for 1.60.1, already Approved when
+checked a few minutes after tagging. The BrowserOS agent browser (signed in by the user) was used for
+the author console. The description was replaced in Markdown mode with docs/CURSEFORGE.md at 6f57ab1:
+fetched from GitHub in the page, checked by SHA-256 (ee7019ea…), set one paragraph per line, compared
+line for line with the file, then saved. The public project page already listed the v0.12.1 file but
+still showed "What's new in 0.12.0" right after saving, as happened with 0.12.0 (caching).
+Not done: downloading the generated CurseForge ZIP to compare its contents with the tag.
