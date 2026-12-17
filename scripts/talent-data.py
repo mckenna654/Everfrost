@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Writes addon/Everfrost/TalentData.lua from the Icy Veins WoW Forever talent calculator data.
 
-The data below was read on 2026-11-11 and rechecked on 2026-12-06 from each levelling guide's embedded calculator
+The data below was read on 2026-11-11 and rechecked on 2026-12-06 and 2026-12-17 from each levelling guide's embedded calculator
 (https://www.icy-veins.com/wow-forever/<spec>-<class>-leveling): one character per talent
 point in the order the guide takes them, level 10 to 60, and each class's talent list
 (https://www.icy-veins.com/wow-forever/<class>-talent-calculator). Re-read both and rerun
@@ -11,6 +11,9 @@ this script when the guides change their builds.
 Game build 71139 reworked the Balance tree: Improved Wrath became Starlight Wrath, Improved
 Moonfire became Moon and Stars, Moonfury became Dreamstate and Improved Starfire went from 5 ranks
 to 2. Shadow's guide now shows three calculators; the first (51 points) is its levelling build.
+2026-12-17: only Enhancement changed (guide dated 7 Dec, game build 71309): Shamanistic Focus and
+Anticipation 3 instead of Elemental Weapons, Improved Reincarnation 2 instead of Totemic Focus and
+Convection 5 instead of Concussion. The 71309 Shaman talent list is the same as 70755's.
 The class talent lists come from https://static.icy-veins.com/r2/icydb/wowf/talents/<build>/<class>.json,
 which each calculator loads; the build is the suffix after "~" in the calculator's points string.
 """
@@ -42,7 +45,7 @@ druid balance 0000055244722118AAAAADDD1113cddd3aa999f99CCHCCCBBBB
 druid feral gggggjjjiionnpprttqsvwwssyyyyyzuBBBBBCCCCC111115544
 druid restoration 00000AAAAADDD55442722118CCHCCCGKGGGGLMMMJJJOOOOOP11
 shaman elemental 111114445565000a8899cddd9eeeeefzzzzzAAADDGhhhhh00ii
-shaman enhancement hhhhhkkkiionnnisllrrvvtzzzzzAAAuuwCCG11111222556rrr
+shaman enhancement hhhhhkkkiiopppisllrrvvtzzzzzAAAuuwDDG00000222556rrr
 shaman restoration zzzzzAAAyyGyyyFJHHHHLKKKHMMMMMNFFEEEhhhhhIIIIIiiiii
 """
 

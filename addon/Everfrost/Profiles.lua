@@ -11,17 +11,17 @@ NS.trees = {
 -- Concise adaptations of Icy Veins Forever guides. Levels 1-30 reviewed 2026-10-15; the
 -- level 31-60 additions (end of this file) come from the levelling guides as of 2026-11-11.
 -- Shown to players, so they can judge how current the advice is. Update with each review.
-NS.guideReviewed = "Guides last checked 6 December 2026."
+NS.guideReviewed = "Guides last checked 17 December 2026."
 -- Per tree: the date on its Icy Veins rotation page, and when Everfrost last compared against
 -- it (SOURCES.md). A player can see that their own guide is current, or that one page has moved
 -- on since. Update the tree's entry, and NS.guideReviewed, with each review.
-NS.guideChecked = "2026-12-06"
+NS.guideChecked = "2026-12-17"
 NS.guideDates = {
  PALADIN={"2026-11-04","2026-11-27","2026-11-14"}, HUNTER={"2026-11-04","2026-11-04","2026-11-30"},
- MAGE={"2026-11-10","2026-11-10","2026-11-09"}, WARRIOR={"2026-11-04","2026-11-16","2026-11-04"},
- ROGUE={"2026-11-04","2026-11-04","2026-11-04"}, PRIEST={"2026-11-29","2026-11-29","2026-11-17"},
+ MAGE={"2026-11-10","2026-12-13","2026-11-09"}, WARRIOR={"2026-11-04","2026-11-16","2026-11-04"},
+ ROGUE={"2026-12-08","2026-12-09","2026-11-04"}, PRIEST={"2026-11-29","2026-11-29","2026-11-17"},
  WARLOCK={"2026-11-16","2026-11-04","2026-11-04"}, DRUID={"2026-11-04","2026-11-04","2026-11-04"},
- SHAMAN={"2026-11-07","2026-11-13","2026-11-04"},
+ SHAMAN={"2026-11-07","2026-12-07","2026-11-04"},
 }
 local monthNames = {"Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"}
 local function dayText(iso)
@@ -29,7 +29,7 @@ local function dayText(iso)
  if not y then return nil end
  return tonumber(d).." "..monthNames[tonumber(m)].." "..y
 end
--- "Protection guide: Icy Veins page dated 27 Nov 2026, checked 6 Dec 2026." The general
+-- "Protection guide: Icy Veins page dated 27 Nov 2026, checked 17 Dec 2026." The general
 -- levelling guide (spec 0) keeps the overall line.
 function NS.GuideDateText(class, spec)
  local tree = NS.trees[class] and NS.trees[class][spec]
@@ -426,8 +426,10 @@ do
  })
  NS.profiles.MAGE[2].steps=mageSteps({
   S("Pyroblast","Open with it; then cast at three stacks of Heating Up.",P2({mode=single,min=20})),
-  S("Fire Blast","Use when ready until Heating Up reaches three stacks.",{mode=single}),
-  S("Scorch","Build Improved Scorch to five stacks; refresh it within 30 seconds.",P2({mode=single})),
+  S("Fire Blast","Use when ready until Heating Up reaches three stacks. Frostfire Bolt build: spend a second Fingers of Frost stack on it as a cast lands.",{mode=single}),
+  S("Scorch","After the opening Pyroblast, build Improved Scorch to five stacks; refresh it within 30 seconds.",P2({mode=single})),
+  S("Arcane Blast","Combustion build: cast once for its buff; recast when it falls off after 18 seconds.",P2({mode=single,min=20})),
+  S("Arcane Missiles","Combustion build: when Missile Barrage is active.",P2({mode=single})),
   S("Frostfire Bolt","Main cast with the Frostfire Bolt build.",{mode=single}),
   S("Fireball","Filler: your main cast before Frostfire Bolt, and in the Combustion build.",{mode=single}),
  },{
@@ -700,33 +702,30 @@ do
 
  -- Rogue
  local expose=S("Expose Armor","Finisher: only if nothing stronger lowers its armour.",P2({}))
- local snd=S("Slice and Dice","Keep it up at all times.",P2({}))
- local rupture=S("Rupture","Keep it up if the enemy will live through it.",P2({}))
+ local snd=S("Slice and Dice","Keep it up at all times; reapply as soon as it fades, whatever your combo points.",P2({}))
  local cold=S("Cold Blood","Pair it with a five-point Eviscerate.",P2({}))
- local evis=S("Eviscerate","At five points, once Slice and Dice and Rupture are up and Shank is cooling down.",P2({}))
  local stealth=S("Stealth","Prepare an opener outside combat.")
  local cheap=S("Cheap Shot","Stealth opener on enemies that can be stunned.")
  NS.profiles.ROGUE[1].steps={stealth,cheap,
   S("Garrote","Open with it from Stealth."),
   S("Ambush","Levelling: stealth opener with a dagger from behind."),
-  expose,snd,rupture,
-  S("Shank","Use on cooldown, but not when Energy is nearly full."),
+  expose,snd,
+  S("Shank","Use on cooldown to keep Venom up, but not when Energy is nearly full."),
   S("Mutilate","Your combo-point builder."),
   S("Backstab","Builder from behind until Mutilate.",{unless="Mutilate"}),
   S("Sinister Strike","Builder until Mutilate when you can't Backstab.",{unless="Mutilate"}),
-  cold,evis,
+  cold,S("Eviscerate","At three or more points, once Slice and Dice is up and Shank is cooling down.",P2({})),
  }
  NS.profiles.ROGUE[2].steps={stealth,cheap,
   S("Garrote","Open with it from Stealth."),
   S("Ambush","Levelling: stealth opener with a dagger from behind."),
   S("Blade Flurry","Use whenever a second enemy is close; otherwise early for the attack speed."),
   S("Adrenaline Rush","Once your opening Energy is spent and you hold threat."),
-  expose,snd,rupture,
+  expose,snd,
   S("Shank","Use on cooldown if it won't cap your Energy."),
-  S("Riposte","Use whenever a parry makes it available."),
   S("Sinister Strike","Your combo-point builder."),
   S("Backstab","Dagger build: use instead of Sinister Strike."),
-  cold,evis,
+  cold,S("Eviscerate","At five points (four or more with the dagger build), once Slice and Dice is up and Shank is cooling down.",P2({})),
  }
  NS.profiles.ROGUE[3].steps={stealth,cheap,
   S("Ambush","Open with it from Stealth."),
@@ -812,7 +811,7 @@ do
   S("Flame Shock","Keep it on the target; in groups, spread it between enemies.",P2({})),
   S("Rage of the Farseer","Use with trinkets and racials, or save it for a burst."),
   S("Stormstrike","Use on cooldown, and again at once when Improved Stormstrike resets it."),
-  S("Lightning Bolt","Pull with Rank 1. In combat, only at five Maelstrom Weapon stacks.",P2({})),
+  S("Lightning Bolt","Pull with Rank 1. In combat, only at five Maelstrom Weapon stacks: casting it with fewer resets your swing timer.",P2({})),
   S("Earth Shock","When Flame Shock is already up; watch your threat."),
   S("Fire Nova","Use it with a fire totem active.",P2({mode=single})),
  }

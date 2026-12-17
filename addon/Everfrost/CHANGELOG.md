@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased — guides rechecked 17 December
+
+- **Enhancement Shaman talents.** The levelling build follows Icy Veins' 7 December update: Shamanistic Focus and 3 points in Anticipation instead of Elemental Weapons, Improved Reincarnation instead of Totemic Focus, and Convection instead of Concussion. The other 26 builds are unchanged.
+- **Fire Mage (13 December page).** For the Combustion build, Arcane Blast (cast once for its buff, recast when it falls off) and Arcane Missiles with Missile Barrage now come before Fireball. Fire Blast's tip covers using a second Fingers of Frost stack with the Frostfire Bolt build.
+- **Assassination and Combat Rogue (8 and 9 December pages).** Rupture is no longer part of either rotation, and Riposte has gone from Combat's. Assassination spends on Eviscerate from three combo points; Combat at five, or four with the dagger build. Slice and Dice is reapplied as soon as it fades, whatever your combo points.
+- **Enhancement Shaman (7 December page).** Lightning Bolt's tip says why to wait for five Maelstrom Weapon stacks: casting it with fewer resets your swing timer.
+
+Simulated-client tests and the Lua lint pass. Not seen in game.
+
 ## 0.12.0 — Evidence and new spells
 
 - **New spells are introduced.** When you train a spell your guide uses, Everfrost says so once in chat with the guide's tip for it, tags its HUD icon **NEW** for your next three fights, and shows a line under the HUD out of combat. If the spell isn't on any of your action bars, it tells you to drag it there. `/everfrost soon` lists guide spells your spellbook already shows for a later level, if the game lists them.

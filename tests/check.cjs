@@ -20,10 +20,10 @@ for class,trees in pairs(NS.trees) do
  for spec=1,3 do
   local page=NS.guideDates[class][spec]
   assert(page:match('^2026%-%d%d%-%d%d$') and page<=NS.guideChecked, class..spec)
-  assert(NS.GuideDateText(class,spec)==trees[spec]..' guide: Icy Veins page dated '..tonumber(page:sub(9))..' '..({'Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'})[tonumber(page:sub(6,7))]..' 2026, checked 6 Dec 2026.')
+  assert(NS.GuideDateText(class,spec)==trees[spec]..' guide: Icy Veins page dated '..tonumber(page:sub(9))..' '..({'Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'})[tonumber(page:sub(6,7))]..' 2026, checked 17 Dec 2026.')
  end
 end
-assert(NS.GuideDateText('PALADIN',2)=='Protection guide: Icy Veins page dated 27 Nov 2026, checked 6 Dec 2026.')
+assert(NS.GuideDateText('PALADIN',2)=='Protection guide: Icy Veins page dated 27 Nov 2026, checked 17 Dec 2026.')
 assert(NS.GuideDateText('PALADIN',0)==NS.guideReviewed and NS.GuideDateText('NOBODY',1)==NS.guideReviewed)
 print('Guide dates: each tree names its page date and last check: passed')
 `);
@@ -659,7 +659,12 @@ local rogue=learned('Backstab','Sinister Strike','Mutilate','Blade Flurry','Ripo
 assert(rows('ROGUE',1,rogue)=='Mutilate')
 rogue.Mutilate=nil
 assert(rows('ROGUE',1,rogue)=='Backstab,Sinister Strike')
-assert(rows('ROGUE',2,rogue)=='Blade Flurry,Riposte,Sinister Strike,Backstab')
+assert(rows('ROGUE',2,rogue)=='Blade Flurry,Sinister Strike,Backstab')
+-- 8-9 Dec 2026 rotation pages: Assassination and Combat no longer use Rupture.
+rogue.Rupture=true
+assert(rows('ROGUE',1,rogue)=='Backstab,Sinister Strike' and rows('ROGUE',2,rogue)=='Blade Flurry,Sinister Strike,Backstab')
+-- 13 Dec 2026 Fire page: the Combustion build's Arcane Blast and Missile Barrage steps sit above Fireball.
+assert(rows('MAGE',2,learned('Pyroblast','Fireball','Fire Blast','Arcane Blast','Arcane Missiles'),'single',nil,25)=='Pyroblast,Fire Blast,Arcane Blast,Arcane Missiles,Fireball')
 local priest=learned('Smite','Mind Blast','Devouring Plague','Shadow Word: Pain','Mind Flay','Holy Nova')
 assert(rows('PRIEST',3,priest)=='Shadow Word: Pain,Devouring Plague,Mind Blast,Mind Flay')
 assert(procs('PRIEST',3,priest)=='Shadow Word: Pain,Devouring Plague')
