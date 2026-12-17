@@ -81,7 +81,7 @@ NS.talentData = {
   ranks = {["0"]=5, ["1"]=5, ["2"]=3, ["3"]=5, ["4"]=3, ["5"]=3, ["6"]=1, ["7"]=3, ["8"]=2, ["9"]=3, ["A"]=3, ["B"]=3, ["C"]=5, ["D"]=2, ["E"]=3, ["F"]=3, ["G"]=1, ["H"]=5, ["I"]=5, ["J"]=1, ["K"]=3, ["L"]=1, ["M"]=5, ["N"]=1, ["a"]=1, ["b"]=2, ["c"]=1, ["d"]=3, ["e"]=5, ["f"]=1, ["g"]=2, ["h"]=5, ["i"]=5, ["j"]=2, ["k"]=3, ["l"]=2, ["m"]=3, ["n"]=3, ["o"]=1, ["p"]=3, ["q"]=5, ["r"]=5, ["s"]=1, ["t"]=1, ["u"]=2, ["v"]=2, ["w"]=5, ["x"]=1, ["y"]=5, ["z"]=5},
   builds = {
    "111114445565000a8899cddd9eeeeefzzzzzAAADDGhhhhh00ii", -- elemental
-   "hhhhhkkkiionnnisllrrvvtzzzzzAAAuuwCCG11111222556rrr", -- enhancement
+   "hhhhhkkkiiopppisllrrvvtzzzzzAAAuuwDDG00000222556rrr", -- enhancement
    "zzzzzAAAyyGyyyFJHHHHLKKKHMMMMMNFFEEEhhhhhIIIIIiiiii", -- restoration
   },
  },

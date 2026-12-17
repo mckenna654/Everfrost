@@ -78,6 +78,19 @@ Seventeen talent trees now score gear with numeric stat weights from the **wowsi
 
 At that commit the simulator had no weights for Mage, Warlock, Holy Paladin, Protection Paladin, Restoration Druid or Restoration Shaman (`epWeights: new Stats()` in their `spec.ts`). Wowhead's Forever stat pages for those specs were read in the browser the same day: they give a stat order without numbers, and the Fire Mage page describes its order as speculative. Those ten trees keep the Icy Veins order as an Everfrost estimate. Other Forever tools that publish weights (Pawn's defaults, MythicSim, several small addons) were found but not used: wowsims is the only one with open, per-preset measurements and a licence that allows copying. Check the simulator again before each release; presets change as it is corrected. The full table and how the numbers are converted are in docs/GEAR.md.
 
+## December 17 guide review
+
+All 27 levelling guides (embedded talent calculators and page dates) and rotation pages were checked on December 17, 2026 in the agent browser. Changed since December 6:
+
+| Page | Change | Everfrost |
+| --- | --- | --- |
+| Enhancement levelling and rotation (7 Dec, "Maelstrom Weapon hotfixes") | New talent build for game build 71309; Lightning Bolt only at five Maelstrom Weapon stacks, because fewer resets the swing timer. | TalentData.lua; Lightning Bolt hint. The 71309 Shaman talent list matches 70755's. |
+| Fire rotation (13 Dec, "Fixed Fire Rotation") | Frostfire Bolt build: Pyroblast, Scorch to five Improved Scorch stacks, then Pyroblast at three Heating Up, Fire Blast, Frostfire Bolt, Scorch upkeep; Fingers of Frost batching. Combustion build: Arcane Blast once for its buff (18 s), Arcane Missiles with Missile Barrage, Fireball filler. AoE unchanged. | Arcane Blast and Arcane Missiles added as `proc` steps above Fireball; Fire Blast and Scorch hints. |
+| Assassination rotation (8 Dec) | Rupture removed; Slice and Dice reapplied whenever it fades; Eviscerate at three or more points; Shank keeps Venom up. | Rupture removed; Eviscerate and Shank hints. |
+| Combat rotation (8-9 Dec) | Rupture removed; Eviscerate at five points, four or more with the dagger build. Riposte is not mentioned. | Rupture and Riposte removed; Eviscerate hint. |
+
+The other 26 talent builds match the December 6 data. Stat pages and wowsims weights were not rechecked.
+
 ## December 6 guide review
 
 All 27 rotation pages (`<spec>-pve-rotation-cooldowns-abilities`), levelling guides and stat pages were checked on December 6, 2026 in the user's browser, using each page's date and Changelog section. Changed since the November 24 review:

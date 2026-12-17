@@ -144,3 +144,6 @@ nameplates on** (Interface > Names, or V).
     tooltip says Likely or Possible upgrade with the "likely, not measured" line. A Warrior still
     sees a percentage.
 37. **Guide date.** Hover the HUD out of combat: the tooltip names your tree's page date.
+38. **December 17 guides.** Enhancement Shaman's talent window marks Shamanistic Focus, then
+    Anticipation, where the old build had Elemental Weapons. A Fire Mage with Arcane Blast sees it
+    in the HUD's upcoming list above Fireball; an Assassination or Combat Rogue no longer sees Rupture.
