@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.13.0 — A clearer interface
+
+- Four settings tabs. Enemy detection is under Rotation, controller placement under HUD and stat weights under Gear & Loot.
+- The guide picker shows one selection. Active modes have a gold tick. NOW guidance explains the current source in plain language.
+- Sliding Track replaces the Guitar Hero label. NOW has a larger ice-blue outline, the defensive row has more space and the mode uses clearer names.
+- Gear tooltips keep the verdict, reason, source and important equipment notes. Full stat priorities live in Gear & Loot.
+- Talents separates the next point from the guide’s original levels and identifies catch-up picks.
+
+Tested with the simulated client. The redesigned interface has not yet been verified in WoW Forever. Gallery images are edited previews.
+
 ## 0.12.1 — December 17 guide refresh
 
 - **Enhancement Shaman talents.** The levelling build follows Icy Veins' 7 December update: Shamanistic Focus and 3 points in Anticipation instead of Elemental Weapons, Improved Reincarnation instead of Totemic Focus, and Convection instead of Concussion. The other 26 builds are unchanged.

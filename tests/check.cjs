@@ -276,11 +276,11 @@ load('Evidence.lua');
 load('Main.lua');
 run(`
 fire('PLAYER_LOGIN'); local f=EverfrostFrame
-assert(f.title.text=='Retribution PALADIN' and f.meta.text:find('5'))
+assert(f.title.text=='Retribution' and f.meta.text:find('5'))
 assert(EverfrostDB.scale==1.2 and EverfrostDB.x==100)
 -- The HUD is combat-only by default: hidden at rest, the NOW icon in combat.
 assert(not f:IsShown() and visibleSpells()==0)
-fire('PLAYER_REGEN_DISABLED'); assert(f:IsShown() and visibleSpells()==1 and f.width==180 and f.mode.text:find('AUTO',1,true)==1)
+fire('PLAYER_REGEN_DISABLED'); assert(f:IsShown() and visibleSpells()==1 and f.width==228 and f.mode.text=='Auto · Single target  ~0',f.width..' '..f.mode.text)
 fire('PLAYER_REGEN_ENABLED'); assert(not f:IsShown())
 assert(EverfrostDB.opacity==1 and f.alpha==1 and EverfrostDB.hud.mode=='auto' and EverfrostDB.version==2)
 assert(lastGearContext[1]=='PALADIN' and lastGearContext[2]==0)
@@ -325,7 +325,10 @@ assert(math.abs(EverfrostDB.minimapAngle-90)<0.01)
 settings.minimap.scripts.OnDragStop(settings.minimap); assert(settings.minimap.scripts.OnUpdate==nil)
 settings.gameButton.scripts.OnClick(); assert(window:IsShown())
 window.tabs.Guide.scripts.OnClick()
-window.pages.Guide.rows[2].scripts.OnClick(window.pages.Guide.rows[2])
+window.pages.Guide.picker.scripts.OnClick()
+assert(f.guideMenu:IsShown() and f.guideMenu.point[2]==window.pages.Guide.picker)
+f.guideMenu.rows[2].scripts.OnClick()
+assert(window.active.text=='Levelling · Manual guide' and not f.guideMenu:IsShown())
 assert(EverfrostDB.spec==0 and window.pages.Gear.priority.text:find('Weapon DPS',1,true)==1)
 assert(window.pages.Gear.priorityTitle.text=='Starter priority: PALADIN')
 assert(window.pages.Gear.levelNote.text==NS.gearLevelNote)
@@ -339,7 +342,7 @@ NS.Gear.EmptySlots=function() return false,1 end; mainRefresh()
 assert(f.caption.text=='' and window.pages.Gear.empty.text=='1 empty armour slot.')
 NS.Gear.EmptySlots=function() return false,0 end; mainRefresh(); assert(window.pages.Gear.empty.text=='')
 NS.Gear.EmptySlots=nil
-window.pages.Guide.rows[1].scripts.OnClick(window.pages.Guide.rows[1]); assert(EverfrostDB.spec==nil)
+window.pages.Guide.picker.scripts.OnClick(); f.guideMenu.rows[1].scripts.OnClick(); assert(EverfrostDB.spec==nil)
 local gear=window.pages.Gear
 gear.enabled:SetChecked(false); gear.enabled.scripts.OnClick(gear.enabled); assert(EverfrostDB.gear==false and gearScheduled)
 gear.enabled:SetChecked(true); gear.enabled.scripts.OnClick(gear.enabled); assert(EverfrostDB.gear==true)
@@ -353,18 +356,18 @@ f.guide.scripts.OnClick(); assert(f.guideMenu:IsShown() and f.guideCatcher:IsSho
 assert(f.guideMenu.rows[1].check:IsShown() and f.guideMenu.rows[1].label.text=='Automatic (Retribution)')
 assert(f.guideMenu.footer:IsShown() and f.guideMenu.footer.text=='Full stat priorities need talents.')
 f.guideMenu.rows[2].scripts.OnClick()
-assert(EverfrostDB.spec==0 and f.title.text=='Levelling PALADIN' and lastGearContext[2]==0)
+assert(EverfrostDB.spec==0 and f.title.text=='Levelling' and lastGearContext[2]==0)
 assert(not f.guideMenu:IsShown() and not f.guideCatcher:IsShown())
 f.guide.scripts.OnClick(); assert(f.guideMenu.rows[2].check:IsShown())
-f.guideMenu.rows[3].scripts.OnClick(); assert(EverfrostDB.spec==1 and f.title.text=='Holy PALADIN')
+f.guideMenu.rows[3].scripts.OnClick(); assert(EverfrostDB.spec==1 and f.title.text=='Holy')
 f.guide.scripts.OnClick(); f.guideCatcher.scripts.OnClick(); assert(not f.guideMenu:IsShown())
-cmd('spec auto'); assert(EverfrostDB.spec==nil and f.title.text=='Retribution PALADIN')
+cmd('spec auto'); assert(EverfrostDB.spec==nil and f.title.text=='Retribution')
 combat=true; f.guide.scripts.OnClick(); assert(f.guideMenu.footer.text=='Changes apply after combat.'); f.guideMenu.rows[4].scripts.OnClick()
-assert(EverfrostDB.spec==2 and f.title.text=='Retribution PALADIN' and f.meta.text:find('Pending'))
-assert(window.status.text:find('Changes after combat') and not window.pages.Gear.rescan.enabled)
-combat=false; fire('PLAYER_REGEN_ENABLED'); assert(f.title.text=='Protection PALADIN' and lastGearContext[2]==0)
+assert(EverfrostDB.spec==2 and f.title.text=='Retribution' and f.meta.text:find('Pending'))
+assert(window.active.text:find('Changes after combat') and not window.pages.Gear.rescan.enabled)
+combat=false; fire('PLAYER_REGEN_ENABLED'); assert(f.title.text=='Protection' and lastGearContext[2]==0)
 cmd('spec leveling'); fire('PLAYER_ENTERING_WORLD')
-assert(f.title.text=='Levelling PALADIN' and EverfrostDB.spec==0)
+assert(f.title.text=='Levelling' and EverfrostDB.spec==0)
 cmd('spec auto')
 cmd('gear off'); assert(EverfrostDB.gear==false and gearScheduled)
 cmd('gear on'); assert(EverfrostDB.gear==true)
@@ -380,7 +383,7 @@ assert(visibleSpells()==before and f.meta.text:find('6'))
 combat=false; fire('PLAYER_REGEN_ENABLED'); assert(visibleSpells()==before+1)
 cmd('spec 1'); assert(f.title.text:find('Holy'))
 cmd('spec auto'); assert(f.title.text:find('Retribution'))
-cmd('aoe'); assert(EverfrostDB.hud.mode=='aoe' and f.mode.text=='AOE'); cmd('mode auto'); assert(EverfrostDB.hud.mode=='auto')
+cmd('aoe'); assert(EverfrostDB.hud.mode=='aoe' and f.mode.text=='AoE'); cmd('mode auto'); assert(EverfrostDB.hud.mode=='auto')
 C_Spell.GetSpellCooldownDuration=nil; fire('SPELL_UPDATE_COOLDOWN')
 cmd('reset'); assert(EverfrostDB.scale==1)
 fire('PLAYER_LEVEL_UP',60); assert(visibleSpells()>0); fire('PLAYER_LEVEL_UP',61); assert(not f:IsShown())
@@ -394,12 +397,12 @@ end
 EverfrostDB={opacity=-1}; fire('PLAYER_LOGIN'); assert(EverfrostDB.opacity==0.1)
 EverfrostDB={opacity=2}; fire('PLAYER_LOGIN'); assert(EverfrostDB.opacity==1)
 currentClass='SHAMAN'; currentLevel=9; EverfrostDB={spec=0}; fire('PLAYER_LOGIN')
-assert(EverfrostFrame.title.text=='Levelling SHAMAN' and lastGearContext[2]==0)
+assert(EverfrostFrame.title.text=='Levelling' and lastGearContext[2]==0)
 assert(window.pages.Gear.priorityTitle.text=='Starter priority: SHAMAN' and window.pages.Gear.priority.text==NS.GearPriorityText(NS.gearStarter.SHAMAN))
 cmd('spec 1'); assert(EverfrostDB.spec==1 and lastGearContext[2]==0)
 cmd('spec leveling')
 fire('PLAYER_LEVEL_UP',10)
-assert(EverfrostDB.spec==0 and EverfrostFrame.title.text=='Levelling SHAMAN' and lastGearContext[2]==2)
+assert(EverfrostDB.spec==0 and EverfrostFrame.title.text=='Levelling' and lastGearContext[2]==2)
 assert(window.pages.Gear.priorityTitle.text=='Stat priority: Enhancement (talents)')
 assert(window.pages.Gear.priority.text:find('Weapon DPS',1,true)==1)
 talentPoints={4,2,0}; fire('PLAYER_TALENT_UPDATE')
@@ -424,7 +427,7 @@ fire('PLAYER_TALENT_UPDATE'); assert(lastGearContext[2]==0)
 GetTalentTabInfo=function(i) assert(not combat); talentCalls=talentCalls+1; return 'Tree',nil,talentPoints[i] end
 talentPoints={1,3,0}; fire('PLAYER_TALENT_UPDATE'); assert(lastGearContext[2]==2)
 combat=true; local before=talentCalls; talentPoints={1,3,5}; fire('PLAYER_TALENT_UPDATE')
-assert(talentCalls==before and lastGearContext[2]==2 and window.status.text:find('Changes after combat'))
+assert(talentCalls==before and lastGearContext[2]==2 and window.active.text:find('Changes after combat'))
 combat=false; fire('PLAYER_REGEN_ENABLED'); assert(lastGearContext[2]==3)
 -- Forever exposes pointsSpent as return 7 and accepts the active group as argument 6.
 local activeGroup=2
@@ -446,12 +449,12 @@ cmd('ranged'); assert(lastGearContext[4]=='ranged')
 -- All nine classes use the same dominant-tree rule, including saved Leveling choices.
 for class in pairs(NS.profiles) do
  currentClass=class; currentLevel=10; EverfrostDB={spec=0}; talentPoints={0,3,1}; fire('PLAYER_LOGIN')
- assert(EverfrostFrame.title.text:find(class))
+ assert(EverfrostFrame.title.text=='Levelling' and window.status.text:find(class))
  assert(EverfrostDB.spec==0 and lastGearContext[2]==2)
  assert(window.pages.Gear.priorityTitle.text=='Stat priority: '..NS.trees[class][2]..' (talents)')
  assert(#EverfrostFrame.guideMenu.rows==5)
  for index=1,3 do assert(EverfrostFrame.guideMenu.rows[index+2].label.text==NS.trees[class][index]) end
- for index=1,3 do assert(window.pages.Guide.rows[index+2].label.text==NS.trees[class][index]) end
+ for index=1,3 do assert(EverfrostFrame.guideMenu.rows[index+2].value==index) end
  assert(settingsRegistrations==1)
 end
 currentClass='DRUID'; currentLevel=10; GetTalentTabInfo=function(i) return 'Tree',nil,({0,1,0})[i] end
@@ -508,12 +511,12 @@ C_Traits={GetConfigInfo=function() return {treeIDs={1}} end,GetTreeNodes=functio
  GetNodeInfo=function() return {ranksPurchased=1,activeEntry={entryID=1}} end,GetEntryInfo=function() return {definitionID=1} end,
  GetDefinitionInfo=function() return {overrideName='Improved Rend'} end}
 currentClass='WARRIOR'; currentLevel=11; EverfrostDB={spec=1}; fire('PLAYER_LOGIN')
-assert(NS.Settings.window.pages.Guide.note.text:find('Next talent, Icy Veins Arms build: Improved Rend 2/3',1,true))
+assert(NS.Settings.window.pages.Talents.summary.text=='Improved Rend 2/3')
 local said={}; local realPrint=print; print=function(line) said[#said+1]=line end
 cmd('talents'); assert(said[1]:find('Improved Rend 2/3',1,true))
-cmd('talents off'); assert(EverfrostDB.talents==false and not NS.Settings.window.pages.Guide.note.text:find('Next talent',1,true))
+cmd('talents off'); assert(EverfrostDB.talents==false and NS.Settings.window.pages.Talents.summary.text=='Talent highlights are off.' and NS.Settings.window.pages.Talents.rows[1].name.text=='')
 said={}; cmd('talents'); assert(said[1]:find('OFF',1,true))
-cmd('talents on'); assert(NS.Settings.window.pages.Guide.note.text:find('Next talent',1,true))
+cmd('talents on'); assert(NS.Settings.window.pages.Talents.rows[1].name.text=='Improved Rend · Rank 2')
 print=realPrint
 C_Traits=savedTraits; C_ClassTalents=savedClassTalents
 print('Talent summary in the panel, settings page and /everfrost talents on/off: passed')
@@ -721,9 +724,9 @@ C_Traits={GetConfigInfo=function(id) reading(); assert(id==activeGroup*100); ret
  end}
 currentClass='SHAMAN'; currentLevel=18; EverfrostDB={spec=0}; fire('PLAYER_LOGIN')
 local settings=NS.Settings.window
-assert(EverfrostFrame.title.text=='Levelling SHAMAN' and lastGearContext[2]==1)
+assert(EverfrostFrame.title.text=='Levelling' and lastGearContext[2]==1)
 assert(settings.pages.Guide.detected.text=='Detected: Elemental (9 / 0 / 0)')
-assert(settings.pages.Gear.priorityTitle.text=='Stat priority: Elemental (talents)')
+assert(settings.pages.Gear.priorityTitle.text=='Stat priority: Elemental (talents)' and not settings.pages.Gear.levelNote:IsShown())
 totals[1]={2,8,0}; fire('TRAIT_TREE_CURRENCY_INFO_UPDATED',77)
 assert(lastGearContext[2]==2 and settings.pages.Guide.detected.text:find('2 / 8 / 0',1,true))
 activeGroup=2; fire('ACTIVE_COMBAT_CONFIG_CHANGED',200); assert(lastGearContext[2]==3)
@@ -733,7 +736,7 @@ available=true; fire('TRAIT_CONFIG_UPDATED',200); assert(lastGearContext[2]==3)
 combat=true; local before=nativeReads; totals[2]={8,0,0}; fire('TRAIT_CONFIG_UPDATED',200)
 assert(nativeReads==before and lastGearContext[2]==3)
 combat=false; fire('PLAYER_REGEN_ENABLED'); assert(lastGearContext[2]==1)
-SlashCmdList.EVERFROST('spec auto'); assert(EverfrostFrame.title.text=='Elemental SHAMAN')
+SlashCmdList.EVERFROST('spec auto'); assert(EverfrostFrame.title.text=='Elemental')
 SlashCmdList.EVERFROST('spec 2'); assert(lastGearContext[2]==2)
 SlashCmdList.EVERFROST('status')
 C_Traits=nil; C_SpecializationInfo=nil
@@ -818,12 +821,12 @@ load('Settings.lua');
 run(`
 local saved={scale=1.4,minimap=false,minimapAngle=90}
 NS.CreateSettings({DB=function() return saved end,Command=function(value) legacyCommand=value end,
- SelectGuide=function(value) saved.spec=value; NS.Settings:Refresh() end,ToggleRole=function() end,CloseGuide=function() end,
+ OpenGuide=function(anchor) legacyAnchor=anchor end,ToggleRole=function() end,CloseGuide=function() end,
  State=function() return {class='MAGE',className='Mage',level=18,detected='Fire',roleLabel='Damage',hasRole=false} end})
 assert(legacyPanel==NS.Settings.gamePanel and legacyPanel.name=='Everfrost' and NS.Settings.minimap==nil)
 NS.Settings.gameButton.scripts.OnClick(); assert(NS.Settings.window:IsShown())
 assert(NS.Settings.window.pages.Panel.scale.text=='140%')
-local row=NS.Settings.window.pages.Guide.rows[5]; row.scripts.OnClick(row); assert(saved.spec==3)
+local picker=NS.Settings.window.pages.Guide.picker; picker.scripts.OnClick(); assert(legacyAnchor==picker)
 print('Legacy native settings registration and missing minimap fallback: passed')
 `);
 

@@ -269,12 +269,14 @@ assert(not f:IsShown())
 -- In combat: NOW plus three upcoming, and the defensive row for a Protection tank.
 fire('PLAYER_REGEN_DISABLED')
 assert(f:IsShown() and f.hud.now:IsShown() and icons(f,'up')==3 and icons(f,'util')==2)
-assert(f.hud.now.spellID==26573 and f.hud.now.width==48 and f.hud.queue[1].width==36)
-assert(f.mode.text=='AOE')
+assert(f.hud.now.spellID==26573 and f.hud.now.width==52 and f.hud.queue[1].width==36)
+assert(f.mode.text=='AoE')
+assert(f.hud.now.edge.point[2]==2 and f.hud.queue[1].edge.point[2]==1)
+assert(f.hud.util[1].point[5]==f.hud.now.point[5]-52-14)
 -- In combat the icons let clicks through to the world; locked, so does the HUD's background.
 assert(f.hud.now.mouse==false and f.hud.queue[1].mouse==false and f.mouse==false)
 -- Manual mode stays until changed; AUTO follows the enemy estimate.
-SlashCmdList.EVERFROST('mode auto'); assert(EverfrostDB.hud.mode=='auto' and f.mode.text:find('AUTO',1,true))
+SlashCmdList.EVERFROST('mode auto'); assert(EverfrostDB.hud.mode=='auto' and f.mode.text:find('Auto',1,true))
 -- Enemy plates: three engaged enemies switch to AoE through the ticker.
 units={}
 function UnitExists(u) return units[u]~=nil end
@@ -286,13 +288,13 @@ function UnitAffectingCombat(u) return units[u]~=nil end
 function UnitThreatSituation() return 1 end
 for i=1,3 do units['nameplate'..i]={}; fire('NAME_PLATE_UNIT_ADDED','nameplate'..i) end
 clock=clock+1; flush(); flush(); flush(); flush(); flush(); flush()
-assert(NS.Enemies.count==3 and f.mode.text:find('AOE',1,true) and f.mode.text:find('~3',1,true))
+assert(NS.Enemies.count==3 and f.mode.text:find('AoE',1,true) and f.mode.text:find('~3',1,true))
 -- Two die: Cleave only after the grace period.
 units.nameplate2.dead=true; units.nameplate3.dead=true
 clock=clock+0.3; for _=1,6 do flush() end
-assert(NS.Enemies.count==1 and f.mode.text:find('AOE',1,true))
+assert(NS.Enemies.count==1 and f.mode.text:find('AoE',1,true))
 clock=clock+2; for _=1,6 do flush() end
-assert(f.mode.text:find('ST',1,true))
+assert(f.mode.text:find('Single target',1,true))
 -- Blizzard's suggestion becomes NOW.
 C_AssistedCombat={IsAvailable=function() return true,'' end,GetNextCastSpell=function() return 879 end}
 clock=clock+1; for _=1,4 do flush() end
@@ -301,8 +303,8 @@ assert(f.hud.now.spellID==879 and f.hud.now.row.assist)
 SlashCmdList.EVERFROST('mode auto'); EverfrostDB.hud.source='guide'; NS.UpdateHUD(); assert(f.hud.now.spellID~=879)
 EverfrostDB.hud.source='assist'; C_AssistedCombat=nil
 -- Layouts share the engine: classic is a plain row, minimal caps upcoming at two, tank always has the utility row.
-SlashCmdList.EVERFROST('layout classic'); assert(icons(f,'up')==3 and f.hud.queue[1].width==38 and not f.hud.zoneTop:IsShown())
-SlashCmdList.EVERFROST('layout minimal'); assert(icons(f,'up')==2 and f.hud.queue[1].width==29)
+SlashCmdList.EVERFROST('layout classic'); assert(icons(f,'up')==3 and f.hud.queue[1].width==42 and not f.hud.lane:IsShown())
+SlashCmdList.EVERFROST('layout minimal'); assert(icons(f,'up')==2 and f.hud.queue[1].width==31)
 SlashCmdList.EVERFROST('utility off'); assert(icons(f,'util')==0)
 SlashCmdList.EVERFROST('layout tank'); assert(icons(f,'util')==2)
 SlashCmdList.EVERFROST('layout track'); SlashCmdList.EVERFROST('utility auto')
@@ -342,11 +344,11 @@ print('HUD: migration keeps manual AoE, position and size; combat-only; NOW, upc
 -- Controller layout: its own position and size, switched without a reload.
 Enum.InputDeviceInterfaceType={Mkb=0,Gamepad=1}
 EverfrostDB.hud.preview=true; NS.UpdateHUD()
-assert(f.hud.now.width==48)
+assert(f.hud.now.width==52)
 fire('INPUT_DEVICE_INTERFACE_TRANSITION',1)
 assert(NS.Input.device=='kbm')                         -- debouncing
 clock=clock+1; flush()
-assert(NS.Input.device=='pad' and f.hud.now.width==60 and f.hud.queue[1].width==44)
+assert(NS.Input.device=='pad' and f.hud.now.width==64 and f.hud.queue[1].width==44)
 -- Never moved, so it starts where the keyboard layout was put (the same spot on screen: the
 -- offsets are converted from the keyboard size, 1.3, to the controller size, 1), not in the middle.
 assert(f.scale==1 and f.point[1]==EverfrostDB.point and f.point[3]==EverfrostDB.relativePoint)
@@ -354,9 +356,9 @@ assert(math.abs(f.point[4]-EverfrostDB.x*1.3)<1e-9 and math.abs(f.point[5]-Everf
 SlashCmdList.EVERFROST('scale 1.5'); assert(EverfrostDB.hud.padScale==1.5 and EverfrostDB.scale==1.3)
 f.moving=true; f.StopDrag(); assert(EverfrostDB.hud.pad.x==12 and EverfrostDB.x==5)
 fire('INPUT_DEVICE_INTERFACE_TRANSITION',0); clock=clock+1; flush()
-assert(NS.Input.device=='kbm' and f.scale==1.3 and f.point[4]==5 and f.hud.now.width==48)
+assert(NS.Input.device=='kbm' and f.scale==1.3 and f.point[4]==5 and f.hud.now.width==52)
 -- Forced layouts and turning auto-switch off.
-SlashCmdList.EVERFROST('input pad'); assert(f.scale==1.5 and f.hud.now.width==60)
+SlashCmdList.EVERFROST('input pad'); assert(f.scale==1.5 and f.hud.now.width==64)
 SlashCmdList.EVERFROST('input auto'); EverfrostDB.hud.autoSwitch=false
 fire('INPUT_DEVICE_INTERFACE_TRANSITION',1); clock=clock+1; flush(); assert(NS.Input.device=='kbm')
 EverfrostDB.hud.autoSwitch=true
@@ -370,7 +372,7 @@ SlashCmdList.EVERFROST('input pad'); assert(f.point[1]=='TOP' and f.point[4]==3 
 SlashCmdList.EVERFROST('reset'); assert(EverfrostDB.hud.pad==nil and f.point[1]=='LEFT' and f.point[4]==50 and f.point[5]==20)
 EverfrostDB.point,EverfrostDB.relativePoint,EverfrostDB.x,EverfrostDB.y=nil,nil,nil,nil; SlashCmdList.EVERFROST('input auto')
 assert(f.point[5]==-190)
--- Placing: Settings > Controller holds the HUD on one layout so the mouse can drag it there.
+-- Placing: Settings > HUD > Controller and keyboard holds the HUD on one layout so the mouse can drag it there.
 -- Without this the mouse switches the HUD to the keyboard layout before the controller one can be moved.
 local settingsWindow=NS.Settings.window; local inputPage=settingsWindow.pages.Input
 NS.Settings.page='Input'; NS.Settings:Open()
@@ -378,8 +380,8 @@ assert(NS.Input.device=='kbm' and NS.Input.placing==nil and inputPage.placeNote.
 EverfrostDB.point,EverfrostDB.relativePoint,EverfrostDB.x,EverfrostDB.y='LEFT','LEFT',50,20; EverfrostDB.hud.pad=nil
 EverfrostDB.hud.padScale=1.5; EverfrostDB.locked=true
 inputPage.placePad.scripts.OnClick()
-assert(NS.Input.placing=='pad' and NS.Input.device=='kbm' and f.scale==1.5 and f.hud.now.width==60)
-assert(inputPage.placeNote.text:find('Placing the controller layout',1,true) and inputPage.current.text:find('controller layout (held while you place it)',1,true))
+assert(NS.Input.placing=='pad' and NS.Input.device=='kbm' and f.scale==1.5 and f.hud.now.width==64)
+assert(inputPage.placeNote.text:find('Drag the HUD',1,true) and inputPage.current.text:find('controller · Placing HUD',1,true))
 assert(not inputPage.placePad.enabled and inputPage.placeKbm.enabled and inputPage.placeDone.enabled)
 -- Not placed yet, so it sits where the keyboard layout is (same spot on screen at its own size).
 assert(f.point[1]=='LEFT' and math.abs(f.point[4]-50/1.5)<1e-9 and math.abs(f.point[5]-20/1.5)<1e-9)
@@ -389,10 +391,10 @@ assert(f.grip:IsShown() and f.mouse==true)
 f.StartDrag(); assert(f.moving==true); f.StopDrag()
 assert(EverfrostDB.hud.pad.point=='CENTER' and EverfrostDB.hud.pad.x==12 and EverfrostDB.hud.pad.y==34 and EverfrostDB.x==50 and EverfrostDB.point=='LEFT')
 -- The game reporting keyboard and mouse does not pull the HUD off the layout being placed.
-fire('INPUT_DEVICE_INTERFACE_TRANSITION',0); clock=clock+1; flush(); assert(NS.Input.placing=='pad' and f.scale==1.5 and f.hud.now.width==60)
+fire('INPUT_DEVICE_INTERFACE_TRANSITION',0); clock=clock+1; flush(); assert(NS.Input.placing=='pad' and f.scale==1.5 and f.hud.now.width==64)
 -- Placing the keyboard layout, then Done: back to the device in use, each layout where it was put.
 inputPage.placeKbm.scripts.OnClick(); assert(NS.Input.placing=='kbm' and f.scale==1 and f.point[1]=='LEFT' and f.point[4]==50)
-assert(inputPage.placeNote.text:find('Placing the keyboard layout',1,true))
+assert(inputPage.current.text:find('keyboard and mouse · Placing HUD',1,true))
 inputPage.placeDone.scripts.OnClick(); assert(NS.Input.placing==nil and inputPage.placeNote.text=='' and f.point[4]==50)
 -- Locked again once placing ends.
 f.StartDrag(); assert(f.moving~=true and not f.grip:IsShown())
@@ -405,7 +407,7 @@ inputPage.placePad.scripts.OnClick(); assert(NS.Input.placing=='pad')
 settingsWindow:Hide(); assert(NS.Input.placing==nil and f.scale==1 and f.point[4]==50)
 -- One position for both: there is no separate controller layout to place.
 NS.Settings:Open(); SlashCmdList.EVERFROST('input custom'); NS.Settings:Refresh()
-assert(not inputPage.placePad.enabled and inputPage.placeNote.text:find('One position',1,true))
+assert(not inputPage.placePad.enabled and inputPage.placeNote.text:find('both layouts',1,true))
 inputPage.placePad.scripts.OnClick(); assert(NS.Input.placing==nil)
 SlashCmdList.EVERFROST('input auto'); settingsWindow:Hide()
 EverfrostDB.locked=nil; EverfrostDB.hud.pad=nil; EverfrostDB.hud.padScale=1
@@ -414,24 +416,56 @@ print('Input layouts in the HUD: debounced automatic switch, separate positions 
 
 -- Settings: the new pages drive the same saved values.
 local window=NS.Settings.window
-for _,key in ipairs({'Guide','Panel','Input','Detect','Gear','Talents'}) do assert(window.pages[key] and window.tabs[key]) end
+for _,key in ipairs({'Guide','Panel','Gear','Talents'}) do assert(window.pages[key] and window.tabs[key]) end
+assert(not window.tabs.Input and not window.tabs.Detect)
+local guide=window.pages.Guide
+window.tabs.Guide.scripts.OnClick()
+guide.detection.scripts.OnClick()
+assert(window.pages.Detect:IsShown() and window.tabs.Guide.isSelected)
+window.pages.Detect.back.scripts.OnClick(); assert(guide:IsShown())
+window.tabs.Panel.scripts.OnClick(); window.pages.Panel.input.scripts.OnClick()
+assert(window.pages.Input:IsShown() and window.tabs.Panel.isSelected)
+inputPage.placePad.scripts.OnClick(); assert(NS.Input.placing=='pad')
+inputPage.back.scripts.OnClick(); assert(NS.Input.placing==nil and window.pages.Panel:IsShown())
+window.tabs.Guide.scripts.OnClick(); NS.Settings:Open()
+C_AssistedCombat={IsAvailable=function() return false,'WRONG_WORLD_STATE_EXPRESSION' end}
+NS.UpdateHUD()
+assert(guide.assistNote.text=='No Blizzard suggestion right now. Everfrost is using your guide.')
+assert(NS.Rotation.AssistReason()=='WRONG_WORLD_STATE_EXPRESSION')
+assert(guide.assist.label.width==480 and guide.assistNote.width==480)
+assert(guide.assistNote.point[2]==guide.assist.label and guide.assistNote.point[3]=='BOTTOMLEFT')
+C_AssistedCombat={IsAvailable=function() return true end,GetNextCastSpell=function() return 879 end}
+NS.UpdateHUD(); assert(guide.assistNote.text:find('Blizzard is suggesting',1,true))
+guide.assist:SetChecked(false); guide.assist.scripts.OnClick(guide.assist)
+assert(guide.assistNote.text=='Everfrost uses your guide for NOW.' and not f.hud.now.row.assist)
+C_AssistedCombat=nil; guide.assist:SetChecked(true); guide.assist.scripts.OnClick(guide.assist)
+window:Hide()
 window.pages.Panel.layouts[4].scripts.OnClick(); assert(EverfrostDB.hud.layout=='tank')
 window.pages.Guide.modes[3].scripts.OnClick(); assert(EverfrostDB.hud.mode=='cleave')
 window.pages.Input.modes[2].scripts.OnClick(); assert(EverfrostDB.hud.input=='pad')
 window.pages.Detect.aoe:SetValue(5); assert(EverfrostDB.hud.thresholds.PALADIN2.aoe==5)
 window.pages.Guide.upcoming:SetValue(2); assert(EverfrostDB.hud.upcoming==2)
+assert(guide.modes[3].tick:IsShown() and not guide.modes[1].tick:IsShown())
+assert(window.pages.Panel.layouts[4].tick:IsShown() and not guide.utility.enabled)
+window.pages.Panel.layouts[1].scripts.OnClick(); assert(guide.utility.enabled)
 window.pages.Guide.utility.scripts.OnClick(); assert(EverfrostDB.hud.utility=='on')
 -- Gear scoring focus: the Gear & Loot button cycles the spec's choices and hands them to the gear engine.
 NS.Gear={SetContext=function() end,SetFocus=function(key) focusSet=key or 'default' end,Schedule=function() end,EmptySlots=function() return false,0 end}
 NS.GearFocusChoices=function(class,spec) if class=='PALADIN' and spec==2 then return {{key='balanced',label='Balanced Tank',default=true},{key='survival',label='Tank Survivability'},{key='threat',label='Tank Threat'}} end end
 NS.Settings:Refresh(); local focus=window.pages.Gear.focus
-assert(focus:IsShown() and focus.text=='Scoring: Balanced Tank')
-focus.scripts.OnClick(); assert(EverfrostDB.gearFocus.PALADIN2=='survival' and focusSet=='survival' and focus.text=='Scoring: Tank Survivability')
+assert(focus:IsShown() and focus.label.text=='Scoring: Balanced Tank')
+focus.scripts.OnClick(); assert(EverfrostDB.gearFocus.PALADIN2=='survival' and focusSet=='survival' and focus.label.text=='Scoring: Tank Survivability')
 focus.scripts.OnClick(); assert(EverfrostDB.gearFocus.PALADIN2=='threat')
 focus.scripts.OnClick(); assert(EverfrostDB.gearFocus.PALADIN2=='balanced' and focusSet=='balanced')
 NS.Gear=nil
+-- Conditional-only priorities must leave space for a placeholder above them.
+local empty={upcoming={{spell={id=9}}},utility={{spell={id=498}}},reminders={}}
+NS.HUD.Apply(f,{result=empty,layout='track',showUtility=true,placeholder='Waiting'},20)
+assert(not f.hud.now:IsShown() and f.hud.placeholder:IsShown())
+assert(f.hud.queue[1].baseY<=f.hud.placeholder.point[5]-32)
+assert(f.hud.util[1].point[5]<=f.hud.queue[1].baseY-f.hud.queue[1].height-14)
 window.pages.Panel.resetAll.scripts.OnClick(); assert(EverfrostDB.hud.layout=='track' and EverfrostDB.hud.mode=='auto' and EverfrostDB.hud.upcoming==3)
-print('Settings: six pages; layout, mode, input, thresholds, upcoming count, defensive row and reset write the saved settings: passed')
+print('Settings: four tabs and nested pages; layout, mode, input, thresholds, upcoming count, defensive row and reset write the saved settings: passed')
 `);
 // Evidence log, spell debuts, proof and report -------------------------------------------
 run(`

@@ -284,11 +284,11 @@ local function showUtility(role)
  return NS.IsTank(class,spec,role) and true or false
 end
 local function modeText()
- local label=NS.Modes.short[db.hud.mode]
- if db.hud.mode=="auto" then label=label.." · "..NS.Modes.short[activeMode] end
+ local label=NS.Modes.label[db.hud.mode]
+ if db.hud.mode=="auto" then label="Auto · "..NS.Modes.label[activeMode] end
  if db.hud.enemyCount and db.hud.mode=="auto" and inCombat then
   local count=NS.Enemies.count
-  label=label.."   "..(count and ("~"..count) or "?")
+  label=label.."  "..(count and ("~"..count) or "?")
  end
  return label
 end
@@ -353,6 +353,9 @@ local function updateHUD()
  local visible=hudVisible(result,urgent)
  frame:SetShown(visible)
  frame.mode:SetText(modeText())
+ if NS.Settings and NS.Settings.window and NS.Settings.window:IsShown() and NS.Settings.page=="Guide" then
+  NS.Settings.UpdateRotation(db.hud,activeMode,result.now and result.source)
+ end
  frame.caption:SetText(caption)
  -- Locked, the HUD lets clicks through to the world; in combat its icons do too (tooltips
  -- work out of combat). The mode button stays clickable.
@@ -361,11 +364,16 @@ local function updateHUD()
  if not visible then return end
  local width,height=NS.HUD.Apply(frame,{layout=db.hud.layout,device=layoutKey(),upcoming=db.hud.upcoming,
   showUtility=withUtility,animate=db.hud.animate,speed=db.hud.speed,result=result,
-  placeholder=placeholder(profile,note)},20)
- frame:SetWidth(math.max(width,180))
+  placeholder=#result.upcoming>0 and "Waiting for a ready spell" or placeholder(profile,note)},20)
+ -- Leave room for the mode and optional role even with only one learned spell.
+ local roleWidth=frame.role:IsShown() and 56 or 0
+ width=math.max(width,228+roleWidth)
+ frame:SetWidth(width)
+ frame.guide:SetWidth(width-140-roleWidth)
+ frame.title:SetWidth(width-140-roleWidth)
  frame.caption:ClearAllPoints(); frame.caption:SetPoint("TOPLEFT",frame,"TOPLEFT",0,-20-height-4)
- frame.caption:SetWidth(math.max(width,180))
- frame:SetHeight(20+height+(caption~="" and 18 or 0))
+ frame.caption:SetWidth(width)
+ frame:SetHeight(20+height+(caption~="" and 32 or 0))
  NS.HUD.Cooldowns(frame)
  witnessHUD(result,withUtility)
 end
@@ -389,8 +397,8 @@ render=function()
  end
  local profile=NS.profiles[class] and NS.profiles[class][spec]
  local specName=NS.trees[class] and NS.trees[class][spec] or "Levelling"
- frame.title:SetText(specName.." "..className)
- frame.meta:SetText("Level "..level.." / "..(pending and "Pending" or status))
+ frame.title:SetText(specName)
+ frame.meta:SetText(className.." / Level "..level.." / "..(pending and "Pending" or status))
  frame.role:SetShown(hasRoleChoice(profile))
  frame.role:SetText(roleLabel(role,profile))
  frame.info=profile and profile.note or ""; frame.profile=profile
@@ -415,6 +423,7 @@ local function flatButton(parent,width)
  local b=CreateFrame("Button",nil,parent)
  b:SetSize(width,16)
  b.label=text(b,10); b.label:SetPoint("LEFT",4,0); b.label:SetTextColor(0.75,0.85,1)
+ b.label:SetWidth(width-6); b.label:SetWordWrap(false)
  b.bg=b:CreateTexture(nil,"BACKGROUND"); b.bg:SetAllPoints(); b.bg:SetColorTexture(0,0,0,0.45)
  b:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight","ADD")
  function b:SetText(value) self.text=value; self.label:SetText(value) end
@@ -476,6 +485,19 @@ local function createGuideMenu()
  if type(UISpecialFrames)=="table" then table.insert(UISpecialFrames,"EverfrostGuideMenu") end
  menu:Hide()
 end
+local function openGuide(anchor)
+ GameTooltip:Hide()
+ local menu=frame.guideMenu
+ if menu:IsShown() then menu:Hide(); return end
+ updateGuideMenu()
+ local settings=anchor~=frame.guide
+ -- Keep the shared picker above the settings dialog even when the HUD is hidden.
+ local strata=settings and "FULLSCREEN_DIALOG" or "DIALOG"
+ frame.guideCatcher:SetFrameStrata(strata); menu:SetFrameStrata(strata)
+ menu:SetScale(settings and 1 or frame:GetScale())
+ menu:ClearAllPoints(); menu:SetPoint("TOPRIGHT",anchor,"BOTTOMRIGHT",4,-3)
+ frame.guideCatcher:Show(); menu:Show()
+end
 local function createUI()
  -- No permanent window: the HUD is its icons plus one thin header line. A faint background
  -- appears only while it's unlocked, to show where to drag it.
@@ -503,31 +525,24 @@ local function createUI()
  end)
  frame:SetScript("OnLeave",function() GameTooltip:Hide() end)
  -- Header: mode and enemy count on the left; spec, which opens the guide menu, on the right.
- frame.mode=flatButton(frame,92); frame.mode:SetPoint("TOPLEFT",0,0)
+ frame.mode=flatButton(frame,136); frame.mode:SetPoint("TOPLEFT",0,0)
  frame.mode:RegisterForClicks("LeftButtonUp","RightButtonUp")
  frame.mode:SetScript("OnClick",function(_,mouse) if mouse=="RightButton" then setMode("auto") else cycleMode() end end)
  frame.mode:SetScript("OnEnter",function(self)
   local cleave,aoe=NS.Modes.Thresholds(db.hud,specKey())
   tip(self,"Rotation mode: "..NS.Modes.label[db.hud.mode],
    (db.hud.mode=="auto" and ("Now: "..NS.Modes.label[activeMode]..". Cleave from "..cleave.." enemies, AoE from "..aoe..".\nThe count (~) is an estimate from enemy nameplates in combat; ? means the game isn't sharing it, so Everfrost stays on single target.") or "Manual: stays until you change it.")
-   .."\nClick: AUTO, ST, CLV, AOE. Right-click: back to AUTO.")
+   .."\nClick to cycle modes. Right-click for automatic.")
  end)
  frame.mode:SetScript("OnLeave",function() GameTooltip:Hide() end)
  frame.role=flatButton(frame,52); frame.role:SetPoint("LEFT",frame.mode,"RIGHT",4,0)
  frame.role:SetScript("OnClick",toggleRole)
  frame.guide=CreateFrame("Button",nil,frame); frame.guide:SetHeight(16)
- frame.guide:SetPoint("TOPRIGHT",0,0); frame.guide:SetPoint("LEFT",frame.role,"RIGHT",4,0)
+ frame.guide:SetPoint("TOPRIGHT",0,0); frame.guide:SetWidth(88)
  frame.title=text(frame.guide,10); frame.title:SetPoint("RIGHT",0,0); frame.title:SetJustifyH("RIGHT"); frame.title:SetWordWrap(false)
- frame.title:SetTextColor(0.6,0.65,0.7)
+ frame.title:SetTextColor(0.79,0.84,0.9)
  frame.meta=text(frame.guide,10); frame.meta:Hide()
- frame.guide:SetScript("OnClick",function()
-  GameTooltip:Hide()
-  if frame.guideMenu:IsShown() then frame.guideMenu:Hide(); return end
-  updateGuideMenu()
-  frame.guideMenu:SetScale(frame:GetScale())
-  frame.guideMenu:ClearAllPoints(); frame.guideMenu:SetPoint("TOPRIGHT",frame.guide,"BOTTOMRIGHT",4,-3)
-  frame.guideCatcher:Show(); frame.guideMenu:Show()
- end)
+ frame.guide:SetScript("OnClick",function() openGuide(frame.guide) end)
  frame.guide:SetScript("OnEnter",function(self) tip(self,"Choose a Spec","Automatic, Levelling, or a class specialisation.\n"..frame.meta:GetText()) end)
  frame.guide:SetScript("OnLeave",function() GameTooltip:Hide() end)
  frame.caption=text(frame,10); frame.caption:SetTextColor(1,0.82,0.4)
@@ -734,7 +749,7 @@ SlashCmdList.EVERFROST=function(message)
     or (NS.Talents.state and "Your talents can't be read right now; try again out of combat with the talent window open.")
     or "Choose a specialisation, or spend a talent point, to see its Icy Veins talent build.")
    local upcoming=db.talents~=false and NS.Talents.Upcoming(5)
-   if upcoming and #upcoming>1 then say("Coming up, by level: "..table.concat(upcoming,"; ")) end
+   if upcoming and #upcoming>1 then say("Remaining picks by guide level: "..table.concat(upcoming,"; ")) end
   end
  elseif command=="spellids" then
   -- Guide spells with no ID on record match by their English name only. In game, this lists the
@@ -855,7 +870,7 @@ local function onEvent(_,event,value)
   refresh(); createUI()
   if NS.CreateSettings then
    NS.CreateSettings({DB=function() return db end,Command=function(message) SlashCmdList.EVERFROST(message) end,
-    SelectGuide=selectGuide,ToggleRole=toggleRole,CloseGuide=function() frame.guideMenu:Hide() end,
+    OpenGuide=openGuide,ToggleRole=toggleRole,CloseGuide=function() frame.guideMenu:Hide() end,
     SetMode=setMode,Redraw=function() applyPosition(); render() end,
     -- Hold the HUD on one layout ("kbm" or "pad") so it can be dragged into place; nil lets go.
     PlaceLayout=function(key)
@@ -878,11 +893,10 @@ local function onEvent(_,event,value)
       gearProfile=gear,gearSource=gear and NS.GearSourceText(gear) or nil,
       gearTitle=gear and gear.starter and ("Starter priority: "..className) or gearName and ("Stat priority: "..gearName..(spec==0 and " (talents)" or "")) or nil,
       emptySlots=emptySlotText(),panelShown=panelShown(),
-      levelingHint=NS.gearLevelNote.." Levelling uses your dominant talent tree for gear.",
       talents=NS.Talents and NS.Talents.Summary() or nil,
       layout=layoutKey(),layoutScale=layoutScale(),placing=NS.Input.placing,activeMode=activeMode,specKey=specKey(),
       cleave=cleave,aoe=aoe,tank=NS.IsTank(class,spec,role) and true or false,
-      assistReason=NS.Rotation.AssistReason()}
+      nowSource=lastResult and lastResult.now and lastResult.source}
     end})
   end
   render()

@@ -4,7 +4,16 @@
 
 A lightweight, standalone addon for **WoW Forever 1.60.1**, covering **levels 1–60, nine classes and 27 talent trees**. Built with AI assistance. No third-party addon libraries are required.
 
-## What's new in 0.12.1
+## What's new in 0.13.0
+
+- **Four settings tabs.** Find enemy detection under Rotation, controller placement under HUD and stat weights under Gear & Loot. A gold tick marks the active choice.
+- **Clearer spell suggestions.** The blue border marks NOW. The mode uses plain language, and settings explain whether Blizzard or Everfrost is suggesting a spell.
+- **Shorter item tooltips.** See the verdict, why it matters and where the weights came from. Important notes about weapon partners and unscored effects stay visible.
+- **Talent guidance.** See when you get your next point and which earlier guide picks you can catch up on.
+
+Your saved settings carry over. The gallery shows edited previews. This update has passed simulated tests and still needs in-game verification. Use `/everfrost report` if you spot an issue.
+
+## Included from 0.12.1
 
 Every Icy Veins WoW Forever levelling guide and rotation page was rechecked on 17 December.
 
@@ -47,7 +56,7 @@ Not yet checked in game; please report anything odd.
 ## Included from 0.10.1
 
 - **The HUD no longer jumps to the middle of the screen when you pick up a controller.** The controller layout starts where you put the keyboard one.
-- **Place each layout separately:** Settings → Controller has **Place keyboard HUD** and **Place controller HUD** buttons. Pick one and drag the HUD with the mouse; it stays on that layout until you press Done or close settings.
+- **Place each layout separately:** Settings → HUD → Controller and keyboard has **Place keyboard HUD** and **Place controller HUD** buttons. Pick one and drag the HUD with the mouse; it stays on that layout until you press Done or close settings.
 - **Much bolder Need and Greed marks:** a bright green glowing ring on Need for an upgrade (pulsing for a clear one) and a gold ring on Greed for an item you wouldn't wear. The item's icon in the roll window shows the same green border and percentage as an upgrade in your bags.
 - **A talent pick you can't miss:** the next talent in the build has a thick ice-blue outline, a pulsing glow and the word NEXT above it, instead of a thin gold outline that looked like the game's own border.
 
@@ -64,14 +73,14 @@ The 0.10.0 changes have not been checked in game yet either.
 
 ## Included from 0.9.0
 
-- **Rotation HUD:** the reference panel is replaced by a compact HUD. A fixed **NOW** icon shows the spell to press, from Blizzard's own rotation assistant where the game offers it, otherwise the top guide spell that's ready. Up to six upcoming spells slide towards it in guide priority order. Layouts: Guitar Hero, Classic, Minimal and Tank. Combat-only by default, with a preview to place it; clicks pass through in combat.
+- **Rotation HUD:** the reference panel is replaced by a compact HUD. A fixed **NOW** icon shows the spell to press, from Blizzard's own rotation assistant where the game offers it, otherwise the top guide spell that's ready. Up to six upcoming spells slide towards it in guide priority order. Layouts: Sliding Track, Classic, Minimal and Tank. Combat-only by default, with a preview to place it; clicks pass through in combat.
 - **Automatic single target, cleave and AoE:** an estimate from enemy nameplates switches at 2 and 3 enemies (adjustable per spec) and shows as `~3`, or `?` when the game won't share it. Click the mode, use `/everfrost mode` or a key binding for AUTO, ST, CLV or AOE.
 - **Controller and keyboard layouts:** the HUD follows the game's input style (gamepad mode, Steam Deck, ConsolePort): bigger icons above the gamepad bars, and each layout keeps its own position and size.
 - **Defensive row:** interrupts, taunts and defensive cooldowns, on by default for tanks; big cooldowns are marked situational, never urgent. Missing buffs such as Righteous Fury show as a reminder out of combat.
 - **All 27 rotations re-read** from Icy Veins' new rotation pages (24 November 2026). Protection Paladin gets Holy Shield; every tree changed.
 - **Gear marks reworked:** one scoring engine for bags, loot rolls, quest rewards and vendors, with clear and minor upgrades, sidegrades and downgrades. A thin green border replaces the glow. Tank scoring focus: Balanced Tank, Survivability, Threat or Solo Levelling. Two-handers are compared with weapon and shield together. The best quest reward is labelled **Recommended**.
 - **Talent highlights fixed:** the next build talent you can actually take, with the reason when a pick is locked.
-- **Settings** reorganised into Rotation, HUD, Controller, Detection, Gear & Loot and Talents. Your existing settings carry over.
+- **Settings** gained separate pages for layout and detection in this version. In the new four-tab window, use Rotation → Enemy detection and HUD → Controller and keyboard.
 
 The 0.9.0 settings, HUD (out of combat) and tooltips have been seen in game; the HUD in combat, the enemy estimate and controller layouts have not.
 
@@ -153,7 +162,7 @@ Forever hides much of combat from addons, so the upcoming icons are a priority, 
 
 ## Gear upgrades and Need/Greed
 
-Standard bag items get a thin green border and a green percentage (such as +48%) when their estimated stat score beats an equipped replacement. Below level 10 this uses a simple starter priority for your class; from level 10 it uses stat weights for your talent tree: measured by the [wowsims Forever simulator](https://wowsims.com/forever) for 17 trees, and an estimate from the guide's stat order for the rest. You can change any weight under Settings → Gear & Loot → Stat weights. Tooltips explain why in plain words. Armour counts for every spec, and passive "Equip:" effects such as extra spell damage and healing are scored too. Hover for the comparison and stat order. Rings and trinkets consider both slots. Complete one-hand/off-hand combinations can compare against two-handers; pair tooltips name the partner, and **both items must be equipped** for that recommendation to apply.
+Standard bag items get a thin green border and a green percentage (such as +48%) or UP for estimated trees when their estimated stat score beats an equipped replacement. Below level 10 this uses a simple starter priority for your class; from level 10 it uses stat weights for your talent tree: measured by the [wowsims Forever simulator](https://wowsims.com/forever) for 17 trees, and an estimate from the guide's stat order for the rest. You can change any weight under Settings → Gear & Loot → Stat weights. Tooltips explain why in plain words. Armour counts for every spec, and passive "Equip:" effects such as extra spell damage and healing are scored too. Hover for the verdict, reason and weight source. Gear & Loot shows the full stat order. Rings and trinkets consider both slots. Complete one-hand/off-hand combinations can compare against two-handers; pair tooltips name the partner, and **both items must be equipped** for that recommendation to apply.
 
 Quest screens mark the best reward choice, or the one that sells for the most if none is an upgrade. Merchants highlight upgrades you can afford. You still choose and buy for yourself. Settings counts empty armour slots, and the panel reminds you if no weapon is equipped.
 
@@ -174,7 +183,7 @@ Install through CurseForge or extract the release ZIP's `Everfrost` folder into 
 - `/everfrost refresh` — refresh cached metadata outside combat.
 - `/everfrost status` — report class/spec/level, cached talent totals and detection source.
 
-Left-click the minimap logo for settings, right-click to show or hide the HUD, or drag it around the minimap. Settings has Rotation, HUD, Controller, Detection, Gear & Loot and Talents pages.
+Left-click the minimap logo for settings, right-click to show or hide the HUD, or drag it around the minimap. The four tabs are Rotation, HUD, Gear & Loot and Talents. Open Rotation → Enemy detection or HUD → Controller and keyboard for more controls.
 
 ## Releases and verification
 

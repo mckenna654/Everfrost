@@ -214,7 +214,7 @@ function G.Headline(result)
  elseif v=="sidegrade" then text="Sidegrade"
  elseif v=="spec" then text="Better for "..(result.altLabel or "another spec")
  elseif v=="unusable" then text="Not usable"
- elseif v=="downgrade" then text="Downgrade"..((result.pct and result.pct<0) and percent(result) or "")
+ elseif v=="downgrade" then text="Downgrade"..((not result.estimate and result.pct and result.pct<0) and percent(result) or "")
  else text="Not scored" end
  if result.combined and result.kind=="need" then text=text.." (equip both)" end
  return text
@@ -244,16 +244,15 @@ function G.Tooltip(tooltip,result,roll)
  if result.slotNote then line(result.slotNote,dim) end
  for _,note in ipairs(result.notes or {}) do line(note,gold) end
  if result.combined then line("Pair with: "..result.companionName,gold) end
- if result.estimate and result.kind=="need" and not result.empty then
-  line("No simulator measures this spec yet, so the weights are an estimate: likely, not measured.",gold)
- end
+ -- Keep the details that affect an equip decision above. Full stat orders and
+ -- weight sources live in Gear & Loot, away from other addons' tooltip lines.
  local c=G.context
  local p=c and NS.GearProfile(c.class,c.spec,c.role,c.level)
- if p then
-  local title=p.starter and "Starter priority: " or p.focusLabel and (p.focusLabel.." priority: ") or "Priority: "
-  line(title..NS.GearOrderText(p,7),dim)
-  if p.starter and not p.custom then line("Simple estimate from your class's usual stats.",dim)
-  else line(NS.GearSourceText(p)..".",dim) end
+ if p and result.verdict~="unusable" and result.verdict~="unknown" then
+  local name=p.specName or "Starter gear"
+  if p.focusLabel then name=name.." · "..p.focusLabel end
+  local source=p.custom and "Custom weights" or p.sim and "Simulator weights" or "Estimated weights"
+  line(name.." · "..source,dim)
  end
  tooltip:Show()
 end

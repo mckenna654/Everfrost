@@ -106,8 +106,7 @@ end
 local M={}
 NS.Modes=M
 M.order={"auto","single","cleave","aoe"}
-M.short={auto="AUTO",single="ST",cleave="CLV",aoe="AOE"}
-M.label={auto="Automatic",single="Single target",cleave="Cleave (2 enemies)",aoe="AoE (3 or more)"}
+M.label={auto="Automatic",single="Single target",cleave="Cleave",aoe="AoE"}
 function M.Normal(value)
  if value=="st" then return "single" end
  if value=="clv" then return "cleave" end

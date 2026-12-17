@@ -5,17 +5,17 @@ local _, NS = ...
 local H={}
 NS.HUD=H
 H.layouts={"track","classic","minimal","tank"}
-H.layoutLabel={track="Guitar Hero",classic="Classic row",minimal="Minimal",tank="Tank"}
+H.layoutLabel={track="Sliding Track",classic="Classic row",minimal="Minimal",tank="Tank"}
 H.layoutHelp={
- track="Upcoming spells slide towards a fixed NOW icon.",
- classic="A plain row of recommended spells, no movement.",
- minimal="One large spell and two small ones.",
- tank="The track plus a separate defensive and utility row.",
+ track="Guide priorities slide towards the blue NOW icon.",
+ classic="Guide priorities stay beside NOW.",
+ minimal="NOW and up to two smaller guide priorities.",
+ tank="Sliding Track with the defensive row always on.",
 }
 -- Base icon sizes in pixels (before the layout's scale), per input layout.
-H.sizes={kbm={now=48,up=36,util=28},pad={now=60,up=44,util=34}}
-local GAP=6
-local ACCENT={0.55,0.8,1}
+H.sizes={kbm={now=52,up=36,util=28},pad={now=64,up=44,util=34}}
+local GAP,ROW_GAP=6,14
+local ACCENT={0.62,0.86,1}
 
 local function iconTexture(spell)
  if spell.icon then return spell.icon end
@@ -33,7 +33,7 @@ local function tooltip(self)
  if self.role=="now" then
   GameTooltip:AddLine(row.assist and "NOW: Blizzard's rotation assistant suggests this." or "NOW: highest Everfrost guide priority that is ready.",ACCENT[1],ACCENT[2],ACCENT[3],true)
  elseif self.role=="up" then
-  GameTooltip:AddLine("Coming up in priority order. A priority, not a guaranteed cast order.",0.75,0.8,0.86,true)
+  GameTooltip:AddLine("Guide priority. Your next cast depends on the fight.",0.75,0.8,0.86,true)
  elseif self.role=="util" then
   local kind=row.kind=="interrupt" and "Interrupt" or row.kind=="taunt" and "Taunt" or row.kind=="emergency" and "Emergency" or "Defensive"
   GameTooltip:AddLine(kind..(row.major and ": situational. Save it for real danger, not just because it's ready." or ": available when the situation calls for it."),0.75,0.8,0.86,true)
@@ -50,8 +50,11 @@ local function makeIcon(parent,role)
  local b=CreateFrame("Button",nil,parent)
  b.role=role
  b:EnableMouse(parent.hud==nil or parent.hud.interactive~=false); b:RegisterForDrag("LeftButton")
- b.edge=b:CreateTexture(nil,"BACKGROUND"); b.edge:SetPoint("TOPLEFT",-1,1); b.edge:SetPoint("BOTTOMRIGHT",1,-1)
- b.edge:SetColorTexture(0,0,0,0.85)
+ local border=role=="now" and 2 or 1
+ b.edge=b:CreateTexture(nil,"BACKGROUND")
+ b.edge:SetPoint("TOPLEFT",-border,border); b.edge:SetPoint("BOTTOMRIGHT",border,-border)
+ if role=="now" then b.edge:SetColorTexture(ACCENT[1],ACCENT[2],ACCENT[3],1)
+ else b.edge:SetColorTexture(0,0,0,0.85) end
  b.icon=b:CreateTexture(nil,"ARTWORK"); b.icon:SetAllPoints(); b.icon:SetTexCoord(0.08,0.92,0.08,0.92)
  b.cd=CreateFrame("Cooldown",nil,b,"CooldownFrameTemplate"); b.cd:SetAllPoints(); b.cd:SetDrawEdge(false)
  -- A spell learned in the last few fights says so, on a dark strip along the icon's top.
@@ -74,9 +77,6 @@ function H.Attach(frame)
  frame.hud={queue={},util={},anim=nil}
  local hud=frame.hud
  hud.now=makeIcon(frame,"now")
- -- The strike zone: two thin accent bars marking where the next press lands.
- hud.zoneTop=frame:CreateTexture(nil,"OVERLAY"); hud.zoneTop:SetColorTexture(ACCENT[1],ACCENT[2],ACCENT[3],0.9)
- hud.zoneBottom=frame:CreateTexture(nil,"OVERLAY"); hud.zoneBottom:SetColorTexture(ACCENT[1],ACCENT[2],ACCENT[3],0.9)
  -- A faint lane behind the upcoming icons, so the track reads as one piece.
  hud.lane=frame:CreateTexture(nil,"BACKGROUND"); hud.lane:SetColorTexture(0,0,0,0.25)
  -- The pulse: a soft border that fades out when a new spell takes the NOW spot.
@@ -143,7 +143,7 @@ local function animate(frame)
     b:ClearAllPoints(); b:SetPoint("TOPLEFT",frame,"TOPLEFT",b.baseX+(anim.shift or 0)*(1-ease),b.baseY)
    end
   end
-  hud.flash:SetAlpha(anim.flash and (1-p)*0.9 or 0)
+  hud.flash:SetAlpha(anim.flash and (1-p)*0.58 or 0)
   if p>=1 then hud.anim=nil; frame:SetScript("OnUpdate",frame.Ticker) end
  end)
 end
@@ -177,15 +177,9 @@ function H.Apply(frame,state,top)
   hud.placeholder:ClearAllPoints(); hud.placeholder:SetPoint("TOPLEFT",frame,"TOPLEFT",0,y-4)
   hud.placeholder:SetWidth(240); hud.placeholder:Show()
  end
- local zone=layout~="classic" and nowRow~=nil
- hud.zoneTop:SetShown(zone); hud.zoneBottom:SetShown(zone)
- if zone then
-  hud.zoneTop:ClearAllPoints(); hud.zoneTop:SetPoint("BOTTOMLEFT",hud.now,"TOPLEFT",0,3); hud.zoneTop:SetSize(nowSize,2)
-  hud.zoneBottom:ClearAllPoints(); hud.zoneBottom:SetPoint("TOPLEFT",hud.now,"BOTTOMLEFT",0,-3); hud.zoneBottom:SetSize(nowSize,2)
- end
  x=nowRow and nowSize+GAP*2 or 0
  -- Upcoming: aligned to the NOW icon's middle.
- local upY=y-math.floor((nowSize-upSize)/2)
+ local upY=nowRow and y-math.floor((nowSize-upSize)/2) or y-40
  local newKeys={}
  for index=1,math.max(count,#hud.queue) do
   local b=hud.queue[index]
@@ -201,19 +195,19 @@ function H.Apply(frame,state,top)
  local shown=0
  for index=1,count do if result.upcoming[index] then shown=index end end
  local width=nowRow and nowSize or 240
- if shown>0 then width=x+shown*(upSize+GAP)-GAP end
+ if shown>0 then width=math.max(width,x+shown*(upSize+GAP)-GAP) end
  hud.lane:SetShown(layout=="track" and shown>0)
  if layout=="track" and shown>0 then
   hud.lane:ClearAllPoints(); hud.lane:SetPoint("TOPLEFT",frame,"TOPLEFT",x-GAP,upY+3)
-  hud.lane:SetSize(width-x+GAP*2,upSize+6)
+  hud.lane:SetSize(shown*(upSize+GAP)+GAP,upSize+6)
  end
- local height=nowRow and nowSize or 20
+ local height=nowRow and nowSize or (shown>0 and 40+upSize or 34)
  -- Defensive and utility row, then missing-buff reminders, under the track.
  local extras={}
  if showUtility then for _,entry in ipairs(result.utility or {}) do extras[#extras+1]=entry end end
  local reminderStart=#extras+1
  for _,row in ipairs(result.reminders or {}) do extras[#extras+1]=row end
- local utilY=y-height-GAP-(zone and 4 or 0)
+ local utilY=y-height-ROW_GAP
  local pool=hud.util
  for index=1,math.max(#extras,#pool) do
   local b=pool[index]
@@ -226,7 +220,7 @@ function H.Apply(frame,state,top)
   elseif b then b:Hide(); b.row=nil; b.spellID=nil; b.cd:Clear() end
  end
  if #extras>0 then
-  height=height+GAP+(zone and 4 or 0)+utilSize
+  height=height+ROW_GAP+utilSize
   width=math.max(width,#extras*(utilSize+GAP)-GAP)
  end
  -- Movement: when the first upcoming spell becomes NOW, the track slides one slot left.

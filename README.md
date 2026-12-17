@@ -10,9 +10,9 @@ Everfrost is a lightweight, standalone Lua addon for **WoW Forever**. It display
 
 **Built with new players in mind.** Everfrost grew out of playing alongside brand-new players and people trying WoW for the first time. Its guides focus on **basic rotations and gear stat priorities** for your class and spec, giving you a simple starting point while you learn. The aim is to keep the basics visible and make early decisions about abilities and gear easier to understand.
 
-**Built with AI assistance.** Everfrost was first written with OpenAI Codex and is now developed with Claude Code. Automated tests run against a simulated client; each release is also checked in the game against the [in-game checklist](docs/INGAME_CHECKLIST.md), and the release notes say what was and wasn't seen.
+**Built with AI assistance.** Everfrost is developed with OpenAI Codex and Claude Code. Automated tests use a simulated client. The [in-game checklist](docs/INGAME_CHECKLIST.md) covers the checks that need WoW Forever.
 
-[CurseForge](https://www.curseforge.com/wow/addons/everfrost) · [Download v0.12.1](https://github.com/mckenna654/Everfrost/releases/tag/v0.12.1) · [Report an issue](https://github.com/mckenna654/Everfrost/issues) · [Guide sources](addon/Everfrost/SOURCES.md)
+[CurseForge](https://www.curseforge.com/wow/addons/everfrost) · [Download v0.13.0](https://github.com/mckenna654/Everfrost/releases/tag/v0.13.0) · [Report an issue](https://github.com/mckenna654/Everfrost/issues) · [Guide sources](addon/Everfrost/SOURCES.md)
 
 CurseForge targets WoW Forever **1.60.1**. Third-party addon-manager distribution is enabled. New version tags trigger automatic packaging; file processing and moderation can delay availability.
 
@@ -20,47 +20,44 @@ CurseForge targets WoW Forever **1.60.1**. Third-party addon-manager distributio
 
 | Item | Current status |
 | --- | --- |
-| Addon version | **0.12.1** |
+| Addon version | **0.13.0** |
 | Supported levels | **1–60** |
 | Class coverage | Nine classes, 27 talent trees, and nine general levelling profiles |
 | Target interface | `16001` — compatibility with the actual Forever client remains unverified |
 | Runtime | Lua 5.1-compatible syntax; no third-party addon libraries required |
 | Validation | Lua syntax checks, a luacheck globals check and mocked-client regression tests, run automatically on GitHub Actions |
-| In-game verification | Selected gear/glow/settings behavior confirmed by user in earlier versions. On 24 November 2026 the 0.9.0 settings, HUD (out of combat), gear tooltips and talent tooltips were seen rendering in game; HUD behaviour in combat, the enemy estimate and controller layouts are still untested. Nothing new in 0.10.0 (simulator stat weights, the upgrade percentage, the stat weights page) 0.10.1 (layout placing, bolder roll and talent marks) 0.10.2 (the talent highlight drawn without frames), 0.11.0 (the December guide refresh) 0.12.0 (new-spell tags, the evidence log and report box, Likely upgrade for estimated trees) or 0.12.1 (the December 17 guide refresh) has been seen in game |
+| In-game verification | The 0.13.0 redesign has passed simulated checks only. The last in-game UI captures are from 0.9.0. Combat, controller layouts and the new settings need checking in Forever. |
 
 Everfrost is an independent project. It is not an official Icy Veins, Blizzard, or OpenAI addon and is not affiliated with or endorsed by those organizations.
 
-## Screenshots
+## Interface previews
 
-Captured in WoW Forever on 24 November 2026 with version 0.9.0, on a level-35 Protection Paladin. They predate 0.10.0's upgrade percentage and stat weights page.
+These edited previews show v0.13.0 using a level 35 Paladin example. They combine AI-assisted edits of earlier game captures with a rendering of the new settings using simulated character data. The exact appearance in WoW Forever is still unverified.
 
-**Rotation HUD:** the NOW icon, upcoming guide priorities and the tank defensive row. Hovering an icon shows the spell and Everfrost's note on why it's there.
-
-| Rotation HUD | HUD hover guidance |
+| Rotation HUD | Why a spell is shown |
 | --- | --- |
-| ![Rotation HUD in the Tank layout: AUTO · ST mode, Consecration as NOW, two upcoming spells and a defensive row](docs/assets/screenshots/v0.9-rotation-hud.png) | ![Consecration tooltip from the HUD explaining it is the highest Everfrost guide priority that is ready](docs/assets/screenshots/v0.9-rotation-hud-tooltip.png) |
+| ![Ice-blue NOW border with priorities and a separate defensive row](docs/assets/screenshots/v0.13-rotation-hud.png) | ![Consecration guidance on hover](docs/assets/screenshots/v0.13-spell-tip.png) |
 
-**Gear upgrades:** the tooltip names a clear upgrade and says why, or says when an item suits another tree of your class better.
+**Item comparisons** show the verdict and the reason. This example uses estimated Protection weights, so the sword is marked as a likely upgrade.
 
-| Clear upgrade | Better for another tree |
+![Blade of Silverlaine compared with Windstorm Hammer](docs/assets/screenshots/v0.13-gear-comparison.png)
+
+| Rotation | HUD |
 | --- | --- |
-| ![Blade of Silverlaine tooltip marked as an Everfrost clear upgrade because it has more Spell power](docs/assets/screenshots/v0.9-gear-clear-upgrade.png) | ![Glimmering Flamberge tooltip marked Better for Retribution, compared with the main hand and shield together](docs/assets/screenshots/v0.9-gear-better-for-other-spec.png) |
+| ![Guide, target mode and NOW source](docs/assets/screenshots/v0.13-rotation.png) | ![Layout, visibility, scale and opacity](docs/assets/screenshots/v0.13-hud.png) |
+| **Gear & Loot** | **Talents** |
+| ![Stat priorities and scoring focus](docs/assets/screenshots/v0.13-gear.png) | ![Next point and remaining guide levels](docs/assets/screenshots/v0.13-talents.png) |
 
-**Talent build:** each talent's tooltip shows where the Icy Veins levelling build puts its points.
+<details>
+<summary>Guide selection, enemy detection, controller layouts and stat weights</summary>
 
-![Talent window with the Precision tooltip showing the Icy Veins Protection build puts 3 points there at levels 27, 28 and 29](docs/assets/screenshots/v0.9-talent-build-tooltip.png)
+| Guide selection | Enemy detection |
+| --- | --- |
+| ![Select a guide or follow detected talents](docs/assets/screenshots/v0.13-guide.png) | ![Cleave and AoE thresholds](docs/assets/screenshots/v0.13-detection.png) |
+| **Controller and keyboard** | **Stat weights** |
+| ![Position each layout independently](docs/assets/screenshots/v0.13-controller.png) | ![Edit or reset stat weights](docs/assets/screenshots/v0.13-weights.png) |
 
-**Settings** (`/everfrost`):
-
-| Rotation | HUD | Controller |
-| --- | --- | --- |
-| ![Rotation settings: spec choice, rotation mode, NOW source, upcoming icons and defensive row](docs/assets/screenshots/v0.9-settings-rotation.png) | ![HUD settings: Guitar Hero, Classic, Minimal and Tank layouts, visibility options, size and opacity](docs/assets/screenshots/v0.9-settings-hud.png) | ![Controller settings: automatic, controller, keyboard or one position](docs/assets/screenshots/v0.9-settings-controller.png) |
-
-| Detection | Gear & Loot | Talents |
-| --- | --- | --- |
-| ![Detection settings: automatic single target, cleave and AoE with per-spec thresholds](docs/assets/screenshots/v0.9-settings-detection.png) | ![Gear & Loot settings: upgrade highlights, Protection stat priority and tank scoring focus](docs/assets/screenshots/v0.9-settings-gear-loot.png) | ![Talents settings: next talent in the Icy Veins build and the points coming up by level](docs/assets/screenshots/v0.9-settings-talents.png) |
-
-Open any screenshot for its full-size view. Player names have been cropped out.
+</details>
 
 ## What Everfrost does
 
@@ -73,12 +70,12 @@ Open any screenshot for its full-size view. Player names have been cropped out.
 - Shows native cooldown sweeps when the client supports cooldown duration objects.
 - Marks estimated bag upgrades with a thin green border and how much better they are as a green percentage (fainter for minor upgrades). Scores use numeric stat weights for your spec: measured by the [wowsims Forever simulator](https://wowsims.com/forever) for 17 of the 27 talent trees, and an estimate from the guide's stat order for the rest. Tanks and Feral can choose a scoring focus such as Balanced Tank, Tank Survivability, Tank Threat or Solo Levelling, and you can change any weight yourself.
 - Highlights Need for estimated loot upgrades and Greed for known non-upgrades or class-irrelevant loot; you make the roll.
-- Adds a clear UPGRADE label, score comparisons and stat priorities to item-button hover tooltips.
+- Shows the verdict, reason and weight source on item tooltips. Gear & Loot has the full stat order.
 - Labels the best quest reward **Recommended**, says when rewards are close or when another role would pick differently ("Best for tanking"), and otherwise marks the best sell value. You still pick the reward yourself.
 - Highlights upgrades on the merchant's current page once you can afford them. Tooltips say when you can't yet.
 - Explains upgrades in plain words, for example "Better because it has more Strength".
 - Shows empty armour slot counts in settings, and a reminder on the HUD when no weapon is equipped.
-- Provides native-style settings (Rotation, HUD, Controller, Detection, Gear & Loot, Talents), plus a draggable minimap button.
+- Provides native-style settings (Rotation, HUD, Gear & Loot and Talents), plus a draggable minimap button.
 - Saves HUD positions, mode and specialisation per character; size, opacity, lock, minimap button, gear highlights and HUD layout choices carry over to new characters.
 - Has key bindings (Key Bindings > AddOns > Everfrost) to show or hide the HUD and to change rotation mode, and a corner you can drag to resize it.
 - Shows the Icy Veins levelling talent build in the talent window: a thick ice-blue outline, a pulsing glow and the word NEXT on the talent to take next (ice blue because the game's own border for talents with points in them is gold), and each talent's planned points and levels in its tooltip.
@@ -89,13 +86,13 @@ Open any screenshot for its full-size view. Player names have been cropped out.
 
 A compact HUD sits below your character (or above the gamepad action bars when you play with a controller). It has no window around it, only icons and one thin line of text:
 
-- **NOW**: the large icon between two thin blue bars is the spell to press. When the game offers it, this comes from Blizzard's own rotation assistant, which can see cooldowns, resources and procs that addons can't read in combat. Otherwise it is the highest-priority guide spell that the game says is ready. It pulses gently when it changes.
-- **Upcoming**: up to six smaller icons (three by default) in the guide's priority order. In the Guitar Hero layout they slide towards NOW. They are a priority list, not a promise about your next casts.
+- **NOW**: the large icon with the ice-blue border is the spell to press. When the game offers it, this comes from Blizzard's own rotation assistant, which can see cooldowns, resources and procs that addons can't read in combat. Otherwise it is the highest-priority guide spell that the game says is ready. It pulses gently when it changes.
+- **Upcoming**: up to six smaller icons (three by default) in the guide's priority order. In the Sliding Track layout they slide towards NOW. They are a priority list, not a promise about your next casts.
 - **Defensive and utility row** (on by default for tanks): interrupts, taunts and defensive cooldowns you've learned, with cooldown sweeps. Everfrost can't see how much danger you're in, so these show as available, never as urgent; the big ones (Divine Shield, Shield Wall) are dimmed and marked situational.
 - **Missing buffs**: out of combat, a buff or seal the game says is missing (Righteous Fury, Seal of Fury, Battle Shout, a stance) shows as a reminder.
-- **Mode**: `AUTO · ST ~2` on the header line. Click it to step through **AUTO, ST, CLV, AOE**; right-click returns to AUTO.
+- **Mode**: `Auto · Single target ~1` on the header line. Click it to step through **Auto, Single target, Cleave, AoE**; right-click returns to AUTO.
 
-Four layouts share the same recommendations: **Guitar Hero** (default), **Classic** (a plain row), **Minimal** (one large and two small icons) and **Tank** (the track plus the defensive row). The HUD shows in combat only by default; turn on **Preview** in settings to place it.
+Four layouts share the same recommendations: **Sliding Track** (default), **Classic** (a plain row), **Minimal** (one large and two small icons) and **Tank** (the track plus the defensive row). The HUD shows in combat only by default; turn on **Preview** in settings to place it.
 
 ### Automatic single target, cleave and AoE
 
@@ -105,13 +102,13 @@ The count is an estimate and is shown as one (`~3`). Forever hides the combat lo
 
 ### Controller and keyboard layouts
 
-Everfrost follows the game's own input style: switch to a controller (native gamepad mode, Steam Deck, or ConsolePort, which uses the same game setting) and the HUD moves to its controller position with larger icons (60 px NOW, 44 px upcoming, against 48 and 36 px with keyboard and mouse), without a reload. A connected controller alone doesn't count; the game has to say it's in use, and a 0.75-second pause stops flicker when you touch the mouse. Each layout keeps its own position and size. **Settings → Controller → Position each layout** (0.10.1) has **Place keyboard HUD** and **Place controller HUD** buttons: pick one and drag the HUD with the mouse, and it stays on that layout until you press Done or close settings. (Dragging needs the mouse, which would otherwise switch the HUD to the keyboard layout before you could move the controller one.) A controller layout you haven't placed sits where the keyboard one is; up to 0.10.0 it started in the middle of the screen. Settings can force one layout or use a single position for both.
+Everfrost follows the game's own input style: switch to a controller (native gamepad mode, Steam Deck, or ConsolePort, which uses the same game setting) and the HUD switches to its controller position with larger icons (64 px NOW, 44 px upcoming, against 52 and 36 px with keyboard and mouse), without a reload. A connected controller alone doesn't count; the game has to say it's in use, and a 0.75-second pause stops flicker when you touch the mouse. Each layout keeps its own position and size. **Settings → HUD → Controller and keyboard → Position each layout** has **Place keyboard HUD** and **Place controller HUD** buttons: pick one and drag the HUD with the mouse, and it stays on that layout until you press Done or close settings. (Dragging needs the mouse, which would otherwise switch the HUD to the keyboard layout before you could move the controller one.) A controller layout you haven't placed sits where the keyboard one is; up to 0.10.0 it started in the middle of the screen. Settings can force one layout or use a single position for both.
 
 Everfrost never casts, rolls, equips or clicks anything for you.
 
 ## Gear upgrades and loot rolls
 
-Gear hints are enabled by default. Every mark comes from one scoring engine, which sorts each item into a clear upgrade (10% or more), a minor upgrade (3–10%), a sidegrade, better for another focus or tree of your class, not usable, or a downgrade. Open the standard bags: a thin green border and a green percentage (such as **+48%**) mark a clear upgrade, a fainter border and percentage a minor upgrade, and sidegrades and downgrades get no mark. An item for an empty slot says **NEW**. Armour pieces with more armour and no loss of useful stats also count, even if they have no other stats. Hover the item for a clear **UPGRADE** label and the score change and the detected specialisation's priorities. Rings and trinkets replace the weaker of the two you wear, and the tooltip says which. A two-hander is always compared with your main hand and off-hand together, so a shield's armour, block and stats count: a tank never sees a two-hander as an upgrade just for its weapon damage. Procs, Use effects and unread Equip lines are named in the tooltip but never given a made-up score.
+Gear hints are enabled by default. Every mark comes from one scoring engine, which sorts each item into a clear upgrade (10% or more), a minor upgrade (3–10%), a sidegrade, better for another focus or tree of your class, not usable, or a downgrade. Open the standard bags: a thin green border and a green percentage (such as **+48%**) mark a clear upgrade, a fainter border and percentage a minor upgrade, and sidegrades and downgrades get no mark. An item for an empty slot says **NEW**. Armour pieces with more armour and no loss of useful stats also count, even if they have no other stats. Hover the item for the verdict, reason and weight source. Open **Gear & Loot** for the full stat order. Rings and trinkets replace the weaker of the two you wear, and the tooltip says which. A two-hander is always compared with your main hand and off-hand together, so a shield's armour, block and stats count: a tank never sees a two-hander as an upgrade just for its weapon damage. Procs, Use effects and unread Equip lines are named in the tooltip but never given a made-up score.
 
 **Complete weapon comparisons:** when replacing an equipped two-hander, Everfrost searches your carried bags for a usable one-hand/off-hand pair. Each candidate is compared together with its best valid partner; an estimated pair upgrade can highlight both bag items. The tooltip names the partner and makes clear that you must equip both. Loot candidates use partners you already carry. Shields, held off-hands and learned Dual Wield are supported; an incomplete or unresolved pair stays unscored.
 
@@ -125,7 +122,7 @@ Use `/everfrost gear` to print your current stat order, `/everfrost gear off` to
 
 ## Installation
 
-1. Download **`Everfrost-0.12.1.zip`** from the [v0.12.1 release](https://github.com/mckenna654/Everfrost/releases/tag/v0.12.1).
+1. Download **`Everfrost-0.13.0.zip`** from the [v0.13.0 release](https://github.com/mckenna654/Everfrost/releases/tag/v0.13.0).
 2. Exit WoW Forever.
 3. Extract the archive's `Everfrost` folder into your Forever client's `Interface/AddOns` directory.
 4. Confirm the resulting path is `Interface/AddOns/Everfrost/Everfrost.toc`.
@@ -145,7 +142,7 @@ Hover a spell (out of combat) for its tooltip and the guide's note. In combat th
 
 | Control | Behavior |
 | --- | --- |
-| **AUTO / ST / CLV / AOE** | Rotation mode: automatic, or a manual single-target, cleave or AoE mode that stays until changed |
+| **Auto / Single target / Cleave / AoE** | Rotation mode: automatic, or a manual single-target, cleave or AoE mode that stays until changed |
 | **HEAL / DAMAGE** | Changes the view for healing specialisations; healing is the default |
 | **CAT / BEAR** | Selects the Feral view; before Cat Form is learned, Bear or caster guidance is used as available |
 | **RANGED / MELEE** | Changes the Survival view; melee requires level 30 and learned Strider Kick |
@@ -158,12 +155,10 @@ Survival defaults to the ranged approach before its melee requirements are met. 
 
 Type **`/everfrost`**, `/everfrost settings`, or `/everfrost config` to open the settings window. You can also left-click the Everfrost minimap button, or go to **Escape → Options → AddOns → Everfrost** and click **Open Everfrost settings**. Older clients use the Interface → AddOns category where that API is available.
 
-- **Rotation:** choose Automatic, Levelling or a specialisation; the rotation mode; whether NOW comes from Blizzard's rotation assistant; how many upcoming icons; the defensive row (tanks only, on or off); any role view.
-- **HUD:** layout, show/hide, combat only, preview, lock, animation, minimap button, size and opacity, reset position and size, and reset all HUD settings.
-- **Controller:** automatic, controller, keyboard or one shared position; automatic switching on or off; place each layout's position; reset this layout's position.
-- **Detection:** automatic detection and the enemy estimate on or off; the cleave and AoE thresholds for the current spec; how long before stepping down and how long an unseen enemy is remembered.
-- **Gear & Loot:** upgrade highlights, the current stat order, where its weights come from, the scoring focus, and a fresh bag scan outside combat. **Stat weights** opens a page listing the value of each stat for your spec, which you can change or reset.
-- **Talents:** talent highlights on or off, the next talent and the next few by level.
+- **Rotation** shows the active guide alongside the detected talents. Choose a guide, target mode, NOW source, number of guide priorities, defensive row and role. **Enemy detection** adjusts the nameplate estimate, thresholds and delays.
+- **HUD** controls layout, visibility, lock, animation, minimap button, size, opacity and resets. Open **Controller and keyboard** to place the two layouts or use one shared position.
+- **Gear & Loot** shows the full stat order, source, scoring focus and bag scan. Open **Stat weights** to change or reset the values.
+- **Talents** shows the next point separately from the guide’s original levels, with a note when catching up. You can turn highlights off here.
 
 Settings apply immediately and save per character. While the window is open, the HUD shows so you can see changes (unless you've hidden it). Existing guide changes during combat still apply after combat ends; open the settings window outside combat. Escape or the close button dismisses the window. Drag its header to move it.
 
@@ -259,7 +254,7 @@ The packaging command uses Node.js and works on Windows, macOS and Linux:
 npm run build
 ```
 
-It creates `dist/Everfrost-0.12.1.zip`, containing only the installable `Everfrost` folder. It does not install the addon or publish a release.
+It creates `dist/Everfrost-0.13.0.zip`, containing only the installable `Everfrost` folder. It does not install the addon or publish a release.
 
 When releasing a new version, update `addon/Everfrost/Everfrost.toc` and `package.json` together, keep lockfile metadata synchronized, run the tests, and verify the archive contents before uploading.
 

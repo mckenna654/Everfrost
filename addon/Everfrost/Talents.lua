@@ -324,27 +324,57 @@ function T.Summary()
  end
  local text="Next talent, "..build..": "..pickText(state,pick)
  if pick.level>level then text=text.." (the guide takes it at level "..pick.level..")"
- elseif state.waiting then text=text.." (your next talent point comes at level "..(level+1)..")" end
+ elseif state.waiting and level<NS.maxLevel then text=text.." (your next talent point comes at level "..(level+1)..")"
+ elseif state.waiting then text=text.." (no unspent points)" end
  if state.next~=pick then
   text=text..". The build's next pick, "..shownName(state,state.next)..", "..state.blockedBy[state.next.key]
  end
  return text
 end
--- The next few build points, for /everfrost talents: "13: Deflection", with a reason when locked.
-function T.Upcoming(count)
- local state=T.state
- if not state or not state.next then return nil end
+-- Both the settings list and chat use the same remaining guide points.
+local function remaining(state,count)
  local out={}
  for index=state.index,#state.plan.picks do
   if #out>=count then break end
   local pick=state.plan.picks[index]
   local have=state.ranks[pick.key]
   if have and not have.maxed and have.rank<pick.rank then
-   local why=state.blockedBy and state.blockedBy[pick.key]
-   out[#out+1]=pick.level..": "..(have.name or pick.name)..(why and (" ("..why..")") or "")
+   out[#out+1]={level=pick.level,name=shownName(state,pick),rank=pick.rank,
+    why=state.blockedBy and state.blockedBy[pick.key]}
   end
  end
  return out
+end
+function T.Upcoming(count)
+ local state=T.state
+ if not state or not state.next then return nil end
+ local out={}
+ for i,row in ipairs(remaining(state,count)) do
+  out[i]=row.level..": "..row.name..(row.why and (" ("..row.why..")") or "")
+ end
+ return out
+end
+-- Guide levels are reference points. A character may have spent points elsewhere.
+function T.Preview(count)
+ local state=T.state
+ if not state or not state.ranks or not state.next then return nil end
+ local pick,level=state.pick,state.level or 0
+ local title="Next talent"
+ if not pick then title="Waiting for a prerequisite"
+ elseif state.waiting then
+  title=level<NS.maxLevel and ("Next point at level "..math.max(10,level+1)) or "No unspent points"
+ elseif state.points and state.points>0 then title="Spend your next point" end
+ local detail=buildName(state)
+ if state.next~=pick then
+  detail=detail.." · "..shownName(state,state.next).." "..state.blockedBy[state.next.key].."."
+ elseif pick.level<level or (pick.level==level and state.waiting) then
+  detail=detail.." · Catching up on the level "..pick.level.." pick."
+ else detail=detail.." · Guide level "..pick.level end
+ local rows={}
+ for i,row in ipairs(remaining(state,count)) do
+  rows[i]={name=row.name.." · Rank "..row.rank,level=(row.why and "Locked · " or "").."Guide level "..row.level}
+ end
+ return {title=title,pick=pickText(state,pick or state.next),detail=detail,rows=rows}
 end
 
 -- The talent window. Forever's is PlayerSpellsFrame.TalentsFrame (Blizzard_PlayerSpells, a
