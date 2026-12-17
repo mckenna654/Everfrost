@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased — guides rechecked 17 December
+## 0.12.1 — December 17 guide refresh
 
 - **Enhancement Shaman talents.** The levelling build follows Icy Veins' 7 December update: Shamanistic Focus and 3 points in Anticipation instead of Elemental Weapons, Improved Reincarnation instead of Totemic Focus, and Convection instead of Concussion. The other 26 builds are unchanged.
 - **Fire Mage (13 December page).** For the Combustion build, Arcane Blast (cast once for its buff, recast when it falls off) and Arcane Missiles with Missile Barrage now come before Fireball. Fire Blast's tip covers using a second Fingers of Frost stack with the Frostfire Bolt build.

@@ -4,7 +4,18 @@
 
 A lightweight, standalone addon for **WoW Forever 1.60.1**, covering **levels 1–60, nine classes and 27 talent trees**. Built with AI assistance. No third-party addon libraries are required.
 
-## What's new in 0.12.0
+## What's new in 0.12.1
+
+Every Icy Veins WoW Forever levelling guide and rotation page was rechecked on 17 December.
+
+- **Enhancement Shaman talents:** the levelling build follows the 7 December update (Shamanistic Focus and Anticipation instead of Elemental Weapons, Improved Reincarnation, Convection). The other 26 builds are unchanged.
+- **Fire Mage:** for the Combustion build, Arcane Blast (once for its buff) and Arcane Missiles with Missile Barrage now come before Fireball.
+- **Assassination and Combat Rogue:** Rupture is out of both rotations (and Riposte out of Combat's). Assassination spends on Eviscerate from three combo points; Combat at five, or four with daggers.
+- **Enhancement Shaman:** Lightning Bolt waits for five Maelstrom Weapon stacks, because casting it earlier resets your swing timer.
+
+Not yet checked in game; please report anything odd with `/everfrost report`.
+
+## Included from 0.12.0
 
 - **New spells are introduced.** When you learn a spell your guide uses, chat names it once with the guide's tip, its icon on the HUD is tagged **NEW** for your next three fights, and Everfrost tells you if it isn't on your action bars yet. `/everfrost soon` lists guide spells your spellbook shows for later levels.
 - **Honest numbers for estimated stat weights.** Mage, Warlock, Holy and Protection Paladin and Restoration Druid and Shaman have no simulator weights, only a stat order. Their upgrades now say **Likely upgrade** and show **UP** instead of an exact percentage.
