@@ -36,7 +36,7 @@ V.items={
  {key="autoCleave",item=20,label="Automatic mode switched to cleave"},
  {key="autoAoe",item=20,label="Automatic mode switched to AoE"},
  {key="utilityRow",item=22,label="Defensive row in combat"},
- {key="layout_track",item=23,label="Guitar Hero layout drawn"},
+ {key="layout_track",item=23,label="Sliding Track layout drawn"},
  {key="layout_classic",item=23,label="Classic layout drawn"},
  {key="layout_minimal",item=23,label="Minimal layout drawn"},
  {key="layout_tank",item=23,label="Tank layout drawn"},

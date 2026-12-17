@@ -6,7 +6,7 @@ const parser = require('luaparse');
 const {lua, lauxlib, lualib, to_luastring, to_jsstring} = require('fengari');
 const root = path.resolve(__dirname, '../addon/Everfrost');
 const sources = {};
-for (const name of ['Core.lua', 'TalentData.lua', 'Talents.lua']) {
+for (const name of ['Profiles.lua', 'Core.lua', 'TalentData.lua', 'Talents.lua']) {
   sources[name] = fs.readFileSync(path.join(root, name), 'utf8');
   parser.parse(sources[name], {luaVersion: '5.1'});
 }
@@ -104,7 +104,7 @@ function window()
 end
 function glowing(buttons) local out={}; for id,b in ipairs(buttons) do local o=NS.Talents.Overlay(b); if o and o.shown then out[#out+1]=nodes[id].name end end; return out end
 `);
-load('Core.lua');
+load('Profiles.lua'); load('Core.lua');
 load('TalentData.lua');
 load('Talents.lua');
 
@@ -128,6 +128,18 @@ setup('WARRIOR'); local T=NS.Talents; T.enabled=true
 T.Refresh('WARRIOR',1,10,'Arms')
 assert(T.state.pick.name=='Improved Rend' and T.state.pick.rank==1 and not T.state.waiting)
 assert(T.Summary()=='Next talent, Icy Veins Arms build: Improved Rend 1/3')
+`);
+
+test('Talent preview separates guide levels from the next point and respects the level cap', `
+setup('WARRIOR'); local T=NS.Talents; points=0
+T.Refresh('WARRIOR',1,35,'Arms')
+local plan=T.Preview(5)
+assert(plan.title=='Next point at level 36' and plan.pick=='Improved Rend 1/3')
+assert(plan.detail:find('Catching up on the level 10 pick',1,true))
+assert(#plan.rows==5 and plan.rows[1].level=='Guide level 10' and plan.rows[2].name=='Improved Rend · Rank 2')
+T.Refresh('WARRIOR',1,60,'Arms')
+assert(T.Preview(5).title=='No unspent points' and not T.Summary():find('61',1,true))
+T.Refresh('WARRIOR',1,6,'Arms'); assert(T.Preview(5).title=='Next point at level 10')
 `);
 
 test('Already allocated ranks are never pending', `
@@ -157,6 +169,7 @@ T.Refresh('WARRIOR',1,13,'Arms')
 assert(T.state.next.name==blockedName and T.state.pick.name~=blockedName)
 assert(T.state.blockedBy[T.Key(blockedName)]=='needs Mortal Strike first')
 local summary=T.Summary()
+assert(T.Preview(5).rows[1].level=='Locked · Guide level 13' and T.Preview(5).detail:find('needs Mortal Strike first',1,true))
 assert(summary:find("The build's next pick, "..blockedName..", needs Mortal Strike first",1,true),summary)
 local upcoming=T.Upcoming(3); assert(upcoming[1]=='13: '..blockedName..' (needs Mortal Strike first)',upcoming[1])
 -- Without readable edges the reason stays general.
