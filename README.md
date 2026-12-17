@@ -10,9 +10,9 @@ Everfrost is a lightweight, standalone Lua addon for **WoW Forever**. It display
 
 **Built with new players in mind.** Everfrost grew out of playing alongside brand-new players and people trying WoW for the first time. Its guides focus on **basic rotations and gear stat priorities** for your class and spec, giving you a simple starting point while you learn. The aim is to keep the basics visible and make early decisions about abilities and gear easier to understand.
 
-**Built with AI assistance.** Everfrost was first written with OpenAI Codex and is now developed with Claude Code. Automated tests run against a simulated client; each release is also checked in the game against the [in-game checklist](docs/INGAME_CHECKLIST.md), and the release notes say what was and wasn't seen.
+**Built with AI assistance.** Everfrost is developed with OpenAI Codex and Claude Code. Automated tests use a simulated client. The [in-game checklist](docs/INGAME_CHECKLIST.md) covers the checks that need WoW Forever.
 
-[CurseForge](https://www.curseforge.com/wow/addons/everfrost) · [Download v0.12.1](https://github.com/mckenna654/Everfrost/releases/tag/v0.12.1) · [Report an issue](https://github.com/mckenna654/Everfrost/issues) · [Guide sources](addon/Everfrost/SOURCES.md)
+[CurseForge](https://www.curseforge.com/wow/addons/everfrost) · [Download v0.13.0](https://github.com/mckenna654/Everfrost/releases/tag/v0.13.0) · [Report an issue](https://github.com/mckenna654/Everfrost/issues) · [Guide sources](addon/Everfrost/SOURCES.md)
 
 CurseForge targets WoW Forever **1.60.1**. Third-party addon-manager distribution is enabled. New version tags trigger automatic packaging; file processing and moderation can delay availability.
 
@@ -20,52 +20,42 @@ CurseForge targets WoW Forever **1.60.1**. Third-party addon-manager distributio
 
 | Item | Current status |
 | --- | --- |
-| Addon version | **0.12.1** |
+| Addon version | **0.13.0** |
 | Supported levels | **1–60** |
 | Class coverage | Nine classes, 27 talent trees, and nine general levelling profiles |
 | Target interface | `16001` — compatibility with the actual Forever client remains unverified |
 | Runtime | Lua 5.1-compatible syntax; no third-party addon libraries required |
 | Validation | Lua syntax checks, a luacheck globals check and mocked-client regression tests, run automatically on GitHub Actions |
-| In-game verification | Selected gear/glow/settings behavior confirmed by user in earlier versions. On 24 November 2026 the 0.9.0 settings, HUD (out of combat), gear tooltips and talent tooltips were seen rendering in game; HUD behaviour in combat, the enemy estimate and controller layouts are still untested. Nothing new in 0.10.0 (simulator stat weights, the upgrade percentage, the stat weights page) 0.10.1 (layout placing, bolder roll and talent marks) 0.10.2 (the talent highlight drawn without frames), 0.11.0 (the December guide refresh) 0.12.0 (new-spell tags, the evidence log and report box, Likely upgrade for estimated trees) or 0.12.1 (the December 17 guide refresh) has been seen in game |
+| In-game verification | The 0.13.0 redesign has passed simulated checks only. The last in-game UI captures are from 0.9.0. Combat, controller layouts and the new settings need checking in Forever. |
 
 Everfrost is an independent project. It is not an official Icy Veins, Blizzard, or OpenAI addon and is not affiliated with or endorsed by those organizations.
 
-## Screenshots
+## Interface previews
 
-The current development build has four settings tabs, a blue NOW border and shorter item tooltips. The images below show the previous layout.
+These edited previews show v0.13.0 using a level 35 Paladin example. They combine AI-assisted edits of earlier game captures with a rendering of the new settings using simulated character data. The exact appearance in WoW Forever is still unverified.
+
+| Rotation HUD | Why a spell is shown |
+| --- | --- |
+| ![Ice-blue NOW border with priorities and a separate defensive row](docs/assets/screenshots/v0.13-rotation-hud.png) | ![Consecration guidance on hover](docs/assets/screenshots/v0.13-spell-tip.png) |
+
+**Item comparisons** show the verdict and the reason. This example uses estimated Protection weights, so the sword is marked as a likely upgrade.
+
+![Blade of Silverlaine compared with Windstorm Hammer](docs/assets/screenshots/v0.13-gear-comparison.png)
+
+| Rotation | HUD |
+| --- | --- |
+| ![Guide, target mode and NOW source](docs/assets/screenshots/v0.13-rotation.png) | ![Layout, visibility, scale and opacity](docs/assets/screenshots/v0.13-hud.png) |
+| **Gear & Loot** | **Talents** |
+| ![Stat priorities and scoring focus](docs/assets/screenshots/v0.13-gear.png) | ![Next point and remaining guide levels](docs/assets/screenshots/v0.13-talents.png) |
 
 <details>
-<summary>Earlier in-game captures (v0.9.0)</summary>
+<summary>Guide selection, enemy detection, controller layouts and stat weights</summary>
 
-Captured in WoW Forever on 24 November 2026 with version 0.9.0, on a level-35 Protection Paladin. They predate 0.10.0's upgrade percentage and stat weights page.
-
-**Rotation HUD:** the NOW icon, upcoming guide priorities and the tank defensive row. Hovering an icon shows the spell and Everfrost's note on why it's there.
-
-| Rotation HUD | HUD hover guidance |
+| Guide selection | Enemy detection |
 | --- | --- |
-| ![Rotation HUD in the Tank layout: AUTO · ST mode, Consecration as NOW, two upcoming spells and a defensive row](docs/assets/screenshots/v0.9-rotation-hud.png) | ![Consecration tooltip from the HUD explaining it is the highest Everfrost guide priority that is ready](docs/assets/screenshots/v0.9-rotation-hud-tooltip.png) |
-
-**Gear upgrades:** the tooltip names a clear upgrade and says why, or says when an item suits another tree of your class better.
-
-| Clear upgrade | Better for another tree |
-| --- | --- |
-| ![Blade of Silverlaine tooltip marked as an Everfrost clear upgrade because it has more Spell power](docs/assets/screenshots/v0.9-gear-clear-upgrade.png) | ![Glimmering Flamberge tooltip marked Better for Retribution, compared with the main hand and shield together](docs/assets/screenshots/v0.9-gear-better-for-other-spec.png) |
-
-**Talent build:** each talent's tooltip shows where the Icy Veins levelling build puts its points.
-
-![Talent window with the Precision tooltip showing the Icy Veins Protection build puts 3 points there at levels 27, 28 and 29](docs/assets/screenshots/v0.9-talent-build-tooltip.png)
-
-**Settings** (`/everfrost`):
-
-| Rotation | HUD | Controller |
-| --- | --- | --- |
-| ![Rotation settings: spec choice, rotation mode, NOW source, upcoming icons and defensive row](docs/assets/screenshots/v0.9-settings-rotation.png) | ![HUD settings: Guitar Hero, Classic, Minimal and Tank layouts, visibility options, size and opacity](docs/assets/screenshots/v0.9-settings-hud.png) | ![Controller settings: automatic, controller, keyboard or one position](docs/assets/screenshots/v0.9-settings-controller.png) |
-
-| Detection | Gear & Loot | Talents |
-| --- | --- | --- |
-| ![Detection settings: automatic single target, cleave and AoE with per-spec thresholds](docs/assets/screenshots/v0.9-settings-detection.png) | ![Gear & Loot settings: upgrade highlights, Protection stat priority and tank scoring focus](docs/assets/screenshots/v0.9-settings-gear-loot.png) | ![Talents settings: next talent in the Icy Veins build and the points coming up by level](docs/assets/screenshots/v0.9-settings-talents.png) |
-
-Open any screenshot for its full-size view. Player names have been cropped out.
+| ![Select a guide or follow detected talents](docs/assets/screenshots/v0.13-guide.png) | ![Cleave and AoE thresholds](docs/assets/screenshots/v0.13-detection.png) |
+| **Controller and keyboard** | **Stat weights** |
+| ![Position each layout independently](docs/assets/screenshots/v0.13-controller.png) | ![Edit or reset stat weights](docs/assets/screenshots/v0.13-weights.png) |
 
 </details>
 
@@ -132,7 +122,7 @@ Use `/everfrost gear` to print your current stat order, `/everfrost gear off` to
 
 ## Installation
 
-1. Download **`Everfrost-0.12.1.zip`** from the [v0.12.1 release](https://github.com/mckenna654/Everfrost/releases/tag/v0.12.1).
+1. Download **`Everfrost-0.13.0.zip`** from the [v0.13.0 release](https://github.com/mckenna654/Everfrost/releases/tag/v0.13.0).
 2. Exit WoW Forever.
 3. Extract the archive's `Everfrost` folder into your Forever client's `Interface/AddOns` directory.
 4. Confirm the resulting path is `Interface/AddOns/Everfrost/Everfrost.toc`.
@@ -264,7 +254,7 @@ The packaging command uses Node.js and works on Windows, macOS and Linux:
 npm run build
 ```
 
-It creates `dist/Everfrost-0.12.1.zip`, containing only the installable `Everfrost` folder. It does not install the addon or publish a release.
+It creates `dist/Everfrost-0.13.0.zip`, containing only the installable `Everfrost` folder. It does not install the addon or publish a release.
 
 When releasing a new version, update `addon/Everfrost/Everfrost.toc` and `package.json` together, keep lockfile metadata synchronized, run the tests, and verify the archive contents before uploading.
 

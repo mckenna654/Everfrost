@@ -4,7 +4,16 @@
 
 A lightweight, standalone addon for **WoW Forever 1.60.1**, covering **levels 1–60, nine classes and 27 talent trees**. Built with AI assistance. No third-party addon libraries are required.
 
-## What's new in 0.12.1
+## What's new in 0.13.0
+
+- **Four settings tabs.** Find enemy detection under Rotation, controller placement under HUD and stat weights under Gear & Loot. A gold tick marks the active choice.
+- **Clearer spell suggestions.** The blue border marks NOW. The mode uses plain language, and settings explain whether Blizzard or Everfrost is suggesting a spell.
+- **Shorter item tooltips.** See the verdict, why it matters and where the weights came from. Important notes about weapon partners and unscored effects stay visible.
+- **Talent guidance.** See when you get your next point and which earlier guide picks you can catch up on.
+
+Your saved settings carry over. The gallery shows edited previews. This update has passed simulated tests and still needs in-game verification. Use `/everfrost report` if you spot an issue.
+
+## Included from 0.12.1
 
 Every Icy Veins WoW Forever levelling guide and rotation page was rechecked on 17 December.
 

@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased — Interface update
+## 0.13.0 — A clearer interface
 
 - Four settings tabs. Enemy detection is under Rotation, controller placement under HUD and stat weights under Gear & Loot.
 - The guide picker shows one selection. Active modes have a gold tick. NOW guidance explains the current source in plain language.
@@ -8,7 +8,7 @@
 - Gear tooltips keep the verdict, reason, source and important equipment notes. Full stat priorities live in Gear & Loot.
 - Talents separates the next point from the guide’s original levels and identifies catch-up picks.
 
-In-game visual checks and refreshed screenshots are pending.
+Tested with the simulated client. The redesigned interface has not yet been verified in WoW Forever. Gallery images are edited previews.
 
 ## 0.12.1 — December 17 guide refresh
 
