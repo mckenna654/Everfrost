@@ -11,25 +11,29 @@ A rotation HUD and gear and talent hints for WoW Forever, covering levels 1–60
 
 Settings from earlier Everfrost versions carry over: a saved AoE choice becomes manual AoE mode, and the old panel's position and size become the keyboard layout's. The addon targets interface 16001; compatibility with your Forever build still needs an in-game check.
 
+## Settings
+
+The four tabs are Rotation, HUD, Gear & Loot and Talents. A gold tick marks the selected mode. Rotation shows your detected talents alongside the guide you selected, and explains which source provides NOW. Use Gear & Loot for the full stat order and weights. Talents separates your next available point from the original guide levels.
+
 ## The rotation HUD
 
-- **NOW**: the large icon between two thin blue bars is the spell to press. Where the game offers it, this comes from Blizzard's own rotation assistant, which sees cooldowns, resources and procs that addons can't. Otherwise it's the highest guide spell the game says is ready.
+- **NOW**: the large icon with the ice-blue border is the spell to press. Where the game offers it, this comes from Blizzard's own rotation assistant, which sees cooldowns, resources and procs that addons can't. Otherwise it's the highest guide spell the game says is ready.
 - **Upcoming**: up to six smaller icons (three by default) in the guide's priority order, sliding towards NOW. A priority, not a promise about your next casts. Steps that wait for a proc stay here and never take NOW on the guide's word alone.
 - **Defensive row** (on by default for tanks): interrupts, taunts and defensive cooldowns you've learned. Everfrost can't see how much danger you're in, so these show as available; big ones are dimmed and marked situational.
 - **Missing buffs** such as Righteous Fury or a seal show as a small reminder out of combat.
-- **Layouts**: Guitar Hero (default), Classic, Minimal and Tank. The HUD shows in combat only by default; in combat clicks pass through it.
+- **Layouts**: Sliding Track (default), Classic, Minimal and Tank. The HUD shows in combat only by default; in combat clicks pass through it.
 
 ### Single target, cleave and AoE
 
-The mode text on the HUD reads `AUTO · ST ~1`. In AUTO, Everfrost estimates engaged enemies from **enemy nameplates** (turn them on) and switches to cleave at 2 and AoE at 3 by default, adjustable per spec on the Detection page. It steps up at once and steps down after 1.5 seconds. When the game won't share enough to count, it shows `?` and stays on single target. Click the mode to step through AUTO, ST, CLV and AOE; right-click returns to AUTO. A manual mode stays until you change it. Key Bindings > AddOns > Everfrost has keys for each.
+The mode text on the HUD reads `Auto · Single target ~1`. In AUTO, Everfrost estimates engaged enemies from **enemy nameplates** (turn them on) and switches to cleave at 2 and AoE at 3 by default, adjustable per spec under Rotation → Enemy detection. It steps up at once and steps down after 1.5 seconds. When the game won't share enough to count, it shows `?` and stays on single target. Click the mode to step through Auto, Single target, Cleave and AoE; right-click returns to AUTO. A manual mode stays until you change it. Key Bindings > AddOns > Everfrost has keys for each.
 
 ### Controller and keyboard
 
-The HUD follows the game's input style (gamepad mode, Steam Deck, ConsolePort). With a controller it gets bigger icons; each layout keeps its own position and size. Set them under Settings → Controller → Position each layout; until placed, the controller layout sits where the keyboard one is. Unlock the HUD and move or resize it while using each layout.
+The HUD follows the game's input style (gamepad mode, Steam Deck, ConsolePort). With a controller it gets bigger icons; each layout keeps its own position and size. Set them under Settings → HUD → Controller and keyboard → Position each layout; until placed, the controller layout sits where the keyboard one is. Unlock the HUD and move or resize it while using each layout.
 
 ## Gear, loot and quests
 
-One scoring engine marks bag upgrades (a thin green border and how much better the item is as a green percentage; fainter for minor upgrades), loot rolls (a bright glowing ring: green on Need for an upgrade, gold on Greed for something you wouldn't wear) and quest rewards (**Recommended** on the best one). Tanks and Feral can choose a scoring focus such as Balanced Tank, Survivability, Threat or Solo Levelling on the Gear & Loot page. A two-hander is compared with your weapon and shield together. Procs and Use effects are named, never given a made-up score. Below level 10, gear uses a simple starter priority for your class. Full method: https://github.com/mckenna654/Everfrost/blob/main/docs/GEAR.md
+One scoring engine marks bag upgrades (a green border and a percentage, UP for estimated trees or NEW for an empty slot), loot rolls (a bright glowing ring: green on Need for an upgrade, gold on Greed for something you wouldn't wear) and quest rewards (**Recommended** on the best one). Tanks and Feral can choose a scoring focus such as Balanced Tank, Survivability, Threat or Solo Levelling on the Gear & Loot page. A two-hander is compared with your weapon and shield together. Procs and Use effects are named, never given a made-up score. Below level 10, gear uses a simple starter priority for your class. Full method: https://github.com/mckenna654/Everfrost/blob/main/docs/GEAR.md
 
 ## Talents
 

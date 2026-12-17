@@ -20,7 +20,7 @@ right: the look, the wording and anything marked "by eye" below still need a per
 4. **Combat.** Fight something: no errors; cooldown sweeps show; changes made in combat apply after.
 5. **Bags.** An upgrade in the bags has a thin green border and a green percentage (see item 26),
    and its tooltip says Clear or Minor upgrade with a reason. A non-upgrade has none. Equip the upgrade: the highlight goes.
-6. **Settings.** All three pages open and fit; sliders and tick boxes work; the minimap button
+6. **Settings.** All four tabs open and fit; sliders and tick boxes work; the minimap button
    drags and opens settings.
 
 ## When gear code changed
@@ -68,32 +68,32 @@ nameplates on** (Interface > Names, or V).
 
 17. **Out of combat.** The HUD is hidden, unless a buff is missing: without Righteous Fury or a
     seal, a small reminder icon shows. `/everfrost preview` shows the whole HUD; again hides it.
-18. **NOW.** Pull something. A large icon between two thin blue bars; it changes as you play, with
+18. **NOW.** Pull something. A large icon with the ice-blue border; it changes as you play, with
     a soft pulse. `/everfrost status` ends with "Blizzard assistant: available" or the game's
     reason it isn't. Hover the HUD out of combat: the tooltip says where NOW comes from. Note
     whether NOW matches the spell the game's own Assisted Highlight would light up.
 19. **Upcoming.** Three smaller icons to the right, sliding left when the first one becomes NOW. A
     spell you can't afford turns bluish grey; cooldown sweeps show on all icons. No Lua errors
     during a long fight.
-20. **Automatic mode.** Pull one enemy: `AUTO · ST ~1`. Pull a pack of three or more: `AUTO · AOE
-    ~3` within about a second, and Consecration moves up. Kill all but one: back to ST about 1.5
+20. **Automatic mode.** Pull one enemy: `Auto · Single target ~1`. Pull a pack of three or more: `Auto · AoE
+    ~3` within about a second, and Consecration moves up. Kill all but one: back to single target about 1.5
     seconds later, not instantly flickering. `/everfrost enemies` in combat prints the estimate.
     If it shows `?`, note it: the game isn't sharing nameplate data in that place (boss fights,
     dungeons) and Everfrost stays on single target.
-21. **Manual mode.** Click the mode text: AUTO, ST, CLV, AOE in turn; it stays through several
+21. **Manual mode.** Click the mode text: Auto, Single target, Cleave, AoE in turn; it stays through several
     pulls. Right-click: back to AUTO. The key bindings do the same.
 22. **Defensive row.** Below the track (Protection): Hammer of Justice, Divine Protection and the
     others you've learned, with cooldown sweeps; the big ones dimmed. Nothing flashes or nags.
     Tank layout always shows it; `/everfrost utility off` hides it in other layouts.
-23. **Layouts.** Settings > HUD: Guitar Hero, Classic, Minimal and Tank all show the same NOW
+23. **Layouts.** Settings > HUD: Sliding Track, Classic, Minimal and Tank all show the same NOW
     spell; Minimal has two upcoming icons.
 24. **Controller.** With gamepad mode on (or Steam Deck / ConsolePort): pick up the controller and
-    use it. Within a second the HUD moves above the gamepad bars and grows (60 px NOW). Touch the
+    use it. Within a second the HUD uses its saved position and grows (64 px NOW). Touch the
     mouse briefly: it doesn't flicker back. Use the keyboard properly: it returns to its own
     position and size. Move the HUD in each layout; both positions survive `/reload`.
 25. **Clicks.** In combat, clicking or right-click-dragging through the HUD still turns the camera
     and selects enemies behind it. The mode text stays clickable.
-26. **Upgrade percentage.** A bag upgrade shows a green number such as `+48%` in the icon's
+26. **Upgrade percentage.** With simulator weights, a bag upgrade shows a green number such as `+48%` in the icon's
     bottom-right corner, readable against a busy icon and not clipped; a minor upgrade's is softer.
     An item for an empty slot says `NEW`. No arrow. The same on vendor buttons and quest reward
     icons. The tooltip's percentage matches the icon's.
@@ -110,8 +110,8 @@ nameplates on** (Interface > Names, or V).
     glowing ring (pulsing for a clear upgrade) that you notice at once, and the item's icon in the
     roll window shows a green border and percentage. For an item you wouldn't wear, Greed has a
     steady gold ring. The rings sit around the buttons and don't spill over the item's name.
-30. **Placing each layout.** Settings > Controller: the page fits (five rows of controls, nothing
-    overlapping). Press Place controller HUD: the HUD grows to controller size and can be dragged
+30. **Placing each layout.** Settings > HUD > Controller and keyboard: the controls fit without overlap.
+    Press Place controller HUD. The HUD grows to controller size and can be dragged
     with the mouse even if it is locked; drag it somewhere, press Done. Do the same with Place
     keyboard HUD, somewhere else. Now fight with the controller, then with keyboard and mouse:
     the HUD sits where each was placed and never jumps to the middle of the screen. `/reload`:
@@ -141,9 +141,38 @@ nameplates on** (Interface > Names, or V).
 35. **Proof.** `/everfrost proof` after a fight lists the HUD in combat as seen. After `/reload`,
     the saved-variables file has an `evidence` section and `scripts/evidence.cjs` reads it.
 36. **Likely upgrade.** On a Mage or Warlock, a bag upgrade shows `UP` (not a percentage) and its
-    tooltip says Likely or Possible upgrade with the "likely, not measured" line. A Warrior still
+    tooltip says Likely or Possible upgrade with the "Estimated weights" label. A Warrior still
     sees a percentage.
 37. **Guide date.** Hover the HUD out of combat: the tooltip names your tree's page date.
 38. **December 17 guides.** Enhancement Shaman's talent window marks Shamanistic Focus, then
     Anticipation, where the old build had Elemental Weapons. A Fire Mage with Arcane Blast sees it
     in the HUD's upcoming list above Fireball; an Assassination or Combat Rogue no longer sees Rupture.
+
+## Four-tab UI and gallery refresh
+
+39. **Rotation and HUD.** At two UI scales, check that the active gold tick, mode, role and
+    enemy estimate fit. Compare automatic and manual guides, including a different detected
+    tree. Open the picker with the HUD hidden. Check selecting, clicking outside and Escape.
+    Switch Blizzard suggestions off and on. The source note should match the displayed NOW
+    icon, with no overlap or internal error code. Check the fallback when unavailable.
+40. **Nested pages.** Open Enemy detection from Rotation, Controller and keyboard from HUD
+    and Stat weights from Gear & Loot. The parent tab stays selected. Back, a different tab
+    or closing settings should end layout placement. Check the sliders and placement after reload.
+41. **Talents and items.** Try a character behind the build and one with a blocked prerequisite.
+    Check that the next available point and original guide levels are distinct. At 60, there is
+    no promise of a level 61 point. Verify short item verdicts, weight sources, unscored effects
+    and weapon partners. Check the full priority order under Gear & Loot.
+
+### Replacement gallery order
+
+Capture in Forever with other tooltip addons hidden. Use consistent scale and crops, exclude
+player names and record the build used. Keep gallery uploads separate from testing.
+
+1. Locked HUD during combat with a visible enemy estimate and separate defensive row.
+2. Spell tooltip outside combat with NOW guidance.
+3. Bag upgrades with a simulator percentage and a separate estimated UP example.
+4. Need and Greed hints on standard roll buttons.
+5. NEXT highlight and the talent tooltip.
+6. Rotation with the guide and current source clearly visible.
+7. HUD layout, size and opacity.
+8. Gear & Loot with the stat order, plus the Stat weights page.

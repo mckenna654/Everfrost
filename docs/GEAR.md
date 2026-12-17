@@ -51,7 +51,7 @@ Until November 25, 2026 every spec used rank weights: the first stat in the guid
 | Druid | Restoration | Healing power > Intellect > Crit > Haste > Spirit > MP5 |
 | Shaman | Restoration | Healing power > Crit > Intellect > Spirit > MP5 > Stamina |
 
-Every profile records which kind it is. Tooltips and the Gear & Loot settings page say "Weights: wowsims Forever simulator (Pre-BiS Fury)", "Weights: Everfrost estimate from the Icy Veins stat order" or "Weights: your own weights".
+Every profile records which kind it is. Item tooltips name the source briefly. The Gear & Loot settings page shows "Weights: wowsims Forever simulator (Pre-BiS Fury)", "Weights: Everfrost estimate from the Icy Veins stat order" or "Weights: your own weights".
 
 ## Your own weights
 
@@ -69,7 +69,7 @@ Feral's default profile is Cat; Bear is a scoring focus (below). Hunter Survival
 
 **Starter priorities:** below level 10 every class uses one short stat list, whatever guide is selected, because there is usually no talent tree to read. See the table below.
 
-**Levelling gear guidance (0.6.0):** talent-based stat priorities start at level 10 for every selection, including manual specs. This rule is displayed in the Gear Upgrades and Specialisation settings, gear tooltips, guide menu, panel hover text, addon metadata and `/everfrost gear` output before level 10. Spell guides still cover levels 1–30. From level 10, the Levelling spell guide uses the active talent group's tree with the most spent points for gear scoring. The general spell priorities remain unchanged. All three tree counts must be available, with one positive winner; a tie, zero spent points or unavailable/partial point data remains unscored. An active specialisation index alone does not establish the dominant talent tree for this rule. An explicit manual spec choice overrides detection from level 10 onward. Talent metadata refreshes outside combat, including after talent changes or switching active groups; combat keeps the previous cached gear context until it ends. Settings, the guide menu, `/everfrost gear` and bag/loot comparisons use the same effective gear spec. The Gear Upgrades heading names the spec and marks a talent-inferred choice with `(talents)`.
+**Levelling gear guidance (0.6.0):** talent-based stat priorities start at level 10 for every selection, including manual specs. Gear & Loot shows the starter explanation below level 10. From level 10, the Levelling spell guide uses the active talent group's tree with the most spent points for gear scoring. The general spell priorities remain unchanged. All three tree counts must be available, with one positive winner; a tie, zero spent points or unavailable/partial point data remains unscored. An active specialisation index alone does not establish the dominant talent tree for this rule. An explicit manual spec choice overrides detection from level 10 onward. Talent metadata refreshes outside combat, including after talent changes or switching active groups; combat keeps the previous cached gear context until it ends. Settings, the guide menu, `/everfrost gear` and bag/loot comparisons use the same effective gear spec. The Gear Upgrades heading names the spec and marks a talent-inferred choice with `(talents)`.
 
 Forever detection uses the active group's combat config, its three display groups and `C_Traits.GetGroupCurrencyInfo`. Counts are matched by group ID and ordered like the native talent headers, using the first currency's `spent` field. A group omitted from an otherwise valid currency list counts as zero, matching the native window. Missing/invalid metadata and staged respecs remain unavailable. Specialisation settings displays the cached split; `/everfrost status` adds its source. This replaces the misleading zero totals returned by the specialisation tuple in the reported level-18 Shaman case.
 
@@ -129,7 +129,7 @@ The percentage is the score difference divided by the replaced item's score (or 
 
 A spec-dependent check looks at your spec's other focuses first and names one of those if it would take the item; only then other talent trees. It never runs for weapon-pair comparisons.
 
-Tooltips stay short: the heading, then one or two lines of why (the specific reason, and the stat that decided it: "Better because it has more Stamina, your top priority.", "More Stamina, but less Strength.", "Your current item has more Spell power."), then any notes (unscored effects, "Compared with the weaker of your two rings.", the pair partner, quest notes), then the active priority order named by its focus ("Tank Threat priority: Spell power > Weapon DPS > ..."). Loot-roll tooltips add `/ Need` or `/ Greed`. The raw score line and the long disclaimer are gone.
+Tooltips show the verdict, the deciding stat or reason, and the active spec, focus and weight source. When relevant they also name unscored effects, the replaced slot, any required weapon partner and quest reward advice. Loot-roll tooltips add `/ Need` or `/ Greed`. The full priority order and preset details are under Gear & Loot.
 
 ## Scoring focus
 
@@ -178,7 +178,7 @@ Keys are shared where the idea is the same, so a saved `survival` carries from a
 - Each button's mark widgets (four edge textures, then a ring, percentage or label only when first needed) are created once, outside combat, and reused when bag buttons and roll frames are recycled, so no overlay is ever duplicated. Repainting the same style keeps a running pulse going.
 - The talent window's next-pick highlight (`NS.Glow`) now uses the same gentle ring.
 - Native item tooltip post-processing restores the Everfrost lines when the game refreshes a hovered tooltip, with a `SetBagItem` fallback on older APIs. Pair upgrades say `(equip both)` and name the required partner.
-- Tooltips show the estimate, comparison, priority order and a reminder to check effects and group rules. Pair comparisons also show the required partner and combined score.
+- Pair comparisons identify the required partner and tell you to equip both items. Check unscored effects and group rules before rolling.
 - The addon never calls a roll or equip action. It decorates existing controls; all choices remain manual.
 - Item data, class/spec context and equipped comparisons refresh outside combat. Combat marks results pending and hides stale suggestions. New loot during combat waits until combat ends. No combat resources or proc values are inspected.
 - Item-data events retry unresolved comparisons. Bag refreshes, equipment changes, talent/spec changes, skill changes and role changes invalidate results.
