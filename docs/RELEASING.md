@@ -402,3 +402,16 @@ The description was replaced in Markdown mode from docs/CURSEFORGE.md at 023466c
 by SHA-256, and the saved editor text compared with it after reloading). The public project page still
 showed "What's new in 0.11.0" a few minutes later. Not done: downloading the generated CurseForge ZIP
 to compare its contents with the tag.
+
+## 0.12.1 — December 17, 2026
+
+Released the December 17 Icy Veins refresh from PR #16 (Enhancement talent build; Fire, Assassination,
+Combat and Enhancement rotation changes) as GitHub latest v0.12.1, annotated tag at 321658c on main, at
+the user's request and without an in-game check (the notes say so). GitHub Actions passed on main
+before tagging; npm ci, npm test, luacheck and npm run build passed locally, and all packaged files
+match source. The GitHub release asset was downloaded again and its SHA-256 matches the local build:
+06cc991ef1f5d4aa0ccb69725e76c3badcdfac8b95c7b2fbcb790ff3bcdb2b30.
+CurseForge: not checked. The BrowserOS agent browser isn't signed in to CurseForge and the Claude in
+Chrome extension wasn't connected, so the author console (build status) and the description update
+from docs/CURSEFORGE.md were not done. CurseForge's public file list showed v0.12.0 (file 10081531)
+approved for 1.60.1; v0.12.1 was not listed yet, which is expected while it is processing or under review.

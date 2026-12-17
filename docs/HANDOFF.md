@@ -451,3 +451,5 @@ December 17, 2026, branch `claude/icy-veins-dec-builds` (PR open, not merged or 
 - Not rechecked: stat-priority pages and wowsims weights. Page header dates can lag the changelog (Survival's header says 20 Nov though its changelog had 30 Nov), so only header dates plus the changed pages' changelogs were read.
 - Verified: npm test, luacheck, npm run build. Nothing seen in game: docs/INGAME_CHECKLIST.md item 38.
 - Next: the user decides whether to merge and release (0.12.1 or 0.13.0: TOCs, package.json, lockfile, changelog heading).
+- Released as **0.12.1** the same day at the user's request ("yes" to merge and publish): PR #16 merged, branch deleted, tag v0.12.1 at 321658c, GitHub latest with Everfrost-0.12.1.zip. CurseForge's author console and description were not reached (see docs/RELEASING.md). v0.12.0 is now approved on CurseForge.
+- Next: in a signed-in browser, check that CurseForge built v0.12.1 for 1.60.1, then paste docs/CURSEFORGE.md into the description (Markdown mode). Then the user plays and checks docs/INGAME_CHECKLIST.md item 38.
