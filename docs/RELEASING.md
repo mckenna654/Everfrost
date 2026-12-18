@@ -387,6 +387,25 @@ updated in Markdown mode to match docs/CURSEFORGE.md (checked by SHA-256 before 
 project page shows "What's new in 0.11.0". wowsims: no new commits since 010d84c when tagged.
 Not done: downloading the generated CurseForge ZIP to compare its contents with the tag.
 
+## 0.13.0 — 17 December 2026
+
+Merged PR #17 and tagged `594025d` on main after GitHub Actions passed. Published the interface
+update at the user's request without an in-game check, as disclosed in the release notes.
+Local tests, luacheck and packaging passed. The API census skipped its missing client fixture.
+
+Downloaded the [GitHub ZIP](https://github.com/mckenna654/Everfrost/releases/tag/v0.13.0) and
+the [approved CurseForge release for 1.60.1](https://www.curseforge.com/wow/addons/everfrost/files/10380253).
+Both contained exactly the 19 files in `addon/Everfrost` at the tag, with identical file contents.
+The ZIPs use different packaging. Their SHA-256 checksums are
+
+- GitHub `1f49b56f22c91b84aca35deb3df503ce1db12a4e776a33352e04216f72c86740`
+- CurseForge `2ffe4cd7eb4aca5c9dadabe706f3dae48e6e5714e11f27088cc32857d52d35f0`
+
+After reloading the CurseForge editor, the description matched `docs/CURSEFORGE.md` after
+normalising Markdown bullet markers. The public page showed the new release notes. Verified
+11 edited previews in the [public gallery](https://www.curseforge.com/wow/addons/everfrost/gallery?version=0.13.0)
+after removing the v0.9 images. Original captures remain in the v0.12.1 tag.
+
 ## 0.12.0 — December 6, 2026
 
 Released the evidence log, spell debuts, report box, "Likely upgrade" for estimated trees and per-tree
